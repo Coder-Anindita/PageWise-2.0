@@ -1,0 +1,30 @@
+# Streamlit theme for PageWise: a dark, minimal chat look (charcoal + off-white).
+# Streamlit reads this file automatically when you run `streamlit run` from the project root.
+
+[theme]
+base = "dark"
+primaryColor = "#ECECEC"              # off-white: focus outlines, selected pills, citation badges, cursor
+backgroundColor = "#212121"           # charcoal page
+secondaryBackgroundColor = "#2F2F2F"  # input box, file uploader, cards
+textColor = "#ECECEC"                 # off-white text (not pure white, easier on the eyes)
+linkColor = "#ECECEC"
+borderColor = "#3A3A3A"               # very soft lines
+codeBackgroundColor = "#171717"
+showSidebarBorder = false
+baseRadius = "large"                  # round corners everywhere (the chat input becomes a pill)
+buttonRadius = "full"                 # fully round buttons
+
+# One clean sans-serif font for everything, loaded from Google Fonts
+# (format: "Font name:Google Fonts URL")
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+
+# The sidebar is a bit darker than the page, like most chat apps
+[theme.sidebar]
+backgroundColor = "#171717"
+secondaryBackgroundColor = "#262626"
+textColor = "#ECECEC"
+linkColor = "#ECECEC"
+borderColor = "#2F2F2F"
+primaryColor = "#ECECEC"
+codeBackgroundColor = "#262626"
+codeTextColor = "#ECECEC"

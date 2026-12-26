@@ -1,0 +1,202 @@
+[
+  {
+    "id": 1,
+    "type": "multi",
+    "question": "How does switching between threads differ from switching between processes?",
+    "ideal_answer": "In thread context switching, the OS saves the current state of a thread and switches to another thread of the same process, while in process context switching it saves the current state of a process and switches to another process by restoring its state. Thread switching does not include switching the memory address space (only the program counter, registers and stack), whereas process switching does include switching the memory address space. As a result, thread switching is fast and preserves the CPU's cache state, while process switching is slow and flushes the CPU's cache state.",
+    "source": "OS_Full_Notes.pdf",
+    "pages": [5, 6]
+  },
+  {
+    "id": 2,
+    "type": "multi",
+    "question": "Compare monolithic kernels and microkernels in terms of size, reliability and performance.",
+    "ideal_answer": "A monolithic kernel has all functions in the kernel itself, so it is bulky, needs a lot of memory to run, and is less reliable because if one module crashes the whole kernel goes down; however, it has high performance because communication is fast with less user mode and kernel mode overhead (e.g. Linux, Unix, MS-DOS). A microkernel keeps only major functions such as memory and process management in the kernel, while file and I/O management are in user space, so it is smaller, more reliable and more stable. Its performance is slower because of the overhead of switching between user mode and kernel mode (e.g. L4 Linux, Symbian OS, MINIX).",
+    "source": "OS_Full_Notes.pdf",
+    "pages": [7, 8]
+  },
+  {
+    "id": 3,
+    "type": "multi",
+    "question": "What is a system call, and which Unix system calls are used for process control?",
+    "ideal_answer": "A system call is a mechanism through which a user program requests a service from the kernel that it does not have permission to perform itself, such as accessing I/O devices or communicating with other programs. System calls are the only way a process can go from user mode into kernel mode, and the transition is done by software interrupts. In Unix, the process control system calls are fork(), exit() and wait().",
+    "source": "OS_Full_Notes.pdf",
+    "pages": [9, 10]
+  },
+  {
+    "id": 4,
+    "type": "multi",
+    "question": "What is the convoy effect, and which of FCFS, SJF and Round Robin scheduling suffer from it?",
+    "ideal_answer": "The convoy effect is a situation where many processes that need to use a resource for a short time are blocked by one process holding that resource for a long time, which causes poor resource management. FCFS suffers from it, because one process with a long burst time strongly increases the average waiting time of the others. Non-preemptive SJF also suffers from it if the very first process in the ready state has a large burst time, while preemptive SJF and Round Robin have no convoy effect.",
+    "source": "OS_Full_Notes.pdf",
+    "pages": [17, 18]
+  },
+  {
+    "id": 5,
+    "type": "multi",
+    "question": "What are the disadvantages of mutex locks, and how does a condition variable avoid busy waiting?",
+    "ideal_answer": "Mutex locks suffer from contention: while one thread holds the lock the other threads busy-wait, and if the thread holding the lock dies, all the others wait forever. Locks can also cause deadlocks, make debugging harder, and lead to starvation of high-priority threads. A condition variable works with a lock and lets a thread wait until a certain condition occurs: when the thread enters the wait state it releases the lock and waits until another thread notifies it, then reacquires the lock when it runs again. This avoids busy waiting, and there is no contention.",
+    "source": "OS_Full_Notes.pdf",
+    "pages": [22, 23]
+  },
+  {
+    "id": 6,
+    "type": "multi",
+    "question": "How can the semaphore solution to the dining philosophers problem lead to deadlock, and what rules make it deadlock-free?",
+    "ideal_answer": "In the semaphore solution, each fork is a binary semaphore that a philosopher acquires with wait() and releases with signal(). If all 5 philosophers get hungry at the same time and each picks up their left fork, all fork semaphores become 0 and each philosopher waits forever for the right fork, which is a deadlock. To avoid it, allow at most 4 philosophers to sit at the same time, allow a philosopher to pick up forks only if both are available (picking them up atomically in a critical section), or use the odd-even rule where an odd philosopher picks up the left fork first and an even philosopher picks up the right fork first.",
+    "source": "OS_Full_Notes.pdf",
+    "pages": [24, 25]
+  },
+  {
+    "id": 7,
+    "type": "multi",
+    "question": "What are the four necessary conditions for deadlock, and how does deadlock prevention stop the circular wait condition?",
+    "ideal_answer": "A deadlock needs four conditions to hold at the same time: mutual exclusion (only one process at a time can use a resource), hold and wait (a process holds at least one resource while waiting for others held by other processes), no preemption (resources are only released voluntarily by the process), and circular wait (a set of processes where each waits for a resource held by the next). Deadlock prevention works by making sure at least one of these conditions cannot hold. Circular wait is prevented by imposing a proper ordering of resource allocation, for example every process tries to lock R1 before R2, so whichever process locks R1 first will get R2.",
+    "source": "OS_Full_Notes.pdf",
+    "pages": [26, 27]
+  },
+  {
+    "id": 8,
+    "type": "multi",
+    "question": "How does the OS use the relocation and limit registers to protect memory?",
+    "ideal_answer": "The relocation register holds the smallest physical address (the base address), and the limit register holds the range of logical addresses; each logical address must be less than the limit register. The MMU maps a logical address dynamically by adding the value in the relocation register. The dispatcher loads these registers with the correct values as part of the context switch, and because every address the CPU generates is checked against them, the OS and other users' programs and data are protected. Any attempt by a user-mode program to access OS memory or other users' memory causes a trap, which the OS treats as a fatal error.",
+    "source": "OS_Full_Notes.pdf",
+    "pages": [29, 30]
+  },
+  {
+    "id": 9,
+    "type": "multi",
+    "question": "Why is paging slow, and how does the TLB make it faster?",
+    "ideal_answer": "Paging is slow because the page table is stored in main memory, so too many memory references are needed to reach the desired location in physical memory. The Translation Look-aside Buffer (TLB) is hardware support for this: a high-speed hardware cache that stores key-value entries. After the frame address for a page number is found using the page table, an entry is put into the TLB, so next time the mapping can be read from the TLB directly without referencing the page table. Each TLB entry also stores an address space identifier (ASID) for the process, and if it does not match the currently running process, the lookup is treated as a TLB miss.",
+    "source": "OS_Full_Notes.pdf",
+    "pages": [33, 34]
+  },
+  {
+    "id": 10,
+    "type": "multi",
+    "question": "In demand paging, how does the OS know whether a page is in memory, and what steps does it take to handle a page fault?",
+    "ideal_answer": "Demand paging uses a valid-invalid bit in the page table: 1 means the page is legal and in memory, and 0 means the page is either not valid or valid but currently on the disk. Accessing a page marked invalid causes a page fault, which traps to the OS. The OS checks an internal table in the process's PCB to see whether the reference was valid, throwing an exception if it was not; if it was valid, it finds a free frame from the free-frame list, schedules a disk operation to read the page into that frame, updates the page table when the read completes, and restarts the instruction that was interrupted by the trap.",
+    "source": "OS_Full_Notes.pdf",
+    "pages": [36, 37]
+  },
+  {
+    "id": 11,
+    "type": "single",
+    "question": "What problems would arise if a computer had no operating system?",
+    "ideal_answer": "Without an operating system, apps would be bulky and complex, because the code for interacting with the hardware would have to be in each app's code base. A single app could exploit all the resources, and there would be no memory protection.",
+    "source": "OS_Full_Notes.pdf",
+    "pages": [1]
+  },
+  {
+    "id": 12,
+    "type": "single",
+    "question": "What are the drawbacks of a batch-processing operating system?",
+    "ideal_answer": "In a batch-processing OS, priorities cannot be set if a job with a higher priority comes in. It may lead to starvation, because a batch may take more time to complete. The CPU may also become idle during I/O operations.",
+    "source": "OS_Full_Notes.pdf",
+    "pages": [3]
+  },
+  {
+    "id": 13,
+    "type": "single",
+    "question": "How much memory can a 32-bit OS address compared with a 64-bit OS?",
+    "ideal_answer": "A 32-bit OS has 32-bit registers and can access 2^32 unique memory addresses, which is 4 GB of physical memory. A 64-bit OS has 64-bit registers and can access 2^64 unique memory addresses, which is 17,179,869,184 GB of physical memory.",
+    "source": "OS_Full_Notes.pdf",
+    "pages": [12]
+  },
+  {
+    "id": 14,
+    "type": "single",
+    "question": "What are the job queue and the ready queue, and which schedulers work on each?",
+    "ideal_answer": "The job queue holds processes in the new state and is kept in secondary memory; the job scheduler, also called the long-term scheduler (LTS), picks processes from it and loads them into memory for execution. The ready queue holds processes in the ready state and is kept in main memory; the CPU scheduler, also called the short-term scheduler (STS), picks a process from it and dispatches it to the CPU. The LTS controls the degree of multiprogramming.",
+    "source": "OS_Full_Notes.pdf",
+    "pages": [15]
+  },
+  {
+    "id": 15,
+    "type": "single",
+    "question": "What is a zombie process and how is it removed?",
+    "ideal_answer": "A zombie (or defunct) process is a process whose execution is completed but which still has an entry in the process table. It usually happens to child processes, because the parent process still needs to read the child's exit status. Once the parent reads it using the wait system call, the zombie process is removed from the process table, which is called reaping the zombie process.",
+    "source": "OS_Full_Notes.pdf",
+    "pages": [16]
+  },
+  {
+    "id": 16,
+    "type": "single",
+    "question": "Why does multi-level queue scheduling cause starvation, and how does multi-level feedback queue scheduling reduce it?",
+    "ideal_answer": "In multi-level queue scheduling (MLQ), each process is permanently assigned to one queue, and the lower-level queues are scheduled only after all processes in the top-level queue have completed, which causes starvation for lower-priority processes. Multi-level feedback queue scheduling (MLFQ) allows processes to move between queues: a process that uses too much CPU time is moved to a lower-priority queue, and a process that waits too long in a lower-priority queue can be moved to a higher-priority queue. This form of ageing prevents starvation, so MLFQ has less starvation than MLQ.",
+    "source": "OS_Full_Notes.pdf",
+    "pages": [19]
+  },
+  {
+    "id": 17,
+    "type": "single",
+    "question": "What is a safe state, and how does the Banker's algorithm use it to avoid deadlock?",
+    "ideal_answer": "A state is safe if the system can allocate resources to each process, up to its maximum, in some order and still avoid deadlock; the system is in a safe state only if a safe sequence exists. When a process requests a set of resources, the Banker's algorithm checks whether allocating them would leave the system in a safe state. If yes, the resources are allocated; if not, the process must wait until other processes release enough resources.",
+    "source": "OS_Full_Notes.pdf",
+    "pages": [28]
+  },
+  {
+    "id": 18,
+    "type": "single",
+    "question": "How do best fit and worst fit differ when allocating free memory holes?",
+    "ideal_answer": "Best fit allocates the smallest hole that is big enough; it gives less internal fragmentation but may create many small holes and cause major external fragmentation. Worst fit allocates the largest hole that is big enough, which leaves larger holes that may accommodate other processes. Both are slow, because they must go through the whole list of free holes.",
+    "source": "OS_Full_Notes.pdf",
+    "pages": [32]
+  },
+  {
+    "id": 19,
+    "type": "single",
+    "question": "What are the advantages and disadvantages of segmentation?",
+    "ideal_answer": "Segmentation has no internal fragmentation, and because each segment is allocated contiguously, work within a segment is efficient. The segment table is generally smaller than the page table, and the system is more efficient because the compiler keeps the same type of functions in one segment. Its disadvantages are external fragmentation, and that segments of different sizes are not good at the time of swapping.",
+    "source": "OS_Full_Notes.pdf",
+    "pages": [35]
+  },
+  {
+    "id": 20,
+    "type": "single",
+    "question": "What is thrashing, and how does the page fault frequency technique prevent it?",
+    "ideal_answer": "Thrashing is high paging activity: a process that does not have enough frames for its pages in active use keeps page-faulting and replacing pages it needs again right away, so the system spends more time servicing page faults than executing processes. The page fault frequency technique sets upper and lower bounds on the desired page-fault rate. If the rate exceeds the upper limit, the process is given another frame, and if it falls below the lower limit, a frame is removed from the process; controlling the page-fault rate this way prevents thrashing.",
+    "source": "OS_Full_Notes.pdf",
+    "pages": [41]
+  },
+  {
+    "id": 21,
+    "type": "rephrased",
+    "question": "What happens behind the scenes between pressing the power button and the operating system starting up?",
+    "ideal_answer": "When the PC turns on, the CPU initializes itself and looks for a firmware program, the BIOS (or UEFI in modern PCs), stored on a ROM chip on the motherboard. The BIOS tests and initializes the hardware in the power-on self-test (POST), and stops the boot with an error if something is wrong, such as missing RAM. It then hands off to the OS's bootloader, found in the master boot record (MBR) or on an EFI system partition, which boots the kernel and then user space. For example, Windows uses Windows Boot Manager (Bootmgr.exe), most Linux systems use GRUB, and Macs use boot.efi.",
+    "source": "OS_Full_Notes.pdf",
+    "pages": [11]
+  },
+  {
+    "id": 22,
+    "type": "rephrased",
+    "question": "Which kinds of memory in my computer are the quickest and which are the cheapest, and which ones forget everything when the power goes off?",
+    "ideal_answer": "Registers have the highest access speed, followed by cache and then main memory, and primary memory in general is faster than secondary memory. Registers are the most expensive, primary storage is costly, and secondary storage is cheaper and has more space. Primary memory is volatile, while secondary memory is non-volatile.",
+    "source": "OS_Full_Notes.pdf",
+    "pages": [13]
+  },
+  {
+    "id": 23,
+    "type": "rephrased",
+    "question": "When a running program's turn on the processor runs out, where does the OS keep its register values so it can carry on later?",
+    "ideal_answer": "The register values are stored in the process control block (PCB), the data structure that keeps a process's information such as its process id, program counter, process state and priority. When a process is running and its time slice expires, the current values of its registers are stored in the PCB and the process is swapped out. When the process is scheduled to run again, the register values are read from the PCB and written back to the CPU registers.",
+    "source": "OS_Full_Notes.pdf",
+    "pages": [14]
+  },
+  {
+    "id": 24,
+    "type": "rephrased",
+    "question": "If my machine has only one processor, does splitting a program into several threads make it any faster?",
+    "ideal_answer": "No. A single CPU system never gains from multi-threading, because the threads have to context switch on that single CPU, so it gives no gain.",
+    "source": "OS_Full_Notes.pdf",
+    "pages": [21]
+  },
+  {
+    "id": 25,
+    "type": "rephrased",
+    "question": "Can giving a program more room in RAM ever make it hit missing-page errors more often instead of less?",
+    "ideal_answer": "Yes, with the FIFO page replacement algorithm. This is called Belady's anomaly: for LRU and optimal page replacement, the number of page faults goes down when the number of frames is increased, but Belady found that with FIFO the number of page faults can increase as the number of frames increases.",
+    "source": "OS_Full_Notes.pdf",
+    "pages": [39]
+  }
+]

@@ -1,0 +1,228 @@
+[
+  {
+    "id": 1,
+    "type": "scenario",
+    "question": "A parent process crashes while its child process is still running. What happens to the child?",
+    "ideal_context": [
+      "[OS_Full_Notes.pdf | page 16]\n3. Orphan process\na. The process whose parent process has been terminated and it is still running.\nb. Orphan processes are adopted by init process.\nc. Init is the first process of OS."
+    ],
+    "pages": [16]
+  },
+  {
+    "id": 2,
+    "type": "explain",
+    "question": "What is swapping, and which scheduler is responsible for it?",
+    "ideal_context": [
+      "[OS_Full_Notes.pdf | page 16]\n1. Swapping\na. Time-sharing system may have medium term schedular (MTS).\nb. Remove processes from memory to reduce degree of multi-programming.\nc. These removed processes can be reintroduced into memory, and its execution can be continued where it left off. This is called Swapping.\nd. Swap-out and swap-in is done by MTS.\ne. Swapping is necessary to improve process mix or because a change in memory requirements has overcommitted available memory, requiring memory to be freed up.\nf. Swapping is a mechanism in which a process can be swapped temporarily out of main memory (or move) to secondary storage (disk) and make that memory available to other processes. At some later time, the system swaps back the process from the secondary storage to main memory."
+    ],
+    "pages": [16]
+  },
+  {
+    "id": 3,
+    "type": "explain",
+    "question": "Why is context switching called pure overhead, and what decides how fast it is?",
+    "ideal_context": [
+      "[OS_Full_Notes.pdf | page 16]\n2. Context-Switching\na. Switching the CPU to another process requires performing a state save of the current process and a state restore of a different process.\nb. When this occurs, the kernel saves the context of the old process in its PCB and loads the saved context of the new process scheduled to run.\nc. It is pure overhead, because the system does no useful work while switching.\nd. Speed varies from machine to machine, depending on the memory speed, the number of registers that must be copied etc."
+    ],
+    "pages": [16]
+  },
+  {
+    "id": 4,
+    "type": "compare",
+    "question": "How does preemptive scheduling differ from non-preemptive scheduling in terms of starvation and CPU utilization?",
+    "ideal_context": [
+      "[OS_Full_Notes.pdf | page 17]\n3. Non-Preemptive scheduling\na. Once CPU has been allocated to a process, the process keeps the CPU until it releases CPU either by terminating or by switching to wait-state.\nb. Starvation, as a process with long burst time may starve less burst time process.\nc. Low CPU utilization.\n4. Preemptive scheduling\na. CPU is taken away from a process after time quantum expires along with terminating or switching to wait-state.\nb. Less Starvation\nc. High CPU utilization."
+    ],
+    "pages": [17]
+  },
+  {
+    "id": 5,
+    "type": "procedure",
+    "question": "How do I calculate the turnaround time and the waiting time of a process?",
+    "ideal_context": [
+      "[OS_Full_Notes.pdf | page 17]\n7. Arrival time (AT): Time when process is arrived at the ready queue.\n8. Burst time (BT): The time required by the process for its execution.\n9. Turnaround time (TAT): Time taken from first time process enters ready state till it terminates. (CT - AT)\n10. Wait time (WT): Time process spends waiting for CPU. (WT = TAT - BT)\n11. Response time: Time duration between process getting into ready queue and process getting CPU for the first time.\n12. Completion Time (CT): Time taken till process gets terminated."
+    ],
+    "pages": [17]
+  },
+  {
+    "id": 6,
+    "type": "scenario",
+    "question": "I set a very small time quantum for Round Robin scheduling. What is the downside?",
+    "ideal_context": [
+      "[OS_Full_Notes.pdf | page 18]\n5. Round robin scheduling (RR)\na. Most popular\nb. Like FCFS but preemptive.\nc. Designed for time sharing systems.\nd. Criteria: AT + time quantum (TQ), Doesn't depend on BT.\ne. No process is going to wait forever, hence very low starvation. [No convoy effect]\nf. Easy to implement.\ng. If TQ is small, more will be the context switch (more overhead)."
+    ],
+    "pages": [18]
+  },
+  {
+    "id": 7,
+    "type": "explain",
+    "question": "Priority scheduling can leave low-priority jobs waiting forever. How is this problem solved?",
+    "ideal_context": [
+      "[OS_Full_Notes.pdf | page 18]\n4. Priority Scheduling [Preemptive]\na. Current RUN state job will be preempted if next job has higher priority.\nb. May cause indefinite waiting (Starvation) for lower priority jobs. (Possibility is they won't get executed ever). (True for both preemptive and non-preemptive version)\ni. Solution: Ageing is the solution.\nii. Gradually increase priority of process that wait so long. E.g., increase priority by 1 every 15 minutes."
+    ],
+    "pages": [18]
+  },
+  {
+    "id": 8,
+    "type": "explain",
+    "question": "What is a race condition, and what techniques can prevent it?",
+    "ideal_context": [
+      "[OS_Full_Notes.pdf | page 22]\n3. Major Thread scheduling issue\na. Race Condition\ni. A race condition occurs when two or more threads can access shared data and they try to change it at the same time. Because the thread scheduling algorithm can swap between threads at any time, you don't know the order in which the threads will attempt to access the shared data. Therefore, the result of the change in data is dependent on the thread scheduling algorithm, i.e., both threads are \"racing\" to access/change the data.\n4. Solution to Race Condition\na. Atomic operations: Make Critical code section an atomic operation, i.e., Executed in one CPU cycle.\nb. Mutual Exclusion using locks.\nc. Semaphores\n5. Can we use a simple flag variable to solve the problem of race condition?\na. No.\n6. Peterson's solution can be used to avoid race condition but holds good for only 2 process/threads."
+    ],
+    "pages": [22]
+  },
+  {
+    "id": 9,
+    "type": "compare",
+    "question": "What is the difference between a binary semaphore and a counting semaphore?",
+    "ideal_context": [
+      "[OS_Full_Notes.pdf | page 23]\n2. Semaphores\na. Synchronization method.\nb. An integer that is equal to number of resources\nc. Multiple threads can go and execute C.S concurrently.\nd. Allows multiple program threads to access the finite instance of resources whereas mutex allows multiple threads to access a single shared resource one at a time.\ne. Binary semaphore: value can be 0 or 1.\ni. Aka, mutex locks\nf. Counting semaphore\ni. Can range over an unrestricted domain.\nii. Can be used to control access to a given resource consisting of a finite number of instances."
+    ],
+    "pages": [23]
+  },
+  {
+    "id": 10,
+    "type": "procedure",
+    "question": "Walk me through how a semaphore avoids busy waiting when a process has to wait.",
+    "ideal_context": [
+      "[OS_Full_Notes.pdf | page 23]\ng. To overcome the need for busy waiting, we can modify the definition of the wait () and signal () semaphore operations. When a process executes the wait () operation and finds that the semaphore value is not positive, it must wait. However, rather than engaging in busy waiting, the process car block itself. The block- operation places a process into a waiting queue associated with the semaphore, and the state of the process is switched to the Waiting state. Then control is transferred to the CPU scheduler, which selects another process to execute.\nh. A process that is blocked, waiting on a semaphore S, should be restarted when some other process executes a signal () operation. The process is restarted by a wakeup () operation, which changes the process from the waiting state to the ready state. The process is then placed in the ready queue."
+    ],
+    "pages": [23]
+  },
+  {
+    "id": 11,
+    "type": "compare",
+    "question": "How is multitasking different from multiprogramming?",
+    "ideal_context": [
+      "[OS_Full_Notes.pdf | page 3]\nMultiprogramming increases CPU utilization by keeping multiple jobs (code and data) in the memory so that the CPU always has one to execute in case some job gets busy with I/O.\n- Single CPU\n- Context switching for processes.\n- Switch happens when current process goes to wait state.\n- CPU idle time reduced.\nMultitasking is a logical extension of multiprogramming.\n- Single CPU\n- Able to run more than one task simultaneously.\n- Context switching and time sharing used.\n- Increases responsiveness.\n- CPU idle time is further reduced."
+    ],
+    "pages": [3]
+  },
+  {
+    "id": 12,
+    "type": "explain",
+    "question": "Why would someone choose a multi-processing operating system?",
+    "ideal_context": [
+      "[OS_Full_Notes.pdf | page 3]\nMulti-processing OS, more than 1 CPU in a single computer.\n- Increases reliability, 1 CPU fails, other can work\n- Better throughput.\n- Lesser process starvation, (if 1 CPU is working on some process, other can be executed on other CPU."
+    ],
+    "pages": [3]
+  },
+  {
+    "id": 13,
+    "type": "explain",
+    "question": "What is a hybrid kernel, and how do user mode and kernel mode communicate?",
+    "ideal_context": [
+      "[OS_Full_Notes.pdf | page 8]\n3. Hybrid Kernel:\na.Advantages of both worlds. (File mgmt. in User space and rest in Kernel space. )\nb.Combined approach.\nc.Speed and design of mono.\nd.Modularity and stability of micro.\ne.Eg. MacOS, Windows NT/7/10\nf.IPC also happens but lesser overheads\n4. Nano/Exo kernels...\nQ.How will communication happen between user mode and kernel mode?\nAns. Inter process communication (IPC).\n1.Two processes executing independently, having independent memory space (Memory protection), But some may need to communicate to work.\n2.Done by shared memory and message passing."
+    ],
+    "pages": [8]
+  },
+  {
+    "id": 14,
+    "type": "procedure",
+    "question": "What steps does the OS follow to turn a program into a running process?",
+    "ideal_context": [
+      "[OS_Full_Notes.pdf | page 14]\n1. What is a program? Compiled code, that is ready to execute.\n2. What is a process? Program under execution.\n3. How OS creates a process? Converting program into a process.\nSTEPS:\na. Load the program & static data into memory.\nb. Allocate runtime stack.\nc. Heap memory allocation.\nd. IO tasks.\ne. OS handoffs control to main ()."
+    ],
+    "pages": [14]
+  },
+  {
+    "id": 15,
+    "type": "compare",
+    "question": "Compare logical addresses and physical addresses.",
+    "ideal_context": [
+      "[OS_Full_Notes.pdf | page 29]\n3. Logical versus Physical Address Space\na. Logical Address\ni. An address generated by the CPU.\nii. The logical address is basically the address of an instruction or data used by a process.\niii. User can access logical address of the process.\niv. User has indirect access to the physical address through logical address.\nv. Logical address does not exist physically. Hence, aka, Virtual address.\nvi. The set of all logical addresses that are generated by any program is referred to as Logical Address Space.\nvii. Range: 0 to max.\nb. Physical Address\ni. An address loaded into the memory-address register of the physical memory.\nii. User can never access the physical address of the Program.\niii. The physical address is in the memory unit. It's a location in the main memory physically.\niv. A physical address can be accessed by a user indirectly but not directly.\nv. The set of all physical addresses corresponding to the Logical addresses is commonly known as Physical Address Space.\nvi. It is computed by the Memory Management Unit (MMU).\nvii. Range: (R + 0) to (R + max), for a base value R.\nc. The runtime mapping from virtual to physical address is done by a hardware device called the memory-management unit (MMU)."
+    ],
+    "pages": [29]
+  },
+  {
+    "id": 16,
+    "type": "compare",
+    "question": "What is the difference between internal and external fragmentation, and which partitioning scheme gets rid of internal fragmentation?",
+    "ideal_context": [
+      "[OS_Full_Notes.pdf | page 30]\nb. Fixed Partitioning\ni. The main memory is divided into partitions of equal or different sizes.\niii. Limitations:\n1. Internal Fragmentation: if the size of the process is lesser then the total size of the partition then some size of the partition gets wasted and remain unused. This is wastage of the memory and called internal fragmentation.\n2. External Fragmentation: The total unused space of various partitions cannot be used to load the processes even though there is space available but not in the contiguous form.",
+      "[OS_Full_Notes.pdf | page 31]\nc. Dynamic Partitioning\ni. In this technique, the partition size is not declared initially. It is declared at the time of process loading.\niii. Advantages over fixed partitioning\n1. No internal fragmentation\n2. No limit on size of process\n3. Better degree of multi-programming\niv. Limitation\n1. External fragmentation"
+    ],
+    "pages": [30, 31]
+  },
+  {
+    "id": 17,
+    "type": "explain",
+    "question": "What is compaction in memory management, and what is its drawback?",
+    "ideal_context": [
+      "[OS_Full_Notes.pdf | page 32]\n1. Defragmentation/Compaction\na. Dynamic partitioning suffers from external fragmentation.\nb. Compaction to minimize the probability of external fragmentation.\nc. All the free partitions are made contiguous, and all the loaded partitions are brought together.\nd. By applying this technique, we can store the bigger processes in the memory. The free partitions are merged which can now be allocated according to the needs of new processes. This technique is also called defragmentation.\ne. The efficiency of the system is decreased in the case of compaction since all the free spaces will be transferred from several places to a single place."
+    ],
+    "pages": [32]
+  },
+  {
+    "id": 18,
+    "type": "procedure",
+    "question": "How is a logical address translated into a physical address when paging is used?",
+    "ideal_context": [
+      "[OS_Full_Notes.pdf | page 33]\ne. Page Table\ni. A Data structure stores which page is mapped to which frame.\nii. The page table contains the base address of each page in the physical memory.\nf. Every address generated by CPU (logical address) is divided into two parts: a page number (p) and a page offset (d). The p is used as an index into a page table to get base address the corresponding frame in physical memory.\ng. Page table is stored in main memory at the time of process creation and its base address is stored in process control block (PCB).\nh. A page table base register (PTBR) is present in the system that points to the current page table. Changing page tables requires only this one register, at the time of context-switching."
+    ],
+    "pages": [33]
+  },
+  {
+    "id": 19,
+    "type": "explain",
+    "question": "What is pure demand paging, and what are the advantages and disadvantages of virtual memory?",
+    "ideal_context": [
+      "[OS_Full_Notes.pdf | page 38]\nj. Pure Demand Paging\ni. In extreme case, we can start executing a process with no pages in memory. When OS sets the instruction pointer to the first instruction of the process, which is not in the memory. The process immediately faults for the page and page is brought in the memory.\nii. Never bring a page into memory until it is required.\nk. We use locality of reference to bring out reasonable performance from demand paging.\n11. Advantages of Virtual memory\na. The degree of multi-programming will be increased.\nb. User can run large apps with less real physical memory.\n12. Disadvantages of Virtual Memory\na. The system can become slower as swapping takes time.\nb. Thrashing may occur."
+    ],
+    "pages": [38]
+  },
+  {
+    "id": 20,
+    "type": "procedure",
+    "question": "How can the LRU page replacement algorithm be implemented?",
+    "ideal_context": [
+      "[OS_Full_Notes.pdf | page 39]\nc. Least-recently used (LRU)\ni. We can use recent past as an approximation of the near future then we can replace the page that has not been used for the longest period.\nii. Can be implemented by two ways\n1. Counters\na. Associate time field with each page table entry.\nb. Replace the page with smallest time value.\n2. Stack\na. Keep a stack of page number.\nb. Whenever page is referenced, it is removed from the stack & put on the top.\nc. By this, most recently used is always on the top, & least recently used is always on the bottom.\nd. As entries might be removed from the middle of the stack, so Doubly linked list can be used."
+    ],
+    "pages": [39]
+  },
+  {
+    "id": 21,
+    "type": "scenario",
+    "question": "The system has detected a deadlock. What are the options for recovering from it?",
+    "ideal_context": [
+      "[OS_Full_Notes.pdf | page 28]\n4. Recovery from Deadlock\na. Process termination\ni. Abort all DL processes\nii. Abort one process at a time until DL cycle is eliminated.\nb. Resource preemption\ni. To eliminate DL, we successively preempt some resources from processes and give these resources to other processes until DL cycle is broken."
+    ],
+    "pages": [28]
+  },
+  {
+    "id": 22,
+    "type": "explain",
+    "question": "How does the OS detect a deadlock when every resource type has only a single instance?",
+    "ideal_context": [
+      "[OS_Full_Notes.pdf | page 28]\n3. Deadlock Detection: Systems haven't implemented deadlock-prevention or a deadlock avoidance technique, then they may employ DL detection then, recovery technique.\na. Single Instance of Each resource type (wait-for graph method)\ni. A deadlock exists in the system if and only if there is a cycle in the wait-for graph. In order to detect the deadlock, the system needs to maintain the wait-for graph and periodically system invokes an algorithm that searches for the cycle in the wait-for graph.\nb. Multiple instances for each resource type\ni. Banker Algorithm"
+    ],
+    "pages": [28]
+  },
+  {
+    "id": 23,
+    "type": "not_in_context",
+    "question": "How does the Linux Completely Fair Scheduler (CFS) decide which process runs next?",
+    "ideal_context": [
+      "[OS_Full_Notes.pdf | page 18]\n3. Priority Scheduling [Non-preemptive]\na. Priority is assigned to a process when it is created.\nb. SJF is a special case of general priority scheduling with priority inversely proportional to BT.\n4. Priority Scheduling [Preemptive]\na. Current RUN state job will be preempted if next job has higher priority.\nb. May cause indefinite waiting (Starvation) for lower priority jobs. (Possibility is they won't get executed ever). (True for both preemptive and non-preemptive version)\ni. Solution: Ageing is the solution.\nii. Gradually increase priority of process that wait so long. E.g., increase priority by 1 every 15 minutes.\n5. Round robin scheduling (RR)\na. Most popular\nb. Like FCFS but preemptive.\nc. Designed for time sharing systems.\nd. Criteria: AT + time quantum (TQ), Doesn't depend on BT.\ne. No process is going to wait forever, hence very low starvation. [No convoy effect]\nf. Easy to implement.\ng. If TQ is small, more will be the context switch (more overhead)."
+    ],
+    "pages": [18]
+  },
+  {
+    "id": 24,
+    "type": "not_in_context",
+    "question": "What page size does Windows 11 use by default?",
+    "ideal_context": [
+      "[OS_Full_Notes.pdf | page 33]\n3. Paging\na. Paging is a memory-management scheme that permits the physical address space of a process to be non-contiguous.\nb. It avoids external fragmentation and the need of compaction.\nc. Idea is to divide the physical memory into fixed-sized blocks called Frames, along with divide logical memory into blocks of same size called Pages. (# Page size = Frame size)\nd. Page size is usually determined by the processor architecture. Traditionally, pages in a system had uniform size, such as 4,096 bytes. However, processor designs often allow two or more, sometimes simultaneous, page sizes due to its benefits."
+    ],
+    "pages": [33]
+  },
+  {
+    "id": 25,
+    "type": "not_in_context",
+    "question": "Who invented semaphores, and in which year?",
+    "ideal_context": [
+      "[OS_Full_Notes.pdf | page 23]\n2. Semaphores\na. Synchronization method.\nb. An integer that is equal to number of resources\nc. Multiple threads can go and execute C.S concurrently.\nd. Allows multiple program threads to access the finite instance of resources whereas mutex allows multiple threads to access a single shared resource one at a time.\ne. Binary semaphore: value can be 0 or 1.\ni. Aka, mutex locks\nf. Counting semaphore\ni. Can range over an unrestricted domain.\nii. Can be used to control access to a given resource consisting of a finite number of instances."
+    ],
+    "pages": [23]
+  }
+]

@@ -1,0 +1,24 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Virtual environment
+venv/
+.venv/
+
+# User uploads and generated data (keep the folders, ignore the files)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# DeepEval's cache and run files (created when evals run)
+.deepeval/
+
+# Editors
+.vscode/
+.idea/

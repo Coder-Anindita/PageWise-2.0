@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- PageWise icon: an open book with a bookmark ribbon, on an off-white tile (for the dark theme) -->
+  <rect width="32" height="32" rx="7" fill="#ECECEC"/>
+  <!-- left page -->
+  <path d="M5 9.5 C8.5 7.8 12.5 7.8 15.5 10 L15.5 25 C12.5 23 8.5 23 5 24.5 Z" fill="#212121"/>
+  <!-- right page -->
+  <path d="M27 9.5 C23.5 7.8 19.5 7.8 16.5 10 L16.5 25 C19.5 23 23.5 23 27 24.5 Z" fill="#212121"/>
+  <!-- bookmark ribbon -->
+  <path d="M20.5 8.4 L20.5 15 L22.25 13.6 L24 15 L24 8.6 Z" fill="#9B9B9B"/>
+</svg>

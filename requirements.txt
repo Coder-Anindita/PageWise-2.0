@@ -1,0 +1,33 @@
+# Settings
+pydantic-settings
+
+# LLM + embeddings
+openai
+langchain-openai
+
+# Vector database
+qdrant-client
+langchain-qdrant
+
+# Reading files
+pypdf
+
+# Chunking
+langchain-text-splitters
+
+# Orchestration
+langgraph
+
+# API
+fastapi
+uvicorn
+python-multipart
+
+# Testing
+pytest
+
+# UI
+streamlit
+
+# Evaluation
+deepeval

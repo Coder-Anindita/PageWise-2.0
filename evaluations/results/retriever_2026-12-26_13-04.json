@@ -1,0 +1,1474 @@
+{
+  "run_at": "2026-12-26T13:04:42",
+  "settings": {
+    "CHUNK_SIZE": 800,
+    "CHUNK_OVERLAP": 150,
+    "TOP_K": 5,
+    "EMBEDDING_MODEL": "text-embedding-3-small",
+    "JUDGE_MODEL": "gpt-4o"
+  },
+  "summary": {
+    "overall": {
+      "recall": 0.987,
+      "precision": 0.89,
+      "count": 25
+    },
+    "single": {
+      "recall": 0.967,
+      "precision": 0.882,
+      "count": 10
+    },
+    "multi": {
+      "recall": 1.0,
+      "precision": 0.923,
+      "count": 10
+    },
+    "rephrased": {
+      "recall": 1.0,
+      "precision": 0.84,
+      "count": 5
+    }
+  },
+  "results": [
+    {
+      "id": 1,
+      "type": "multi",
+      "question": "How does switching between threads differ from switching between processes?",
+      "recall": 1.0,
+      "precision": 0.8666666666666667,
+      "recall_reason": "The score is 1.00 because every sentence in the expected output is directly supported by the nodes in the retrieval context. The 1st node in the retrieval context aligns perfectly with the explanation of thread and process context switching, while the 2nd node provides detailed insights into memory address space and CPU cache state, ensuring a comprehensive match.",
+      "precision_reason": "The score is 0.87 because the relevant nodes are mostly ranked higher than the irrelevant ones. The first node effectively explains the difference between thread and process context switching, while the second node provides detailed information on thread context switching, both aligning well with the input. However, the third node, ranked third, focuses on multitasking and multithreading concepts without directly addressing the specifics of context switching, which slightly affects the score. The fourth node, also irrelevant, discusses multi-threading benefits without detailing the differences in context switching, further impacting the score. Despite these, the fifth node, relevant and ranked last, describes process context switching, contributing positively to the score.",
+      "retrieved_chunk_ids": [
+        "OS_Full_Notes.pdf-chunk-8",
+        "OS_Full_Notes.pdf-chunk-47",
+        "OS_Full_Notes.pdf-chunk-7",
+        "OS_Full_Notes.pdf-chunk-48",
+        "OS_Full_Notes.pdf-chunk-32"
+      ],
+      "recall_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The 1st node mentions 'OS saves current state of thread & switches to another thread of same process' and 'OS saves current state of process & switches to another process by restoring its state.'",
+          "expected_output": "In thread context switching, the OS saves the current state of a thread and switches to another thread of the same process, while in process context switching it saves the current state of a process and switches to another process by restoring its state. Thread switching does not include switching the memory address space (only the program counter, registers and stack), whereas process switching does include switching the memory address space. As a result, thread switching is fast and preserves the CPU's cache state, while process switching is slow and flushes the CPU's cache state."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The 2nd node states 'Doesn't includes switching of memory address space. (But Program counter, registers & stack are included.)' and 'Fast switching as compared to process switching.'",
+          "expected_output": "In thread context switching, the OS saves the current state of a thread and switches to another thread of the same process, while in process context switching it saves the current state of a process and switches to another process by restoring its state. Thread switching does not include switching the memory address space (only the program counter, registers and stack), whereas process switching does include switching the memory address space. As a result, thread switching is fast and preserves the CPU's cache state, while process switching is slow and flushes the CPU's cache state."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The 2nd node mentions 'Fast switching as compared to process switching' and 'CPU's cache state is preserved.'",
+          "expected_output": "In thread context switching, the OS saves the current state of a thread and switches to another thread of the same process, while in process context switching it saves the current state of a process and switches to another process by restoring its state. Thread switching does not include switching the memory address space (only the program counter, registers and stack), whereas process switching does include switching the memory address space. As a result, thread switching is fast and preserves the CPU's cache state, while process switching is slow and flushes the CPU's cache state."
+        }
+      ],
+      "precision_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The context clearly explains the difference between thread and process context switching: 'OS saves current state of thread & switches to another thread of same process.' and 'OS saves current state of process & switches to another process by restoring its state.'"
+        },
+        {
+          "verdict": "yes",
+          "reason": "This context provides detailed information on thread context switching, including 'Doesn't include switching of memory address space' and 'Fast switching as compared to process switching,' which aligns with the expected output."
+        },
+        {
+          "verdict": "no",
+          "reason": "This context focuses on multitasking and multithreading concepts, but does not directly address the specifics of context switching between threads and processes."
+        },
+        {
+          "verdict": "no",
+          "reason": "While this context mentions context switching, it primarily discusses multi-threading benefits and does not provide specific details on the differences between thread and process context switching."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The context describes process context switching: 'Switching the CPU to another process requires performing a state save of the current process and a state restore of a different process,' which is relevant to the expected output."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "multi",
+      "question": "Compare monolithic kernels and microkernels in terms of size, reliability and performance.",
+      "recall": 1.0,
+      "precision": 1.0,
+      "recall_reason": "The score is 1.00 because every sentence in the expected output aligns perfectly with the information provided by the nodes in the retrieval context, ensuring a comprehensive and accurate representation of the concepts discussed.",
+      "precision_reason": "The score is 1.00 because the relevant nodes are perfectly ranked higher than the irrelevant ones. The first node provides detailed insights into microkernels, highlighting 'Only major functions are in kernel' and 'smaller in size,' which is crucial for the comparison. The second node effectively describes monolithic kernels as 'All functions are in kernel itself' and 'Bulky in size,' directly supporting the input query. The irrelevant nodes, such as the third node discussing multitasking and multiprocessing, are appropriately ranked lower as they do not directly relate to the comparison of kernel types.",
+      "retrieved_chunk_ids": [
+        "OS_Full_Notes.pdf-chunk-13",
+        "OS_Full_Notes.pdf-chunk-12",
+        "OS_Full_Notes.pdf-chunk-4",
+        "OS_Full_Notes.pdf-chunk-10",
+        "OS_Full_Notes.pdf-chunk-87"
+      ],
+      "recall_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The sentence is attributed to the 1st node in the retrieval context, which states 'All functions are in kernel itself... Bulky in size... Less reliable, one module crashes -> whole kernel is down... High performance as communication is fast.'",
+          "expected_output": "A monolithic kernel has all functions in the kernel itself, so it is bulky, needs a lot of memory to run, and is less reliable because if one module crashes the whole kernel goes down; however, it has high performance because communication is fast with less user mode and kernel mode overhead (e.g. Linux, Unix, MS-DOS). A microkernel keeps only major functions such as memory and process management in the kernel, while file and I/O management are in user space, so it is smaller, more reliable and more stable. Its performance is slower because of the overhead of switching between user mode and kernel mode (e.g. L4 Linux, Symbian OS, MINIX)."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The sentence is attributed to the 1st node in the retrieval context, which mentions 'Only major functions are in kernel... File mgmt. and IO mgmt. are in User-space... smaller in size... More Reliable... More stable... Performance is slow... Overhead switching b/w user mode and kernel mode.'",
+          "expected_output": "A monolithic kernel has all functions in the kernel itself, so it is bulky, needs a lot of memory to run, and is less reliable because if one module crashes the whole kernel goes down; however, it has high performance because communication is fast with less user mode and kernel mode overhead (e.g. Linux, Unix, MS-DOS). A microkernel keeps only major functions such as memory and process management in the kernel, while file and I/O management are in user space, so it is smaller, more reliable and more stable. Its performance is slower because of the overhead of switching between user mode and kernel mode (e.g. L4 Linux, Symbian OS, MINIX)."
+        }
+      ],
+      "precision_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The context provides detailed information about microkernels, stating 'Only major functions are in kernel' and 'smaller in size,' which aligns with the expected output."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The context describes monolithic kernels as 'All functions are in kernel itself' and 'Bulky in size,' which directly supports the expected output."
+        },
+        {
+          "verdict": "no",
+          "reason": "This context discusses multitasking and multiprocessing, which are not directly related to the comparison of kernel types."
+        },
+        {
+          "verdict": "no",
+          "reason": "This context explains the general functions of a kernel and user space, but does not specifically address the comparison between monolithic and microkernels."
+        },
+        {
+          "verdict": "no",
+          "reason": "The context discusses segmentation and memory management, which are not relevant to the comparison of kernel types."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "multi",
+      "question": "What is a system call, and which Unix system calls are used for process control?",
+      "recall": 1.0,
+      "precision": 1.0,
+      "recall_reason": "The score is 1.00 because every sentence in the expected output is perfectly aligned with the information provided by the nodes in the retrieval context. The 4th node in the retrieval context supports the explanation of system calls and their role in transitioning between user and kernel modes, while the 2nd node accurately lists the Unix process control system calls, ensuring complete alignment with the expected output. Great job!",
+      "precision_reason": "The score is 1.00 because all relevant nodes are perfectly ranked above the irrelevant node. The first four nodes provide precise information on Unix system calls for process control, such as 'fork(), exit(), wait(),' and their interaction with the kernel, directly aligning with the input query. The fifth node, which discusses process creation and attributes without directly addressing system calls, is appropriately ranked last, ensuring the highest contextual precision.",
+      "retrieved_chunk_ids": [
+        "OS_Full_Notes.pdf-chunk-17",
+        "OS_Full_Notes.pdf-chunk-18",
+        "OS_Full_Notes.pdf-chunk-15",
+        "OS_Full_Notes.pdf-chunk-16",
+        "OS_Full_Notes.pdf-chunk-27"
+      ],
+      "recall_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The 4th node states, 'A system call is a mechanism using which a user program can request a service from the kernel for which it does not have the permission to perform.' This aligns with the sentence about system calls requesting services from the kernel.",
+          "expected_output": "A system call is a mechanism through which a user program requests a service from the kernel that it does not have permission to perform itself, such as accessing I/O devices or communicating with other programs. System calls are the only way a process can go from user mode into kernel mode, and the transition is done by software interrupts. In Unix, the process control system calls are fork(), exit() and wait()."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The 4th node mentions, 'System Calls are the only way through which a process can go into kernel mode from user mode.' This supports the sentence about system calls being the only way to transition from user mode to kernel mode.",
+          "expected_output": "A system call is a mechanism through which a user program requests a service from the kernel that it does not have permission to perform itself, such as accessing I/O devices or communicating with other programs. System calls are the only way a process can go from user mode into kernel mode, and the transition is done by software interrupts. In Unix, the process control system calls are fork(), exit() and wait()."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The 2nd node lists Unix system calls including 'fork(), exit(), wait()' under Process Control, which matches the sentence about Unix process control system calls.",
+          "expected_output": "A system call is a mechanism through which a user program requests a service from the kernel that it does not have permission to perform itself, such as accessing I/O devices or communicating with other programs. System calls are the only way a process can go from user mode into kernel mode, and the transition is done by software interrupts. In Unix, the process control system calls are fork(), exit() and wait()."
+        }
+      ],
+      "precision_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The context lists 'create process, terminate process' under Process Control, which aligns with the expected output mentioning 'fork(), exit() and wait()' as process control system calls."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The context explicitly mentions 'fork(), exit(), wait()' under Unix system calls for Process Control, directly supporting the expected output."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The context explains how system calls interact with the kernel, mentioning 'Transitions from US to KS done by software interrupts,' which aligns with the expected output's explanation of system calls."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The context provides a definition of a system call, stating 'A system call is a mechanism using which a user program can request a service from the kernel,' which matches the expected output's definition."
+        },
+        {
+          "verdict": "no",
+          "reason": "The context focuses on the creation and attributes of a process, which is not directly relevant to the definition or examples of system calls for process control."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "multi",
+      "question": "What is the convoy effect, and which of FCFS, SJF and Round Robin scheduling suffer from it?",
+      "recall": 1.0,
+      "precision": 0.95,
+      "recall_reason": "The score is 1.00 because every sentence in the expected output is directly supported by nodes in the retrieval context. The 5th node in the retrieval context accurately describes the convoy effect, aligning with the first sentence. The 1st node confirms FCFS suffers from the convoy effect, supporting the second sentence. The 5th node's description of non-preemptive SJF matches the third sentence, and the 2nd node verifies that preemptive SJF and Round Robin do not experience the convoy effect, as stated in the final sentence. Great job on the perfect alignment!",
+      "precision_reason": "The score is 0.95 because the relevant nodes are predominantly ranked higher, effectively addressing the input query. The first node provides a clear list of scheduling algorithms affected by the convoy effect, while the second and third nodes offer specific insights into Round Robin and FCFS, respectively. However, the fourth node, ranked fourth, discusses multi-level feedback queue scheduling, which is not pertinent to the convoy effect in the context of FCFS, SJF, or Round Robin. This slightly impacts the score, as ideally, all irrelevant nodes should be ranked lower than relevant ones.",
+      "retrieved_chunk_ids": [
+        "OS_Full_Notes.pdf-chunk-45",
+        "OS_Full_Notes.pdf-chunk-41",
+        "OS_Full_Notes.pdf-chunk-35",
+        "OS_Full_Notes.pdf-chunk-43",
+        "OS_Full_Notes.pdf-chunk-38"
+      ],
+      "recall_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The 5th node in the retrieval context describes the convoy effect as 'many processes...are blocked by one process holding that resource for a long time.'",
+          "expected_output": "The convoy effect is a situation where many processes that need to use a resource for a short time are blocked by one process holding that resource for a long time, which causes poor resource management. FCFS suffers from it, because one process with a long burst time strongly increases the average waiting time of the others. Non-preemptive SJF also suffers from it if the very first process in the ready state has a large burst time, while preemptive SJF and Round Robin have no convoy effect."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The 1st node in the retrieval context states 'FCFS...Yes' under the convoy effect column, indicating it suffers from the convoy effect.",
+          "expected_output": "The convoy effect is a situation where many processes that need to use a resource for a short time are blocked by one process holding that resource for a long time, which causes poor resource management. FCFS suffers from it, because one process with a long burst time strongly increases the average waiting time of the others. Non-preemptive SJF also suffers from it if the very first process in the ready state has a large burst time, while preemptive SJF and Round Robin have no convoy effect."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The 5th node mentions 'Convoy Effect is a situation where...one process holding that resource for a long time,' aligning with the description of non-preemptive SJF.",
+          "expected_output": "The convoy effect is a situation where many processes that need to use a resource for a short time are blocked by one process holding that resource for a long time, which causes poor resource management. FCFS suffers from it, because one process with a long burst time strongly increases the average waiting time of the others. Non-preemptive SJF also suffers from it if the very first process in the ready state has a large burst time, while preemptive SJF and Round Robin have no convoy effect."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The 2nd node states 'Round robin scheduling...No convoy effect,' confirming that preemptive SJF and Round Robin have no convoy effect.",
+          "expected_output": "The convoy effect is a situation where many processes that need to use a resource for a short time are blocked by one process holding that resource for a long time, which causes poor resource management. FCFS suffers from it, because one process with a long burst time strongly increases the average waiting time of the others. Non-preemptive SJF also suffers from it if the very first process in the ready state has a large burst time, while preemptive SJF and Round Robin have no convoy effect."
+        }
+      ],
+      "precision_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The document explicitly states 'Convoy effect Yes Yes No Yes Yes No Yes Yes', indicating which scheduling algorithms suffer from the convoy effect."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The document mentions 'Round robin scheduling (RR)... [No convoy effect]', confirming that Round Robin does not suffer from the convoy effect."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The document discusses 'Convoy Effect' in the context of FCFS, explaining how 'a process with long burst time may starve less burst time process', which aligns with the expected output."
+        },
+        {
+          "verdict": "no",
+          "reason": "The document primarily discusses multi-level feedback queue scheduling and does not provide specific information about the convoy effect in relation to FCFS, SJF, or Round Robin."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The document provides a definition of the 'Convoy Effect' and explains its impact on resource management, which is directly relevant to the expected output."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "multi",
+      "question": "What are the disadvantages of mutex locks, and how does a condition variable avoid busy waiting?",
+      "recall": 1.0,
+      "precision": 1.0,
+      "recall_reason": "The score is 1.00 because every sentence in the expected output is directly supported by nodes in the retrieval context, with no unsupportive reasons present. This indicates a perfect alignment between the expected output and the retrieval context, showcasing a comprehensive understanding and recall of the material.",
+      "precision_reason": "The score is 1.00 because the relevant nodes are perfectly ranked higher than the irrelevant ones. The first node in the retrieval contexts directly addresses the disadvantages of mutex locks by mentioning 'Contention: one thread has acquired the lock, other threads will be busy waiting, what if thread that had acquired the lock dies, then all other threads will be in infinite waiting.' The second node effectively explains how condition variables avoid busy waiting by stating 'The condition variable is a synchronization primitive that lets the thread wait until a certain condition occurs... To avoid busy waiting.' The irrelevant nodes, such as the third node discussing race conditions and mutual exclusion, are appropriately ranked lower as they do not specifically address the input query.",
+      "retrieved_chunk_ids": [
+        "OS_Full_Notes.pdf-chunk-52",
+        "OS_Full_Notes.pdf-chunk-53",
+        "OS_Full_Notes.pdf-chunk-51",
+        "OS_Full_Notes.pdf-chunk-62",
+        "OS_Full_Notes.pdf-chunk-54"
+      ],
+      "recall_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The sentence is attributed to the 1st node: 'Contention: one thread has acquired the lock, other threads will be busy waiting...'.",
+          "expected_output": "Mutex locks suffer from contention: while one thread holds the lock the other threads busy-wait, and if the thread holding the lock dies, all the others wait forever. Locks can also cause deadlocks, make debugging harder, and lead to starvation of high-priority threads. A condition variable works with a lock and lets a thread wait until a certain condition occurs: when the thread enters the wait state it releases the lock and waits until another thread notifies it, then reacquires the lock when it runs again. This avoids busy waiting, and there is no contention."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The sentence is attributed to the 1st node: 'Disadvantages:...Deadlocks...Starvation of high priority threads.'.",
+          "expected_output": "Mutex locks suffer from contention: while one thread holds the lock the other threads busy-wait, and if the thread holding the lock dies, all the others wait forever. Locks can also cause deadlocks, make debugging harder, and lead to starvation of high-priority threads. A condition variable works with a lock and lets a thread wait until a certain condition occurs: when the thread enters the wait state it releases the lock and waits until another thread notifies it, then reacquires the lock when it runs again. This avoids busy waiting, and there is no contention."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The sentence is attributed to the 2nd node: 'The condition variable is a synchronization primitive that lets the thread wait until a certain condition occurs.'.",
+          "expected_output": "Mutex locks suffer from contention: while one thread holds the lock the other threads busy-wait, and if the thread holding the lock dies, all the others wait forever. Locks can also cause deadlocks, make debugging harder, and lead to starvation of high-priority threads. A condition variable works with a lock and lets a thread wait until a certain condition occurs: when the thread enters the wait state it releases the lock and waits until another thread notifies it, then reacquires the lock when it runs again. This avoids busy waiting, and there is no contention."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The sentence is attributed to the 2nd node: 'When a thread enters the wait state, it will release the lock and wait until another thread notifies...'.",
+          "expected_output": "Mutex locks suffer from contention: while one thread holds the lock the other threads busy-wait, and if the thread holding the lock dies, all the others wait forever. Locks can also cause deadlocks, make debugging harder, and lead to starvation of high-priority threads. A condition variable works with a lock and lets a thread wait until a certain condition occurs: when the thread enters the wait state it releases the lock and waits until another thread notifies it, then reacquires the lock when it runs again. This avoids busy waiting, and there is no contention."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The sentence is attributed to the 2nd node: 'To avoid busy waiting. Contention is not here.'.",
+          "expected_output": "Mutex locks suffer from contention: while one thread holds the lock the other threads busy-wait, and if the thread holding the lock dies, all the others wait forever. Locks can also cause deadlocks, make debugging harder, and lead to starvation of high-priority threads. A condition variable works with a lock and lets a thread wait until a certain condition occurs: when the thread enters the wait state it releases the lock and waits until another thread notifies it, then reacquires the lock when it runs again. This avoids busy waiting, and there is no contention."
+        }
+      ],
+      "precision_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The context mentions 'Disadvantages: Contention: one thread has acquired the lock, other threads will be busy waiting, what if thread that had acquired the lock dies, then all other threads will be in infinite waiting.' This directly addresses the disadvantages of mutex locks."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The context explains 'The condition variable is a synchronization primitive that lets the thread wait until a certain condition occurs... To avoid busy waiting.' This directly explains how condition variables avoid busy waiting."
+        },
+        {
+          "verdict": "no",
+          "reason": "This context discusses race conditions and mutual exclusion but does not specifically address the disadvantages of mutex locks or how condition variables avoid busy waiting."
+        },
+        {
+          "verdict": "no",
+          "reason": "This context focuses on deadlock prevention and avoidance, which is not directly relevant to the disadvantages of mutex locks or the role of condition variables in avoiding busy waiting."
+        },
+        {
+          "verdict": "no",
+          "reason": "This context discusses semaphores and their role in synchronization but does not specifically address the disadvantages of mutex locks or how condition variables avoid busy waiting."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "multi",
+      "question": "How can the semaphore solution to the dining philosophers problem lead to deadlock, and what rules make it deadlock-free?",
+      "recall": 1.0,
+      "precision": 1.0,
+      "recall_reason": "The score is 1.00 because every sentence in the expected output is directly supported by nodes in the retrieval context, ensuring complete alignment and accuracy.",
+      "precision_reason": "The score is 1.00 because all relevant nodes are ranked higher than irrelevant nodes. The first three nodes provide detailed explanations on the semaphore solution to the dining philosophers problem, including potential deadlock scenarios and rules to prevent it, such as the odd-even rule and limiting the number of philosophers. The fourth and fifth nodes, which are less relevant, discuss deadlock in general terms and unrelated methods like the Banker Algorithm, and are appropriately ranked lower.",
+      "retrieved_chunk_ids": [
+        "OS_Full_Notes.pdf-chunk-56",
+        "OS_Full_Notes.pdf-chunk-57",
+        "OS_Full_Notes.pdf-chunk-58",
+        "OS_Full_Notes.pdf-chunk-62",
+        "OS_Full_Notes.pdf-chunk-66"
+      ],
+      "recall_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The 1st node mentions 'Each fork is a binary semaphore' and 'A ph. Calls wait() operation to acquire a fork.'",
+          "expected_output": "In the semaphore solution, each fork is a binary semaphore that a philosopher acquires with wait() and releases with signal(). If all 5 philosophers get hungry at the same time and each picks up their left fork, all fork semaphores become 0 and each philosopher waits forever for the right fork, which is a deadlock. To avoid it, allow at most 4 philosophers to sit at the same time, allow a philosopher to pick up forks only if both are available (picking them up atomically in a critical section), or use the odd-even rule where an odd philosopher picks up the left fork first and an even philosopher picks up the right fork first."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The 2nd node describes the scenario where 'all 5 ph. Become hungry at the same time and each picks up their left fork, then All fork semaphores would be 0.'",
+          "expected_output": "In the semaphore solution, each fork is a binary semaphore that a philosopher acquires with wait() and releases with signal(). If all 5 philosophers get hungry at the same time and each picks up their left fork, all fork semaphores become 0 and each philosopher waits forever for the right fork, which is a deadlock. To avoid it, allow at most 4 philosophers to sit at the same time, allow a philosopher to pick up forks only if both are available (picking them up atomically in a critical section), or use the odd-even rule where an odd philosopher picks up the left fork first and an even philosopher picks up the right fork first."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The 2nd node suggests methods to avoid deadlock, including 'Allow at most 4 ph. To be sitting simultaneously' and 'pick them up in a critical section (atomically).'",
+          "expected_output": "In the semaphore solution, each fork is a binary semaphore that a philosopher acquires with wait() and releases with signal(). If all 5 philosophers get hungry at the same time and each picks up their left fork, all fork semaphores become 0 and each philosopher waits forever for the right fork, which is a deadlock. To avoid it, allow at most 4 philosophers to sit at the same time, allow a philosopher to pick up forks only if both are available (picking them up atomically in a critical section), or use the odd-even rule where an odd philosopher picks up the left fork first and an even philosopher picks up the right fork first."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The 3rd node describes the 'Odd-even rule' where 'an odd ph. Picks up first his left fork and then his right fork.'",
+          "expected_output": "In the semaphore solution, each fork is a binary semaphore that a philosopher acquires with wait() and releases with signal(). If all 5 philosophers get hungry at the same time and each picks up their left fork, all fork semaphores become 0 and each philosopher waits forever for the right fork, which is a deadlock. To avoid it, allow at most 4 philosophers to sit at the same time, allow a philosopher to pick up forks only if both are available (picking them up atomically in a critical section), or use the odd-even rule where an odd philosopher picks up the left fork first and an even philosopher picks up the right fork first."
+        }
+      ],
+      "precision_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The context describes the setup of the dining philosophers problem, including the use of semaphores for forks and the potential for deadlock when all philosophers pick up their left fork."
+        },
+        {
+          "verdict": "yes",
+          "reason": "This context explains how deadlock occurs when all philosophers pick up their left fork and provides methods to avoid deadlock, such as allowing only 4 philosophers to sit at once or picking up forks atomically."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The context introduces the odd-even rule as a method to prevent deadlock, which is part of the expected output's solution."
+        },
+        {
+          "verdict": "no",
+          "reason": "This context discusses deadlock prevention and avoidance in general terms, not specifically related to the dining philosophers problem."
+        },
+        {
+          "verdict": "no",
+          "reason": "The context focuses on deadlock avoidance methods like the Banker Algorithm, which is not directly applicable to the semaphore solution of the dining philosophers problem."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "multi",
+      "question": "What are the four necessary conditions for deadlock, and how does deadlock prevention stop the circular wait condition?",
+      "recall": 1.0,
+      "precision": 0.9166666666666666,
+      "recall_reason": "The score is 1.00 because every sentence in the expected output is directly supported by the nodes in the retrieval context. The detailed explanation of deadlock conditions aligns perfectly with the 2nd node, while the strategy for deadlock prevention is corroborated by the 1st node. Additionally, the method to prevent circular wait is clearly outlined in the 4th node. Great job on achieving a perfect match!",
+      "precision_reason": "The score is 0.92 because the relevant nodes are mostly ranked higher than the irrelevant ones. The first node provides a direct explanation of deadlock prevention, aligning well with the input. The second node lists the necessary conditions for deadlock, which is crucial information. However, the third node, ranked third, discusses deadlock detection and recovery, which is not directly relevant to the input. This slightly affects the score as it should be ranked lower. The fourth node correctly addresses the prevention of 'Circular wait', maintaining relevance. Finally, the fifth node, which focuses on deadlock avoidance, is less relevant and appropriately ranked lower.",
+      "retrieved_chunk_ids": [
+        "OS_Full_Notes.pdf-chunk-62",
+        "OS_Full_Notes.pdf-chunk-61",
+        "OS_Full_Notes.pdf-chunk-68",
+        "OS_Full_Notes.pdf-chunk-64",
+        "OS_Full_Notes.pdf-chunk-66"
+      ],
+      "recall_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The sentence describes the four conditions for deadlock, which are detailed in the 2nd node: 'Mutual exclusion', 'Hold & Wait', 'No-preemption', and 'Circular wait'.",
+          "expected_output": "A deadlock needs four conditions to hold at the same time: mutual exclusion (only one process at a time can use a resource), hold and wait (a process holds at least one resource while waiting for others held by other processes), no preemption (resources are only released voluntarily by the process), and circular wait (a set of processes where each waits for a resource held by the next). Deadlock prevention works by making sure at least one of these conditions cannot hold. Circular wait is prevented by imposing a proper ordering of resource allocation, for example every process tries to lock R1 before R2, so whichever process locks R1 first will get R2."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The sentence aligns with the 1st node's explanation of deadlock prevention: 'by ensuring at least one of the necessary conditions cannot hold.'",
+          "expected_output": "A deadlock needs four conditions to hold at the same time: mutual exclusion (only one process at a time can use a resource), hold and wait (a process holds at least one resource while waiting for others held by other processes), no preemption (resources are only released voluntarily by the process), and circular wait (a set of processes where each waits for a resource held by the next). Deadlock prevention works by making sure at least one of these conditions cannot hold. Circular wait is prevented by imposing a proper ordering of resource allocation, for example every process tries to lock R1 before R2, so whichever process locks R1 first will get R2."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The sentence is supported by the 4th node, which discusses preventing circular wait by 'imposing a proper ordering of resource allocation.'",
+          "expected_output": "A deadlock needs four conditions to hold at the same time: mutual exclusion (only one process at a time can use a resource), hold and wait (a process holds at least one resource while waiting for others held by other processes), no preemption (resources are only released voluntarily by the process), and circular wait (a set of processes where each waits for a resource held by the next). Deadlock prevention works by making sure at least one of these conditions cannot hold. Circular wait is prevented by imposing a proper ordering of resource allocation, for example every process tries to lock R1 before R2, so whichever process locks R1 first will get R2."
+        }
+      ],
+      "precision_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The context mentions 'Deadlock Prevention: by ensuring at least one of the necessary conditions cannot hold.' This directly relates to the expected output about deadlock prevention."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The context lists the four necessary conditions for deadlock: 'Hold & Wait', 'No-preemption', and 'Circular wait', which are part of the expected output."
+        },
+        {
+          "verdict": "no",
+          "reason": "This context discusses deadlock detection and recovery, which is not directly relevant to the expected output about deadlock prevention and conditions."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The context explains how 'Circular wait' can be prevented by 'impose a proper ordering of resource allocation', which aligns with the expected output."
+        },
+        {
+          "verdict": "no",
+          "reason": "This context focuses on deadlock avoidance and safe states, which is not directly relevant to the expected output about deadlock prevention and conditions."
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "type": "multi",
+      "question": "How does the OS use the relocation and limit registers to protect memory?",
+      "recall": 1.0,
+      "precision": 1.0,
+      "recall_reason": "The score is 1.00 because every sentence in the expected output is fully supported by the nodes in the retrieval context, ensuring a perfect match and comprehensive coverage of the topic.",
+      "precision_reason": "The score is 1.00 because the relevant nodes are perfectly ranked higher than the irrelevant ones. The first node provides a clear explanation that 'the relocation register contains value of smallest physical address (Base address [R]); the limit register contains the range of logical addresses,' which directly relates to the input. The second node further supports this by stating that 'MMU maps the logical address dynamically by adding the value in the relocation register' and 'the dispatcher loads the relocation and limit registers with the correct values as part of the context switch.' The irrelevant nodes, starting from the third, discuss broader topics like 'Physical Address Space' and 'runtime mapping from virtual to physical address,' which do not directly address the specific question about relocation and limit registers, ensuring they are ranked lower.",
+      "retrieved_chunk_ids": [
+        "OS_Full_Notes.pdf-chunk-72",
+        "OS_Full_Notes.pdf-chunk-73",
+        "OS_Full_Notes.pdf-chunk-71",
+        "OS_Full_Notes.pdf-chunk-69",
+        "OS_Full_Notes.pdf-chunk-9"
+      ],
+      "recall_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The sentence is supported by the 1st node: 'The relocation register contains value of smallest physical address (Base address [R]); the limit register contains the range of logical addresses...'.",
+          "expected_output": "The relocation register holds the smallest physical address (the base address), and the limit register holds the range of logical addresses; each logical address must be less than the limit register. The MMU maps a logical address dynamically by adding the value in the relocation register. The dispatcher loads these registers with the correct values as part of the context switch, and because every address the CPU generates is checked against them, the OS and other users' programs and data are protected. Any attempt by a user-mode program to access OS memory or other users' memory causes a trap, which the OS treats as a fatal error."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The sentence is supported by the 1st node: 'Each logical address must be less than the limit register.'.",
+          "expected_output": "The relocation register holds the smallest physical address (the base address), and the limit register holds the range of logical addresses; each logical address must be less than the limit register. The MMU maps a logical address dynamically by adding the value in the relocation register. The dispatcher loads these registers with the correct values as part of the context switch, and because every address the CPU generates is checked against them, the OS and other users' programs and data are protected. Any attempt by a user-mode program to access OS memory or other users' memory causes a trap, which the OS treats as a fatal error."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The sentence is supported by the 2nd node: 'MMU maps the logical address dynamically by adding the value in the relocation register.'.",
+          "expected_output": "The relocation register holds the smallest physical address (the base address), and the limit register holds the range of logical addresses; each logical address must be less than the limit register. The MMU maps a logical address dynamically by adding the value in the relocation register. The dispatcher loads these registers with the correct values as part of the context switch, and because every address the CPU generates is checked against them, the OS and other users' programs and data are protected. Any attempt by a user-mode program to access OS memory or other users' memory causes a trap, which the OS treats as a fatal error."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The sentence is supported by the 2nd node: 'the dispatcher loads the relocation and limit registers with the correct values as part of the context switch...'.",
+          "expected_output": "The relocation register holds the smallest physical address (the base address), and the limit register holds the range of logical addresses; each logical address must be less than the limit register. The MMU maps a logical address dynamically by adding the value in the relocation register. The dispatcher loads these registers with the correct values as part of the context switch, and because every address the CPU generates is checked against them, the OS and other users' programs and data are protected. Any attempt by a user-mode program to access OS memory or other users' memory causes a trap, which the OS treats as a fatal error."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The sentence is supported by the 2nd node: 'Since every address generated by the CPU (Logical address) is checked against these registers, we can protect both OS and other users' programs and data...'.",
+          "expected_output": "The relocation register holds the smallest physical address (the base address), and the limit register holds the range of logical addresses; each logical address must be less than the limit register. The MMU maps a logical address dynamically by adding the value in the relocation register. The dispatcher loads these registers with the correct values as part of the context switch, and because every address the CPU generates is checked against them, the OS and other users' programs and data are protected. Any attempt by a user-mode program to access OS memory or other users' memory causes a trap, which the OS treats as a fatal error."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The sentence is supported by the 2nd node: 'Any attempt by a program executing in user mode to access the OS memory or other uses' memory results in a trap in the OS, which treat the attempt as a fatal error.'.",
+          "expected_output": "The relocation register holds the smallest physical address (the base address), and the limit register holds the range of logical addresses; each logical address must be less than the limit register. The MMU maps a logical address dynamically by adding the value in the relocation register. The dispatcher loads these registers with the correct values as part of the context switch, and because every address the CPU generates is checked against them, the OS and other users' programs and data are protected. Any attempt by a user-mode program to access OS memory or other users' memory causes a trap, which the OS treats as a fatal error."
+        }
+      ],
+      "precision_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The context explains that 'the relocation register contains value of smallest physical address (Base address [R]); the limit register contains the range of logical addresses.' This directly relates to the expected output."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The context states that 'MMU maps the logical address dynamically by adding the value in the relocation register' and 'the dispatcher loads the relocation and limit registers with the correct values as part of the context switch.' This aligns with the expected output."
+        },
+        {
+          "verdict": "no",
+          "reason": "The context discusses 'Physical Address Space' and 'runtime mapping from virtual to physical address,' which is not directly relevant to the specific question about relocation and limit registers."
+        },
+        {
+          "verdict": "no",
+          "reason": "The context focuses on 'Logical versus Physical Address Space' and 'Multi-programming environment,' which does not directly address the use of relocation and limit registers for memory protection."
+        },
+        {
+          "verdict": "no",
+          "reason": "The context mentions 'switching of memory address space' but lacks specific details about relocation and limit registers, making it irrelevant to the expected output."
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "type": "multi",
+      "question": "Why is paging slow, and how does the TLB make it faster?",
+      "recall": 1.0,
+      "precision": 0.9166666666666666,
+      "recall_reason": "The score is 1.00 because every sentence in the expected output is directly supported by the nodes in the retrieval context, ensuring a perfect match. Great job!",
+      "precision_reason": "The score is 0.92 because the relevant nodes are mostly ranked higher than the irrelevant ones. The first and second nodes effectively address the input by explaining that 'paging is slow' due to 'too many memory references' and how the 'Translation Look-aside buffer (TLB)' speeds up the process. However, the third node, which is irrelevant as it discusses 'logical addresses and page tables' without addressing the input question, is ranked higher than the fourth node. The fourth node provides relevant information about 'ASIDs in the TLB' and their role in efficiency. Additionally, the fifth node, which focuses on 'demand paging and page replacement algorithms,' is correctly ranked lower as it does not directly relate to the input question.",
+      "retrieved_chunk_ids": [
+        "OS_Full_Notes.pdf-chunk-83",
+        "OS_Full_Notes.pdf-chunk-84",
+        "OS_Full_Notes.pdf-chunk-82",
+        "OS_Full_Notes.pdf-chunk-85",
+        "OS_Full_Notes.pdf-chunk-91"
+      ],
+      "recall_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The 1st node mentions 'paging is slow' due to 'too many memory references' needed to access physical memory.",
+          "expected_output": "Paging is slow because the page table is stored in main memory, so too many memory references are needed to reach the desired location in physical memory. The Translation Look-aside Buffer (TLB) is hardware support for this: a high-speed hardware cache that stores key-value entries. After the frame address for a page number is found using the page table, an entry is put into the TLB, so next time the mapping can be read from the TLB directly without referencing the page table. Each TLB entry also stores an address space identifier (ASID) for the process, and if it does not match the currently running process, the lookup is treated as a TLB miss."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The 1st node describes the TLB as 'hardware support to speed-up paging process' and 'a hardware cache, high speed memory.'",
+          "expected_output": "Paging is slow because the page table is stored in main memory, so too many memory references are needed to reach the desired location in physical memory. The Translation Look-aside Buffer (TLB) is hardware support for this: a high-speed hardware cache that stores key-value entries. After the frame address for a page number is found using the page table, an entry is put into the TLB, so next time the mapping can be read from the TLB directly without referencing the page table. Each TLB entry also stores an address space identifier (ASID) for the process, and if it does not match the currently running process, the lookup is treated as a TLB miss."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The 2nd node explains that after finding the frame address using the page table, an entry is put into the TLB for faster access next time.",
+          "expected_output": "Paging is slow because the page table is stored in main memory, so too many memory references are needed to reach the desired location in physical memory. The Translation Look-aside Buffer (TLB) is hardware support for this: a high-speed hardware cache that stores key-value entries. After the frame address for a page number is found using the page table, an entry is put into the TLB, so next time the mapping can be read from the TLB directly without referencing the page table. Each TLB entry also stores an address space identifier (ASID) for the process, and if it does not match the currently running process, the lookup is treated as a TLB miss."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The 2nd node mentions that each TLB entry stores an ASID, which is used to identify processes and ensure correct TLB entries.",
+          "expected_output": "Paging is slow because the page table is stored in main memory, so too many memory references are needed to reach the desired location in physical memory. The Translation Look-aside Buffer (TLB) is hardware support for this: a high-speed hardware cache that stores key-value entries. After the frame address for a page number is found using the page table, an entry is put into the TLB, so next time the mapping can be read from the TLB directly without referencing the page table. Each TLB entry also stores an address space identifier (ASID) for the process, and if it does not match the currently running process, the lookup is treated as a TLB miss."
+        }
+      ],
+      "precision_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The context explains that 'paging is slow' due to 'too many memory references to access the desired location in physical memory' and mentions the 'Translation Look-aside buffer (TLB)' as 'hardware support to speed-up paging process.' This directly addresses the input question."
+        },
+        {
+          "verdict": "yes",
+          "reason": "This context provides details on why paging is slow, stating 'Page table is stored in main memory & because of this when the memory references is made the translation is slow.' It also explains how the TLB speeds up the process by allowing 'values from TLB directly without referencing actual page table.'"
+        },
+        {
+          "verdict": "no",
+          "reason": "While this context discusses the structure of logical addresses and page tables, it does not directly address why paging is slow or how the TLB makes it faster."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The context explains the role of ASIDs in the TLB, stating 'ASID uniquely identifies each process and is used to provide address space protection.' This is relevant to understanding how the TLB functions efficiently."
+        },
+        {
+          "verdict": "no",
+          "reason": "This context focuses on demand paging and page replacement algorithms, which are not directly related to the question of why paging is slow or how the TLB improves speed."
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "type": "multi",
+      "question": "In demand paging, how does the OS know whether a page is in memory, and what steps does it take to handle a page fault?",
+      "recall": 1.0,
+      "precision": 0.5833333333333333,
+      "recall_reason": "The score is 1.00 because every sentence in the expected output is directly supported by nodes in the retrieval context, showcasing a perfect alignment between the expected information and the provided context. Great job!",
+      "precision_reason": "The score is 0.58 because the relevant nodes, ranked second and third, effectively address the input by explaining the 'valid-invalid bit scheme' and 'procedure for handling a page fault'. However, the first node, which is irrelevant, is ranked higher and discusses 'storage of least used pages' without addressing the input. Additionally, the fourth and fifth nodes, also irrelevant, are ranked lower but still present, discussing 'page replacement algorithms' and 'structure of the page table' without directly answering the input question.",
+      "retrieved_chunk_ids": [
+        "OS_Full_Notes.pdf-chunk-91",
+        "OS_Full_Notes.pdf-chunk-92",
+        "OS_Full_Notes.pdf-chunk-93",
+        "OS_Full_Notes.pdf-chunk-96",
+        "OS_Full_Notes.pdf-chunk-82"
+      ],
+      "recall_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The 2nd node mentions 'valid-invalid bit scheme in the page table' and explains '1 means...in memory' and '0 means...on the disk'.",
+          "expected_output": "Demand paging uses a valid-invalid bit in the page table: 1 means the page is legal and in memory, and 0 means the page is either not valid or valid but currently on the disk. Accessing a page marked invalid causes a page fault, which traps to the OS. The OS checks an internal table in the process's PCB to see whether the reference was valid, throwing an exception if it was not; if it was valid, it finds a free frame from the free-frame list, schedules a disk operation to read the page into that frame, updates the page table when the read completes, and restarts the instruction that was interrupted by the trap."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The 3rd node states 'access to a page marked invalid causes page fault...trap to the OS'.",
+          "expected_output": "Demand paging uses a valid-invalid bit in the page table: 1 means the page is legal and in memory, and 0 means the page is either not valid or valid but currently on the disk. Accessing a page marked invalid causes a page fault, which traps to the OS. The OS checks an internal table in the process's PCB to see whether the reference was valid, throwing an exception if it was not; if it was valid, it finds a free frame from the free-frame list, schedules a disk operation to read the page into that frame, updates the page table when the read completes, and restarts the instruction that was interrupted by the trap."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The 3rd node describes 'Check an internal table (in PCB of the process)...valid or invalid memory access'.",
+          "expected_output": "Demand paging uses a valid-invalid bit in the page table: 1 means the page is legal and in memory, and 0 means the page is either not valid or valid but currently on the disk. Accessing a page marked invalid causes a page fault, which traps to the OS. The OS checks an internal table in the process's PCB to see whether the reference was valid, throwing an exception if it was not; if it was valid, it finds a free frame from the free-frame list, schedules a disk operation to read the page into that frame, updates the page table when the read completes, and restarts the instruction that was interrupted by the trap."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The 3rd node mentions 'If ref. is valid, pager will swap-in the page...find a free frame (from free-frame list)'.",
+          "expected_output": "Demand paging uses a valid-invalid bit in the page table: 1 means the page is legal and in memory, and 0 means the page is either not valid or valid but currently on the disk. Accessing a page marked invalid causes a page fault, which traps to the OS. The OS checks an internal table in the process's PCB to see whether the reference was valid, throwing an exception if it was not; if it was valid, it finds a free frame from the free-frame list, schedules a disk operation to read the page into that frame, updates the page table when the read completes, and restarts the instruction that was interrupted by the trap."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The 3rd node states 'Schedule a disk operation to read the desired page into the newly allocated frame'.",
+          "expected_output": "Demand paging uses a valid-invalid bit in the page table: 1 means the page is legal and in memory, and 0 means the page is either not valid or valid but currently on the disk. Accessing a page marked invalid causes a page fault, which traps to the OS. The OS checks an internal table in the process's PCB to see whether the reference was valid, throwing an exception if it was not; if it was valid, it finds a free frame from the free-frame list, schedules a disk operation to read the page into that frame, updates the page table when the read completes, and restarts the instruction that was interrupted by the trap."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The 3rd node describes 'restart the instruction that was interrupted by the trap' as part of handling page faults.",
+          "expected_output": "Demand paging uses a valid-invalid bit in the page table: 1 means the page is legal and in memory, and 0 means the page is either not valid or valid but currently on the disk. Accessing a page marked invalid causes a page fault, which traps to the OS. The OS checks an internal table in the process's PCB to see whether the reference was valid, throwing an exception if it was not; if it was valid, it finds a free frame from the free-frame list, schedules a disk operation to read the page into that frame, updates the page table when the read completes, and restarts the instruction that was interrupted by the trap."
+        }
+      ],
+      "precision_verdicts": [
+        {
+          "verdict": "no",
+          "reason": "The context discusses the storage of least used pages in secondary memory and page replacement algorithms, but does not address how the OS knows if a page is in memory or the steps for handling a page fault."
+        },
+        {
+          "verdict": "yes",
+          "reason": "This context explains the valid-invalid bit scheme in the page table, which is crucial for determining if a page is in memory, directly addressing part of the expected output."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The context describes the procedure for handling a page fault, including checking the internal table in the PCB and scheduling a disk operation, which aligns with the expected output."
+        },
+        {
+          "verdict": "no",
+          "reason": "While this context discusses page replacement algorithms, it does not provide information on how the OS determines if a page is in memory or the specific steps for handling a page fault."
+        },
+        {
+          "verdict": "no",
+          "reason": "This context focuses on the structure and function of the page table and paging in general, but does not specifically address the valid-invalid bit or the page fault handling process."
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "type": "single",
+      "question": "What problems would arise if a computer had no operating system?",
+      "recall": 1.0,
+      "precision": 0.8333333333333333,
+      "recall_reason": "The score is 1.00 because every sentence in the expected output is perfectly aligned with the information provided by the 1st node in the retrieval context. This demonstrates a flawless match, highlighting the comprehensive coverage of the topic. Great job!",
+      "precision_reason": "The score is 0.83 because the first node effectively highlights the problems of not having an OS, such as 'Bulky and complex app. (Hardware interaction code must be in app's code base)', 'Resource exploitation by 1 App.', and 'No memory protection.' The third node also supports this by reiterating 'Resource exploitation by 1 App.' and 'No memory protection.' However, the second node, ranked second, discusses the BIOS and UEFI, which are related to the boot process and not directly relevant to the absence of an operating system. Similarly, the fourth node, ranked fourth, focuses on the goals and types of operating systems, which do not directly address the problems without an OS. Lastly, the fifth node, ranked fifth, describes OS components but does not directly address the absence of an OS. These irrelevant nodes being ranked higher than some relevant ones slightly lowered the score.",
+      "retrieved_chunk_ids": [
+        "OS_Full_Notes.pdf-chunk-0",
+        "OS_Full_Notes.pdf-chunk-19",
+        "OS_Full_Notes.pdf-chunk-1",
+        "OS_Full_Notes.pdf-chunk-2",
+        "OS_Full_Notes.pdf-chunk-10"
+      ],
+      "recall_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The 1st node in the retrieval context mentions 'Bulky and complex app. (Hardware interaction code must be in app's code base)' which aligns with the sentence.",
+          "expected_output": "Without an operating system, apps would be bulky and complex, because the code for interacting with the hardware would have to be in each app's code base. A single app could exploit all the resources, and there would be no memory protection."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The 1st node states 'Resource exploitation by 1 App.' which corresponds to the sentence about a single app exploiting all resources.",
+          "expected_output": "Without an operating system, apps would be bulky and complex, because the code for interacting with the hardware would have to be in each app's code base. A single app could exploit all the resources, and there would be no memory protection."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The 1st node mentions 'No memory protection.' which directly relates to the sentence about lack of memory protection.",
+          "expected_output": "Without an operating system, apps would be bulky and complex, because the code for interacting with the hardware would have to be in each app's code base. A single app could exploit all the resources, and there would be no memory protection."
+        }
+      ],
+      "precision_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The context explicitly states the problems that arise without an OS: 'Bulky and complex app. (Hardware interaction code must be in app's code base)', 'Resource exploitation by 1 App.', and 'No memory protection.' This directly aligns with the expected output."
+        },
+        {
+          "verdict": "no",
+          "reason": "This context discusses the BIOS and UEFI, which are related to the boot process and not directly relevant to the problems arising from the absence of an operating system."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The context reiterates the issues of 'Resource exploitation by 1 App.' and 'No memory protection,' which are key points in the expected output."
+        },
+        {
+          "verdict": "no",
+          "reason": "This context focuses on the goals and types of operating systems, which do not directly address the problems that arise without an operating system."
+        },
+        {
+          "verdict": "no",
+          "reason": "This context describes the components of an OS, such as the kernel and user space, but does not directly address the problems that arise if there is no operating system."
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "type": "single",
+      "question": "What are the drawbacks of a batch-processing operating system?",
+      "recall": 1.0,
+      "precision": 1.0,
+      "recall_reason": "The score is 1.00 because every sentence in the expected output is fully supported by the 1st node in the retrieval context, demonstrating a perfect alignment between the expected information and the available data. Great job!",
+      "precision_reason": "The score is 1.00 because the relevant node, ranked first, directly addresses the drawbacks of a batch-processing operating system by highlighting issues such as 'Priorities cannot be set' and 'May lead to starvation.' This precise alignment ensures that the relevant information is prioritized over the irrelevant nodes, which discuss general operating system concepts, multitasking, process scheduling, and other unrelated topics.",
+      "retrieved_chunk_ids": [
+        "OS_Full_Notes.pdf-chunk-3",
+        "OS_Full_Notes.pdf-chunk-2",
+        "OS_Full_Notes.pdf-chunk-4",
+        "OS_Full_Notes.pdf-chunk-35",
+        "OS_Full_Notes.pdf-chunk-12"
+      ],
+      "recall_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The sentence is supported by the 1st node: 'Priorities cannot be set, if a job comes with some higher priority.'",
+          "expected_output": "In a batch-processing OS, priorities cannot be set if a job with a higher priority comes in. It may lead to starvation, because a batch may take more time to complete. The CPU may also become idle during I/O operations."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The sentence is supported by the 1st node: 'May lead to starvation. (A batch may take more time to complete)'.",
+          "expected_output": "In a batch-processing OS, priorities cannot be set if a job with a higher priority comes in. It may lead to starvation, because a batch may take more time to complete. The CPU may also become idle during I/O operations."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The sentence is supported by the 1st node: 'CPU may become idle in case of I/O operations.'",
+          "expected_output": "In a batch-processing OS, priorities cannot be set if a job with a higher priority comes in. It may lead to starvation, because a batch may take more time to complete. The CPU may also become idle during I/O operations."
+        }
+      ],
+      "precision_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The context explicitly mentions 'Priorities cannot be set, if a job comes with some higher priority' and 'May lead to starvation. (A batch may take more time to complete)', which directly aligns with the expected output."
+        },
+        {
+          "verdict": "no",
+          "reason": "This context provides a general overview of operating systems and their goals but does not specifically address the drawbacks of batch-processing OS."
+        },
+        {
+          "verdict": "no",
+          "reason": "The context discusses multitasking and multiprocessing, which are not directly related to the drawbacks of batch-processing OS."
+        },
+        {
+          "verdict": "no",
+          "reason": "This context focuses on process scheduling and non-preemptive scheduling, which are not directly relevant to the drawbacks of batch-processing OS."
+        },
+        {
+          "verdict": "no",
+          "reason": "The context discusses buffering, caching, and kernel types, which are unrelated to the drawbacks of batch-processing OS."
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "type": "single",
+      "question": "How much memory can a 32-bit OS address compared with a 64-bit OS?",
+      "recall": 1.0,
+      "precision": 1.0,
+      "recall_reason": "The score is 1.00 because every sentence in the expected output is perfectly aligned with the information provided by the 1st node in the retrieval context, ensuring complete accuracy and relevance.",
+      "precision_reason": "The score is 1.00 because the first node in the retrieval contexts provides comprehensive and precise information about the memory addressing capabilities of both 32-bit and 64-bit OS, stating 'A 32-bit OS has 32-bit registers, and it can access 2^32 unique memory addresses. i.e., 4GB of physical memory.' and 'A 64-bit OS has 64-bit registers, and it can access 2^64 unique memory addresses. i.e., 17,179,869,184 GB of physical memory.' This directly supports the input query. The irrelevant nodes, such as the second node focusing on performance and compatibility aspects, and the third node discussing graphics performance, are correctly ranked lower as they do not address the memory addressing capabilities.",
+      "retrieved_chunk_ids": [
+        "OS_Full_Notes.pdf-chunk-22",
+        "OS_Full_Notes.pdf-chunk-23",
+        "OS_Full_Notes.pdf-chunk-24",
+        "OS_Full_Notes.pdf-chunk-72",
+        "OS_Full_Notes.pdf-chunk-69"
+      ],
+      "recall_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The sentence is directly supported by the 1st node in the retrieval context: 'A 32-bit OS has 32-bit registers, and it can access 2^32 unique memory addresses. i.e., 4GB of physical memory.'",
+          "expected_output": "A 32-bit OS has 32-bit registers and can access 2^32 unique memory addresses, which is 4 GB of physical memory. A 64-bit OS has 64-bit registers and can access 2^64 unique memory addresses, which is 17,179,869,184 GB of physical memory."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The sentence is directly supported by the 1st node in the retrieval context: 'A 64-bit OS has 64-bit registers, and it can access 2^64 unique memory addresses. i.e., 17,179,869,184 GB of physical memory.'",
+          "expected_output": "A 32-bit OS has 32-bit registers and can access 2^32 unique memory addresses, which is 4 GB of physical memory. A 64-bit OS has 64-bit registers and can access 2^64 unique memory addresses, which is 17,179,869,184 GB of physical memory."
+        }
+      ],
+      "precision_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The context provides detailed information about the memory addressing capabilities of both 32-bit and 64-bit OS, stating 'A 32-bit OS has 32-bit registers, and it can access 2^32 unique memory addresses. i.e., 4GB of physical memory.' and 'A 64-bit OS has 64-bit registers, and it can access 2^64 unique memory addresses. i.e., 17,179,869,184 GB of physical memory.' This directly supports the expected output."
+        },
+        {
+          "verdict": "no",
+          "reason": "This context focuses on performance and compatibility aspects of 32-bit and 64-bit systems, such as 'Performance: All calculations take place in the registers.' and 'Compatibility: 64-bit CPU can run both 32-bit and 64-bit OS.' It does not directly address memory addressing capabilities."
+        },
+        {
+          "verdict": "no",
+          "reason": "The context discusses compatibility and graphics performance, mentioning 'Better Graphics performance: 8-bytes graphics calculations make graphics-intensive apps run faster.' It does not provide information relevant to memory addressing capabilities."
+        },
+        {
+          "verdict": "no",
+          "reason": "This context is about memory mapping and protection, discussing concepts like 'Virtual Address Space (VAS)' and 'relocation register.' It does not address the memory addressing capabilities of 32-bit and 64-bit OS."
+        },
+        {
+          "verdict": "no",
+          "reason": "The context discusses memory management techniques and logical versus physical address space, mentioning 'Logical Address: An address generated by the CPU.' It does not provide information relevant to the memory addressing capabilities of 32-bit and 64-bit OS."
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "type": "single",
+      "question": "What are the job queue and the ready queue, and which schedulers work on each?",
+      "recall": 0.6666666666666666,
+      "precision": 0.2,
+      "recall_reason": "The score is 0.67 because the first two sentences in the expected output align well with the 5th node in the retrieval context, which describes the job queue and ready queue processes. However, the third sentence about the LTS controlling the degree of multiprogramming lacks direct attribution to any specific node in the retrieval context, leading to a lower score.",
+      "precision_reason": "The score is 0.20 because the relevant node, ranked fifth, explicitly addresses the input question by mentioning the job queue and ready queue, stating 'Job Queue: Processes in new state. Present in secondary memory. Job Scheduler (Long term scheduler (LTS)) picks process from the pool and loads them into memory for execution.' and 'Ready Queue: Processes in Ready state. Present in main memory.' However, the first four nodes, which are ranked higher, focus on topics like multi-level queue scheduling and CPU scheduling algorithms, which are not directly related to the job queue or ready queue or their respective schedulers. This misalignment in ranking results in a lower score.",
+      "retrieved_chunk_ids": [
+        "OS_Full_Notes.pdf-chunk-42",
+        "OS_Full_Notes.pdf-chunk-43",
+        "OS_Full_Notes.pdf-chunk-39",
+        "OS_Full_Notes.pdf-chunk-40",
+        "OS_Full_Notes.pdf-chunk-29"
+      ],
+      "recall_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The sentence is attributed to the 5th node: 'Job Queue: Processes in new state... Job Schedular (Long term schedular (LTS)) picks process from the pool and loads them into memory for execution.'",
+          "expected_output": "The job queue holds processes in the new state and is kept in secondary memory; the job scheduler, also called the long-term scheduler (LTS), picks processes from it and loads them into memory for execution. The ready queue holds processes in the ready state and is kept in main memory; the CPU scheduler, also called the short-term scheduler (STS), picks a process from it and dispatches it to the CPU. The LTS controls the degree of multiprogramming."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The sentence is attributed to the 5th node: 'Ready Queue: Processes in Ready state... Present in main memory.' and 'CPU is allocated.'",
+          "expected_output": "The job queue holds processes in the new state and is kept in secondary memory; the job scheduler, also called the long-term scheduler (LTS), picks processes from it and loads them into memory for execution. The ready queue holds processes in the ready state and is kept in main memory; the CPU scheduler, also called the short-term scheduler (STS), picks a process from it and dispatches it to the CPU. The LTS controls the degree of multiprogramming."
+        },
+        {
+          "verdict": "no",
+          "reason": "The sentence is not directly attributed to any specific node in the retrieval context.",
+          "expected_output": "The job queue holds processes in the new state and is kept in secondary memory; the job scheduler, also called the long-term scheduler (LTS), picks processes from it and loads them into memory for execution. The ready queue holds processes in the ready state and is kept in main memory; the CPU scheduler, also called the short-term scheduler (STS), picks a process from it and dispatches it to the CPU. The LTS controls the degree of multiprogramming."
+        }
+      ],
+      "precision_verdicts": [
+        {
+          "verdict": "no",
+          "reason": "The context discusses multi-level queue scheduling, which is not directly related to the job queue or ready queue or the schedulers that work on them."
+        },
+        {
+          "verdict": "no",
+          "reason": "This context continues the discussion on multi-level feedback queue scheduling, which is not relevant to the job queue or ready queue or their respective schedulers."
+        },
+        {
+          "verdict": "no",
+          "reason": "The context focuses on CPU scheduling algorithms like Shortest Job First and Priority Scheduling, which do not address the job queue or ready queue or their schedulers."
+        },
+        {
+          "verdict": "no",
+          "reason": "This context discusses Priority Scheduling and Round Robin Scheduling, which are not related to the job queue or ready queue or their schedulers."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The context explicitly mentions the job queue and ready queue, stating 'Job Queue: Processes in new state. Present in secondary memory. Job Scheduler (Long term scheduler (LTS)) picks process from the pool and loads them into memory for execution.' and 'Ready Queue: Processes in Ready state. Present in main memory.' This directly addresses the input question."
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "type": "single",
+      "question": "What is a zombie process and how is it removed?",
+      "recall": 1.0,
+      "precision": 1.0,
+      "recall_reason": "The score is 1.00 because every sentence in the expected output is perfectly aligned with the information provided by the 1st node in the retrieval context. Great job!",
+      "precision_reason": "The score is 1.00 because the relevant nodes are perfectly ranked higher than the irrelevant ones. The first node provides a detailed explanation of a zombie process, stating 'A zombie process is a process whose execution is completed but it still has an entry in the process table,' and explains its removal using the wait system call. The second node elaborates on the removal process, mentioning 'the child process remains a zombie till it is removed from the process table,' which aligns with the expected output. The irrelevant nodes, ranked third to fifth, discuss unrelated topics such as swapping, context-switching, and general process attributes, which do not contribute to understanding zombie processes.",
+      "retrieved_chunk_ids": [
+        "OS_Full_Notes.pdf-chunk-33",
+        "OS_Full_Notes.pdf-chunk-34",
+        "OS_Full_Notes.pdf-chunk-31",
+        "OS_Full_Notes.pdf-chunk-32",
+        "OS_Full_Notes.pdf-chunk-27"
+      ],
+      "recall_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The sentence is directly supported by the 1st node: 'A zombie process is a process whose execution is completed but it still has an entry in the process table.'",
+          "expected_output": "A zombie (or defunct) process is a process whose execution is completed but which still has an entry in the process table. It usually happens to child processes, because the parent process still needs to read the child's exit status. Once the parent reads it using the wait system call, the zombie process is removed from the process table, which is called reaping the zombie process."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The sentence is supported by the 1st node: 'Zombie processes usually occur for child processes, as the parent process still needs to read its child's exit status.'",
+          "expected_output": "A zombie (or defunct) process is a process whose execution is completed but which still has an entry in the process table. It usually happens to child processes, because the parent process still needs to read the child's exit status. Once the parent reads it using the wait system call, the zombie process is removed from the process table, which is called reaping the zombie process."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The sentence is supported by the 1st node: 'Once this is done using the wait system call, the zombie process is eliminated from the process table. This is known as reaping the zombie process.'",
+          "expected_output": "A zombie (or defunct) process is a process whose execution is completed but which still has an entry in the process table. It usually happens to child processes, because the parent process still needs to read the child's exit status. Once the parent reads it using the wait system call, the zombie process is removed from the process table, which is called reaping the zombie process."
+        }
+      ],
+      "precision_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The context provides a detailed explanation of a zombie process, stating 'A zombie process is a process whose execution is completed but it still has an entry in the process table.' It also explains how it is removed using the wait system call."
+        },
+        {
+          "verdict": "yes",
+          "reason": "This context elaborates on the removal process of a zombie process, mentioning 'the child process remains a zombie till it is removed from the process table,' which aligns with the expected output."
+        },
+        {
+          "verdict": "no",
+          "reason": "The context discusses swapping and context-switching, which are unrelated to the concept of zombie processes or their removal."
+        },
+        {
+          "verdict": "no",
+          "reason": "This context continues the discussion on swapping and context-switching, which does not contribute to understanding zombie processes."
+        },
+        {
+          "verdict": "no",
+          "reason": "The context provides a general introduction to processes and their attributes, which does not specifically address zombie processes or their removal."
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "type": "single",
+      "question": "Why does multi-level queue scheduling cause starvation, and how does multi-level feedback queue scheduling reduce it?",
+      "recall": 1.0,
+      "precision": 1.0,
+      "recall_reason": "The score is 1.00 because every sentence in the expected output is fully supported by the nodes in the retrieval context, with no unsupportive reasons present. Each aspect of multi-level queue scheduling and multi-level feedback queue scheduling is clearly linked to the corresponding nodes, ensuring a comprehensive and accurate representation.",
+      "precision_reason": "The score is 1.00 because all relevant nodes are perfectly ranked higher than irrelevant nodes. The first three nodes provide precise insights into how multi-level queue scheduling causes starvation and how multi-level feedback queue scheduling mitigates it. The fourth node, ranked lower, discusses general process scheduling and non-preemptive scheduling, which is not directly relevant. Similarly, the fifth node, also ranked lower, focuses on priority scheduling and round-robin scheduling, which do not pertain to the specific mechanisms of MLQ or MLFQ. Great job on the ranking!",
+      "retrieved_chunk_ids": [
+        "OS_Full_Notes.pdf-chunk-43",
+        "OS_Full_Notes.pdf-chunk-42",
+        "OS_Full_Notes.pdf-chunk-44",
+        "OS_Full_Notes.pdf-chunk-35",
+        "OS_Full_Notes.pdf-chunk-40"
+      ],
+      "recall_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The sentence is supported by the 1st node: 'Only after completion of all the processes from the top-level ready queue, the further level ready queues will be scheduled. This came starvation for lower priority process.'",
+          "expected_output": "In multi-level queue scheduling (MLQ), each process is permanently assigned to one queue, and the lower-level queues are scheduled only after all processes in the top-level queue have completed, which causes starvation for lower-priority processes. Multi-level feedback queue scheduling (MLFQ) allows processes to move between queues: a process that uses too much CPU time is moved to a lower-priority queue, and a process that waits too long in a lower-priority queue can be moved to a higher-priority queue. This form of ageing prevents starvation, so MLFQ has less starvation than MLQ."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The sentence is supported by the 2nd node: 'Allows the process to move between queues. If a process uses too much CPU time, it will be moved to lower priority queue.'",
+          "expected_output": "In multi-level queue scheduling (MLQ), each process is permanently assigned to one queue, and the lower-level queues are scheduled only after all processes in the top-level queue have completed, which causes starvation for lower-priority processes. Multi-level feedback queue scheduling (MLFQ) allows processes to move between queues: a process that uses too much CPU time is moved to a lower-priority queue, and a process that waits too long in a lower-priority queue can be moved to a higher-priority queue. This form of ageing prevents starvation, so MLFQ has less starvation than MLQ."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The sentence is supported by the 3rd node: 'A process that waits too much in a lower-priority queue may be moved to a higher priority queue. This form of ageing prevents starvation.'",
+          "expected_output": "In multi-level queue scheduling (MLQ), each process is permanently assigned to one queue, and the lower-level queues are scheduled only after all processes in the top-level queue have completed, which causes starvation for lower-priority processes. Multi-level feedback queue scheduling (MLFQ) allows processes to move between queues: a process that uses too much CPU time is moved to a lower-priority queue, and a process that waits too long in a lower-priority queue can be moved to a higher-priority queue. This form of ageing prevents starvation, so MLFQ has less starvation than MLQ."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The sentence is supported by the 3rd node: 'Less starvation then MLQ.'",
+          "expected_output": "In multi-level queue scheduling (MLQ), each process is permanently assigned to one queue, and the lower-level queues are scheduled only after all processes in the top-level queue have completed, which causes starvation for lower-priority processes. Multi-level feedback queue scheduling (MLFQ) allows processes to move between queues: a process that uses too much CPU time is moved to a lower-priority queue, and a process that waits too long in a lower-priority queue can be moved to a higher-priority queue. This form of ageing prevents starvation, so MLFQ has less starvation than MLQ."
+        }
+      ],
+      "precision_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The context explains that 'only after completion of all the processes from the top-level ready queue, the further level ready queues will be scheduled,' which directly relates to the cause of starvation in MLQ."
+        },
+        {
+          "verdict": "yes",
+          "reason": "It mentions that 'a process is permanently assigned to one of the queues,' which highlights the inflexibility of MLQ and contributes to starvation."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The context states that 'a process that waits too much in a lower-priority queue may be moved to a higher priority queue,' which describes how MLFQ reduces starvation."
+        },
+        {
+          "verdict": "no",
+          "reason": "This context discusses general process scheduling and non-preemptive scheduling, which is not directly relevant to MLQ or MLFQ."
+        },
+        {
+          "verdict": "no",
+          "reason": "The context focuses on priority scheduling and round-robin scheduling, which are not directly related to the specific mechanisms of MLQ or MLFQ."
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "type": "single",
+      "question": "What is a safe state, and how does the Banker's algorithm use it to avoid deadlock?",
+      "recall": 1.0,
+      "precision": 0.8666666666666667,
+      "recall_reason": "The score is 1.00 because every sentence in the expected output is directly supported by nodes in the retrieval context, ensuring a perfect match and demonstrating a comprehensive understanding of the topic.",
+      "precision_reason": "The score is 0.87 because the relevant nodes are mostly ranked higher than the irrelevant ones. The first node provides a clear explanation of a safe state and the Banker's Algorithm, while the second node further elaborates on the algorithm's role in maintaining a safe state. However, the third node, ranked third, discusses deadlock prevention and mutual exclusion, which are not directly related to the input query. Similarly, the fourth node, ranked fourth, focuses on deadlock detection and recovery, which is not pertinent to the Banker's Algorithm or safe states. Despite these irrelevant nodes being ranked higher than the last relevant node, the overall ranking still maintains a high level of contextual precision.",
+      "retrieved_chunk_ids": [
+        "OS_Full_Notes.pdf-chunk-66",
+        "OS_Full_Notes.pdf-chunk-67",
+        "OS_Full_Notes.pdf-chunk-62",
+        "OS_Full_Notes.pdf-chunk-68",
+        "OS_Full_Notes.pdf-chunk-65"
+      ],
+      "recall_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The 1st node states: 'A state is safe if the system can allocate resources to each process (up to its max.) in some order and still avoid DL.' This matches the sentence.",
+          "expected_output": "A state is safe if the system can allocate resources to each process, up to its maximum, in some order and still avoid deadlock; the system is in a safe state only if a safe sequence exists. When a process requests a set of resources, the Banker's algorithm checks whether allocating them would leave the system in a safe state. If yes, the resources are allocated; if not, the process must wait until other processes release enough resources."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The 1st node mentions: 'A system is in safe state only if there exists a safe sequence.' This aligns with the sentence.",
+          "expected_output": "A state is safe if the system can allocate resources to each process, up to its maximum, in some order and still avoid deadlock; the system is in a safe state only if a safe sequence exists. When a process requests a set of resources, the Banker's algorithm checks whether allocating them would leave the system in a safe state. If yes, the resources are allocated; if not, the process must wait until other processes release enough resources."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The 2nd node states: 'When a process requests a set of resources, the system must determine whether allocating these resources will leave the system in a safe state.' This matches the sentence.",
+          "expected_output": "A state is safe if the system can allocate resources to each process, up to its maximum, in some order and still avoid deadlock; the system is in a safe state only if a safe sequence exists. When a process requests a set of resources, the Banker's algorithm checks whether allocating them would leave the system in a safe state. If yes, the resources are allocated; if not, the process must wait until other processes release enough resources."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The 2nd node mentions: 'If yes, then the resources may be allocated to the process. If not, then the process must wait till other processes release enough resources.' This aligns with the sentence.",
+          "expected_output": "A state is safe if the system can allocate resources to each process, up to its maximum, in some order and still avoid deadlock; the system is in a safe state only if a safe sequence exists. When a process requests a set of resources, the Banker's algorithm checks whether allocating them would leave the system in a safe state. If yes, the resources are allocated; if not, the process must wait until other processes release enough resources."
+        }
+      ],
+      "precision_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The context explains that 'A system is in safe state only if there exists a safe sequence' and mentions the Banker's Algorithm as a method to avoid deadlock by finding a safe state."
+        },
+        {
+          "verdict": "yes",
+          "reason": "This context describes the Banker's Algorithm, stating 'When a process requests a set of resources, the system must determine whether allocating these resources will leave the system in a safe state.' This directly relates to the expected output."
+        },
+        {
+          "verdict": "no",
+          "reason": "This context discusses deadlock prevention and mutual exclusion, which are not directly related to the concept of a safe state or the Banker's Algorithm."
+        },
+        {
+          "verdict": "no",
+          "reason": "The context focuses on deadlock detection and recovery, mentioning the wait-for graph and resource preemption, which are not relevant to the Banker's Algorithm or safe states."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The context defines a safe state as one where 'the system can allocate resources to each process (up to its max.) in some order and still avoid DL,' which aligns with the expected output."
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "type": "single",
+      "question": "How do best fit and worst fit differ when allocating free memory holes?",
+      "recall": 1.0,
+      "precision": 1.0,
+      "recall_reason": "The score is 1.00 because every sentence in the expected output is perfectly aligned with the information from the 1st node in the retrieval context, showcasing a comprehensive understanding and accurate recall of the concepts discussed.",
+      "precision_reason": "The score is 1.00 because the first node in the retrieval contexts provides a comprehensive explanation of both Best Fit and Worst Fit strategies, perfectly aligning with the input query. The irrelevant nodes, such as the second node focusing on other allocation strategies like First Fit and Next Fit, and the third node discussing defragmentation and compaction, are appropriately ranked lower, ensuring the most relevant information is prioritized. Great job on achieving perfect precision!",
+      "retrieved_chunk_ids": [
+        "OS_Full_Notes.pdf-chunk-79",
+        "OS_Full_Notes.pdf-chunk-78",
+        "OS_Full_Notes.pdf-chunk-77",
+        "OS_Full_Notes.pdf-chunk-74",
+        "OS_Full_Notes.pdf-chunk-98"
+      ],
+      "recall_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The sentence is attributed to the 1st node: 'Best Fit...Allocate smallest hole that is big enough...Lesser internal fragmentation...may create many small holes and cause major external fragmentation.'",
+          "expected_output": "Best fit allocates the smallest hole that is big enough; it gives less internal fragmentation but may create many small holes and cause major external fragmentation. Worst fit allocates the largest hole that is big enough, which leaves larger holes that may accommodate other processes. Both are slow, because they must go through the whole list of free holes."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The sentence is attributed to the 1st node: 'Worst Fit...Allocate the largest hole that is big enough...Leaves larger holes that may accommodate other processes.'",
+          "expected_output": "Best fit allocates the smallest hole that is big enough; it gives less internal fragmentation but may create many small holes and cause major external fragmentation. Worst fit allocates the largest hole that is big enough, which leaves larger holes that may accommodate other processes. Both are slow, because they must go through the whole list of free holes."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The sentence is attributed to the 1st node: 'Best Fit...Slow, as required to iterate whole free holes list.' and 'Worst Fit...Slow, as required to iterate whole free holes list.'",
+          "expected_output": "Best fit allocates the smallest hole that is big enough; it gives less internal fragmentation but may create many small holes and cause major external fragmentation. Worst fit allocates the largest hole that is big enough, which leaves larger holes that may accommodate other processes. Both are slow, because they must go through the whole list of free holes."
+        }
+      ],
+      "precision_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The context provides a detailed explanation of both Best Fit and Worst Fit strategies, including their advantages and disadvantages, which directly aligns with the expected output."
+        },
+        {
+          "verdict": "no",
+          "reason": "This context focuses on the representation of free space and other allocation strategies like First Fit and Next Fit, which are not directly relevant to the differences between Best Fit and Worst Fit."
+        },
+        {
+          "verdict": "no",
+          "reason": "The context discusses defragmentation and compaction, which are not directly related to the Best Fit and Worst Fit memory allocation strategies."
+        },
+        {
+          "verdict": "no",
+          "reason": "This context discusses contiguous memory allocation and fragmentation types, which are not directly relevant to the specific differences between Best Fit and Worst Fit."
+        },
+        {
+          "verdict": "no",
+          "reason": "The context is about page replacement algorithms, which are unrelated to memory allocation strategies like Best Fit and Worst Fit."
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "type": "single",
+      "question": "What are the advantages and disadvantages of segmentation?",
+      "recall": 1.0,
+      "precision": 1.0,
+      "recall_reason": "The score is 1.00 because every sentence in the expected output is directly supported by the 1st node in the retrieval context, ensuring complete alignment and accuracy.",
+      "precision_reason": "The score is 1.00 because the relevant nodes are perfectly ranked higher than the irrelevant ones. The first node provides a comprehensive list of advantages and disadvantages of segmentation, directly aligning with the input query. The second node further supports this by highlighting key advantages like 'No internal fragmentation'. The irrelevant nodes, such as the third node, which focuses on the concept of segmentation without addressing its pros and cons, are appropriately ranked lower. Great job on achieving perfect precision!",
+      "retrieved_chunk_ids": [
+        "OS_Full_Notes.pdf-chunk-88",
+        "OS_Full_Notes.pdf-chunk-87",
+        "OS_Full_Notes.pdf-chunk-86",
+        "OS_Full_Notes.pdf-chunk-80",
+        "OS_Full_Notes.pdf-chunk-76"
+      ],
+      "recall_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The sentence 'Segmentation has no internal fragmentation...' is supported by the 1st node: 'No internal fragmentation.' and 'One segment has a contiguous allocation...'.",
+          "expected_output": "Segmentation has no internal fragmentation, and because each segment is allocated contiguously, work within a segment is efficient. The segment table is generally smaller than the page table, and the system is more efficient because the compiler keeps the same type of functions in one segment. Its disadvantages are external fragmentation, and that segments of different sizes are not good at the time of swapping."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The sentence 'The segment table is generally smaller than the page table...' is supported by the 1st node: 'The size of segment table is generally less than the size of page table.'.",
+          "expected_output": "Segmentation has no internal fragmentation, and because each segment is allocated contiguously, work within a segment is efficient. The segment table is generally smaller than the page table, and the system is more efficient because the compiler keeps the same type of functions in one segment. Its disadvantages are external fragmentation, and that segments of different sizes are not good at the time of swapping."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The sentence '...the system is more efficient because the compiler keeps the same type of functions in one segment.' is supported by the 1st node: 'It results in a more efficient system because the compiler keeps the same type of functions in one segment.'.",
+          "expected_output": "Segmentation has no internal fragmentation, and because each segment is allocated contiguously, work within a segment is efficient. The segment table is generally smaller than the page table, and the system is more efficient because the compiler keeps the same type of functions in one segment. Its disadvantages are external fragmentation, and that segments of different sizes are not good at the time of swapping."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The sentence 'Its disadvantages are external fragmentation...' is supported by the 1st node: 'External fragmentation.'.",
+          "expected_output": "Segmentation has no internal fragmentation, and because each segment is allocated contiguously, work within a segment is efficient. The segment table is generally smaller than the page table, and the system is more efficient because the compiler keeps the same type of functions in one segment. Its disadvantages are external fragmentation, and that segments of different sizes are not good at the time of swapping."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The sentence '...segments of different sizes are not good at the time of swapping.' is supported by the 1st node: 'The different size of segment is not good that the time of swapping.'.",
+          "expected_output": "Segmentation has no internal fragmentation, and because each segment is allocated contiguously, work within a segment is efficient. The segment table is generally smaller than the page table, and the system is more efficient because the compiler keeps the same type of functions in one segment. Its disadvantages are external fragmentation, and that segments of different sizes are not good at the time of swapping."
+        }
+      ],
+      "precision_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The document provides a detailed list of advantages and disadvantages of segmentation, directly aligning with the expected output. It mentions 'No internal fragmentation' and 'External fragmentation', which are key points in the expected output."
+        },
+        {
+          "verdict": "yes",
+          "reason": "This document highlights the advantages of segmentation, such as 'No internal fragmentation' and 'efficient working within segment', which are relevant to the expected output."
+        },
+        {
+          "verdict": "no",
+          "reason": "The document focuses on the concept of segmentation and its relation to user view and logical memory, but does not directly address the advantages or disadvantages of segmentation."
+        },
+        {
+          "verdict": "no",
+          "reason": "This document discusses paging and its advantages, such as avoiding external fragmentation, but does not provide information on segmentation's advantages or disadvantages."
+        },
+        {
+          "verdict": "no",
+          "reason": "The document discusses partitioning and its limitations, such as external fragmentation, but does not specifically address segmentation or its advantages and disadvantages."
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "type": "single",
+      "question": "What is thrashing, and how does the page fault frequency technique prevent it?",
+      "recall": 1.0,
+      "precision": 0.9166666666666666,
+      "recall_reason": "The score is 1.00 because every sentence in the expected output is perfectly aligned with the nodes in the retrieval context, demonstrating a comprehensive understanding and accurate recall of the information provided.",
+      "precision_reason": "The score is 0.92 because the relevant nodes are mostly ranked higher than the irrelevant ones. The first node effectively explains thrashing as 'high paging activity' and 'quickly page-faults,' aligning well with the input. The second node accurately describes the 'Page Fault frequency' technique, mentioning 'upper and lower bounds on the desired page fault rate,' which is crucial for preventing thrashing. However, the third node, ranked third, discusses handling page faults without directly relating to thrashing or the page fault frequency technique, which slightly affects the score. The fourth node reinforces the prevention of thrashing by stating, 'By controlling pf-rate, thrashing can be prevented.' The fifth node, although discussing page replacement algorithms, does not directly address the input's focus, which is why it should be ranked lower.",
+      "retrieved_chunk_ids": [
+        "OS_Full_Notes.pdf-chunk-102",
+        "OS_Full_Notes.pdf-chunk-103",
+        "OS_Full_Notes.pdf-chunk-93",
+        "OS_Full_Notes.pdf-chunk-104",
+        "OS_Full_Notes.pdf-chunk-98"
+      ],
+      "recall_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The sentence is attributed to the 1st node in the retrieval context: 'This high paging activity is called Thrashing...spends more time servicing the page faults than executing processes.'",
+          "expected_output": "Thrashing is high paging activity: a process that does not have enough frames for its pages in active use keeps page-faulting and replacing pages it needs again right away, so the system spends more time servicing page faults than executing processes. The page fault frequency technique sets upper and lower bounds on the desired page-fault rate. If the rate exceeds the upper limit, the process is given another frame, and if it falls below the lower limit, a frame is removed from the process; controlling the page-fault rate this way prevents thrashing."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The sentence is attributed to the 2nd node in the retrieval context: 'Page Fault frequency...establish upper and lower bounds on the desired page fault rate.'",
+          "expected_output": "Thrashing is high paging activity: a process that does not have enough frames for its pages in active use keeps page-faulting and replacing pages it needs again right away, so the system spends more time servicing page faults than executing processes. The page fault frequency technique sets upper and lower bounds on the desired page-fault rate. If the rate exceeds the upper limit, the process is given another frame, and if it falls below the lower limit, a frame is removed from the process; controlling the page-fault rate this way prevents thrashing."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The sentence is attributed to the 2nd node in the retrieval context: 'If pf-rate exceeds the upper limit, allocate the process another frame...remove a frame from the process.'",
+          "expected_output": "Thrashing is high paging activity: a process that does not have enough frames for its pages in active use keeps page-faulting and replacing pages it needs again right away, so the system spends more time servicing page faults than executing processes. The page fault frequency technique sets upper and lower bounds on the desired page-fault rate. If the rate exceeds the upper limit, the process is given another frame, and if it falls below the lower limit, a frame is removed from the process; controlling the page-fault rate this way prevents thrashing."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The sentence is attributed to the 2nd node in the retrieval context: 'By controlling pf-rate, thrashing can be prevented.'",
+          "expected_output": "Thrashing is high paging activity: a process that does not have enough frames for its pages in active use keeps page-faulting and replacing pages it needs again right away, so the system spends more time servicing page faults than executing processes. The page fault frequency technique sets upper and lower bounds on the desired page-fault rate. If the rate exceeds the upper limit, the process is given another frame, and if it falls below the lower limit, a frame is removed from the process; controlling the page-fault rate this way prevents thrashing."
+        }
+      ],
+      "precision_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The context explains thrashing as 'high paging activity' where a process 'quickly page-faults' and 'must replace a page that will be needed again right away,' which aligns with the expected output."
+        },
+        {
+          "verdict": "yes",
+          "reason": "This context describes the 'Page Fault frequency' technique, mentioning 'upper and lower bounds on the desired page fault rate,' which directly relates to the expected output's explanation of preventing thrashing."
+        },
+        {
+          "verdict": "no",
+          "reason": "This context discusses the procedure to handle page faults but does not directly relate to the concept of thrashing or the page fault frequency technique."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The context states, 'By controlling pf-rate, thrashing can be prevented,' which directly supports the expected output's explanation of how the page fault frequency technique prevents thrashing."
+        },
+        {
+          "verdict": "no",
+          "reason": "This context discusses page replacement algorithms and their effects on page faults, but it does not directly address thrashing or the page fault frequency technique."
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "type": "rephrased",
+      "question": "What happens behind the scenes between pressing the power button and the operating system starting up?",
+      "recall": 1.0,
+      "precision": 1.0,
+      "recall_reason": "The score is 1.00 because every sentence in the expected output is perfectly aligned with the nodes in the retrieval context, showcasing a flawless match. Great job!",
+      "precision_reason": "The score is 1.00 because all relevant nodes are perfectly ranked higher than irrelevant nodes. The first three nodes provide detailed insights into the boot process, such as the CPU initialization and BIOS role, which are directly aligned with the input query. The fourth and fifth nodes, which discuss OS components and thread scheduling, are correctly ranked lower as they do not directly pertain to the boot process from power-on to OS start-up. Great job on maintaining precision!",
+      "retrieved_chunk_ids": [
+        "OS_Full_Notes.pdf-chunk-19",
+        "OS_Full_Notes.pdf-chunk-20",
+        "OS_Full_Notes.pdf-chunk-21",
+        "OS_Full_Notes.pdf-chunk-10",
+        "OS_Full_Notes.pdf-chunk-47"
+      ],
+      "recall_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "1st node: 'CPU initializes itself and looks for a firmware program (BIOS) stored in BIOS Chip...' matches the sentence.",
+          "expected_output": "When the PC turns on, the CPU initializes itself and looks for a firmware program, the BIOS (or UEFI in modern PCs), stored on a ROM chip on the motherboard. The BIOS tests and initializes the hardware in the power-on self-test (POST), and stops the boot with an error if something is wrong, such as missing RAM. It then hands off to the OS's bootloader, found in the master boot record (MBR) or on an EFI system partition, which boots the kernel and then user space. For example, Windows uses Windows Boot Manager (Bootmgr.exe), most Linux systems use GRUB, and Macs use boot.efi."
+        },
+        {
+          "verdict": "yes",
+          "reason": "3rd node: 'CPU runs the BIOS which tests and initializes system hardware... This is called POST (Power on self-test) process.' matches the sentence.",
+          "expected_output": "When the PC turns on, the CPU initializes itself and looks for a firmware program, the BIOS (or UEFI in modern PCs), stored on a ROM chip on the motherboard. The BIOS tests and initializes the hardware in the power-on self-test (POST), and stops the boot with an error if something is wrong, such as missing RAM. It then hands off to the OS's bootloader, found in the master boot record (MBR) or on an EFI system partition, which boots the kernel and then user space. For example, Windows uses Windows Boot Manager (Bootmgr.exe), most Linux systems use GRUB, and Macs use boot.efi."
+        },
+        {
+          "verdict": "yes",
+          "reason": "4th node: 'BIOS will handoff responsibility for booting your PC to your OS's bootloader.' matches the sentence.",
+          "expected_output": "When the PC turns on, the CPU initializes itself and looks for a firmware program, the BIOS (or UEFI in modern PCs), stored on a ROM chip on the motherboard. The BIOS tests and initializes the hardware in the power-on self-test (POST), and stops the boot with an error if something is wrong, such as missing RAM. It then hands off to the OS's bootloader, found in the master boot record (MBR) or on an EFI system partition, which boots the kernel and then user space. For example, Windows uses Windows Boot Manager (Bootmgr.exe), most Linux systems use GRUB, and Macs use boot.efi."
+        },
+        {
+          "verdict": "yes",
+          "reason": "4th node: 'BIOS looked at the MBR (master boot record)... The BIOS executes the bootloader...' matches the sentence.",
+          "expected_output": "When the PC turns on, the CPU initializes itself and looks for a firmware program, the BIOS (or UEFI in modern PCs), stored on a ROM chip on the motherboard. The BIOS tests and initializes the hardware in the power-on self-test (POST), and stops the boot with an error if something is wrong, such as missing RAM. It then hands off to the OS's bootloader, found in the master boot record (MBR) or on an EFI system partition, which boots the kernel and then user space. For example, Windows uses Windows Boot Manager (Bootmgr.exe), most Linux systems use GRUB, and Macs use boot.efi."
+        },
+        {
+          "verdict": "yes",
+          "reason": "5th node: 'The bootloader is a small program that has the large task of booting the rest of the operating system... Windows uses a bootloader named Windows Boot Manager (Bootmgr.exe), most Linux systems use GRUB, and Macs use something called boot.efi' matches the sentence.",
+          "expected_output": "When the PC turns on, the CPU initializes itself and looks for a firmware program, the BIOS (or UEFI in modern PCs), stored on a ROM chip on the motherboard. The BIOS tests and initializes the hardware in the power-on self-test (POST), and stops the boot with an error if something is wrong, such as missing RAM. It then hands off to the OS's bootloader, found in the master boot record (MBR) or on an EFI system partition, which boots the kernel and then user space. For example, Windows uses Windows Boot Manager (Bootmgr.exe), most Linux systems use GRUB, and Macs use boot.efi."
+        }
+      ],
+      "precision_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The context describes the initial steps of the boot process, including the CPU initializing itself and looking for a firmware program (BIOS or UEFI), which aligns with the expected output."
+        },
+        {
+          "verdict": "yes",
+          "reason": "This context explains the role of the BIOS in handing off to the OS's bootloader, which is crucial for understanding the boot process as described in the expected output."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The context details how the BIOS or UEFI examines storage devices for a bootloader, which is a key part of the boot process mentioned in the expected output."
+        },
+        {
+          "verdict": "no",
+          "reason": "This context focuses on the components of the OS, such as the kernel and user space, without directly addressing the boot process from power-on to OS start-up."
+        },
+        {
+          "verdict": "no",
+          "reason": "The context discusses thread scheduling and context switching, which are not directly related to the boot process described in the expected output."
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "type": "rephrased",
+      "question": "Which kinds of memory in my computer are the quickest and which are the cheapest, and which ones forget everything when the power goes off?",
+      "recall": 1.0,
+      "precision": 1.0,
+      "recall_reason": "The score is 1.00 because every sentence in the expected output is fully supported by the nodes in the retrieval context, with no unsupportive reasons present. This indicates a perfect alignment between the expected output and the retrieval context, showcasing a comprehensive understanding of the material. Great job!",
+      "precision_reason": "The score is 1.00 because the relevant nodes are perfectly ranked higher than the irrelevant ones. The first node provides comprehensive details on registers, cache, main memory, and secondary memory, directly addressing the question about memory types and their characteristics. The second node further elaborates on cost, access speed, and volatility, which are crucial aspects of the inquiry. The irrelevant nodes, ranked lower, discuss topics like memory switching, virtual memory, and paging, which do not directly pertain to the question's focus on speed, cost, and volatility.",
+      "retrieved_chunk_ids": [
+        "OS_Full_Notes.pdf-chunk-25",
+        "OS_Full_Notes.pdf-chunk-26",
+        "OS_Full_Notes.pdf-chunk-9",
+        "OS_Full_Notes.pdf-chunk-90",
+        "OS_Full_Notes.pdf-chunk-83"
+      ],
+      "recall_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The sentence is supported by the 2nd node: 'Registers has highest access speed, then comes cache, then main memory.' and 'Primary has higher access speed than secondary memory.'.",
+          "expected_output": "Registers have the highest access speed, followed by cache and then main memory, and primary memory in general is faster than secondary memory. Registers are the most expensive, primary storage is costly, and secondary storage is cheaper and has more space. Primary memory is volatile, while secondary memory is non-volatile."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The sentence is supported by the 1st and 2nd nodes: 'Registers are most expensive due to expensive semiconductors & labour.' and 'Primary storages are costly.' and 'Secondary storages are cheaper than primary.' and 'Secondary has more space.'.",
+          "expected_output": "Registers have the highest access speed, followed by cache and then main memory, and primary memory in general is faster than secondary memory. Registers are the most expensive, primary storage is costly, and secondary storage is cheaper and has more space. Primary memory is volatile, while secondary memory is non-volatile."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The sentence is supported by the 2nd node: 'Primary memory is volatile.' and 'Secondary is non-volatile.'.",
+          "expected_output": "Registers have the highest access speed, followed by cache and then main memory, and primary memory in general is faster than secondary memory. Registers are the most expensive, primary storage is costly, and secondary storage is cheaper and has more space. Primary memory is volatile, while secondary memory is non-volatile."
+        }
+      ],
+      "precision_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The context provides detailed information about registers, cache, main memory, and secondary memory, which are all relevant to the question about memory types and their characteristics."
+        },
+        {
+          "verdict": "yes",
+          "reason": "This context directly addresses cost, access speed, and volatility of different memory types, which are key aspects of the expected output."
+        },
+        {
+          "verdict": "no",
+          "reason": "The context discusses memory switching and CPU cache state, which are not directly relevant to the question about memory speed, cost, and volatility."
+        },
+        {
+          "verdict": "no",
+          "reason": "This context focuses on virtual memory and demand paging, which are not directly related to the characteristics of memory types in terms of speed, cost, and volatility."
+        },
+        {
+          "verdict": "no",
+          "reason": "The context discusses paging and Translation Look-aside buffer (TLB), which are not relevant to the question about memory speed, cost, and volatility."
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "type": "rephrased",
+      "question": "When a running program's turn on the processor runs out, where does the OS keep its register values so it can carry on later?",
+      "recall": 1.0,
+      "precision": 1.0,
+      "recall_reason": "The score is 1.00 because every sentence in the expected output is perfectly aligned with the information provided by the 1st node in the retrieval context, showcasing a flawless match. Great job!",
+      "precision_reason": "The score is 1.00 because all relevant nodes are perfectly ranked above irrelevant ones. The first node clearly states that 'Registers in the PCB, it is a data structure. When a processes is running and it's time slice expires, the current value of process specific registers would be stored in the PCB and the process would be swapped out,' directly addressing the input. The second node supports this by explaining 'the kernel saves the context of the old process in its PCB and loads the saved context of the new process scheduled to run.' The third node, ranked lower, mentions 'Program counter, registers & stack are included,' but lacks specific reference to the PCB, making it less relevant. The fourth node discusses 'Ready Queue' and 'Waiting Queue,' and the fifth node talks about 'memory address space and CPU cache state,' neither of which relate to the PCB or register storage, justifying their lower ranks. Great job on the perfect ranking!",
+      "retrieved_chunk_ids": [
+        "OS_Full_Notes.pdf-chunk-28",
+        "OS_Full_Notes.pdf-chunk-32",
+        "OS_Full_Notes.pdf-chunk-47",
+        "OS_Full_Notes.pdf-chunk-30",
+        "OS_Full_Notes.pdf-chunk-9"
+      ],
+      "recall_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The sentence is attributed to the 1st node in the retrieval context: 'PCB: Stores info/attributes of a process...process id, program counter, process state, priority etc.'.",
+          "expected_output": "The register values are stored in the process control block (PCB), the data structure that keeps a process's information such as its process id, program counter, process state and priority. When a process is running and its time slice expires, the current values of its registers are stored in the PCB and the process is swapped out. When the process is scheduled to run again, the register values are read from the PCB and written back to the CPU registers."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The sentence is attributed to the 1st node in the retrieval context: 'When a processes is running and it's time slice expires, the current value of process specific registers would be stored in the PCB and the process would be swapped out.'.",
+          "expected_output": "The register values are stored in the process control block (PCB), the data structure that keeps a process's information such as its process id, program counter, process state and priority. When a process is running and its time slice expires, the current values of its registers are stored in the PCB and the process is swapped out. When the process is scheduled to run again, the register values are read from the PCB and written back to the CPU registers."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The sentence is attributed to the 1st node in the retrieval context: 'When the process is scheduled to be run, the register values is read from the PCB and written to the CPU registers.'.",
+          "expected_output": "The register values are stored in the process control block (PCB), the data structure that keeps a process's information such as its process id, program counter, process state and priority. When a process is running and its time slice expires, the current values of its registers are stored in the PCB and the process is swapped out. When the process is scheduled to run again, the register values are read from the PCB and written back to the CPU registers."
+        }
+      ],
+      "precision_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The context explicitly mentions that 'Registers in the PCB, it is a data structure. When a processes is running and it's time slice expires, the current value of process specific registers would be stored in the PCB and the process would be swapped out.' This directly supports the expected output."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The context describes 'the kernel saves the context of the old process in its PCB and loads the saved context of the new process scheduled to run.' This aligns with the expected output about storing register values in the PCB during context switching."
+        },
+        {
+          "verdict": "no",
+          "reason": "This context focuses on thread scheduling and context switching, mentioning 'Program counter, registers & stack are included.' However, it does not specifically address the storage of register values in the PCB, which is the focus of the expected output."
+        },
+        {
+          "verdict": "no",
+          "reason": "The context discusses the 'Ready Queue' and 'Waiting Queue' but does not mention the PCB or the storage of register values, making it irrelevant to the expected output."
+        },
+        {
+          "verdict": "no",
+          "reason": "This context discusses memory address space and CPU cache state but does not mention the PCB or the storage of register values, which are central to the expected output."
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "type": "rephrased",
+      "question": "If my machine has only one processor, does splitting a program into several threads make it any faster?",
+      "recall": 1.0,
+      "precision": 1.0,
+      "recall_reason": "The score is 1.00 because the retrieval context perfectly aligns with the expected output, as the 1st node in the retrieval context directly supports the entire sentence without any discrepancies. Great job!",
+      "precision_reason": "The score is 1.00 because the first node in the retrieval contexts directly addresses the input question by stating, \"Will single CPU system would gain by multi-threading technique? - Never. - As two threads have to context switch for that single CPU. - This won't give any gain.\" This node is perfectly aligned with the input, ensuring that relevant information is prioritized. The subsequent nodes, ranked lower, discuss general concepts of multi-threading and context switching without specifically addressing the performance impact on a single CPU system, making them less relevant to the input. This precise ranking ensures that the most pertinent information is at the forefront, achieving a perfect score.",
+      "retrieved_chunk_ids": [
+        "OS_Full_Notes.pdf-chunk-48",
+        "OS_Full_Notes.pdf-chunk-7",
+        "OS_Full_Notes.pdf-chunk-4",
+        "OS_Full_Notes.pdf-chunk-49",
+        "OS_Full_Notes.pdf-chunk-47"
+      ],
+      "recall_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The 1st node states 'Will single CPU system would gain by multi-threading technique? - Never.' and 'As two threads have to context switch for that single CPU. - This won't give any gain.' which directly supports the sentence.",
+          "expected_output": "No. A single CPU system never gains from multi-threading, because the threads have to context switch on that single CPU, so it gives no gain."
+        }
+      ],
+      "precision_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The context explicitly states 'Will single CPU system would gain by multi-threading technique? - Never. - As two threads have to context switch for that single CPU. - This won't give any gain.' This directly supports the expected output."
+        },
+        {
+          "verdict": "no",
+          "reason": "This context discusses the general concept of multi-threading and multi-tasking but does not specifically address the performance impact on a single CPU system."
+        },
+        {
+          "verdict": "no",
+          "reason": "The context focuses on multitasking and context switching in general, without specifically addressing the impact of multi-threading on a single CPU system."
+        },
+        {
+          "verdict": "no",
+          "reason": "This context mentions the benefits of threads in multiprocessor architectures, which is not relevant to the question about a single CPU system."
+        },
+        {
+          "verdict": "no",
+          "reason": "The context discusses thread scheduling and context switching but does not address the performance implications of multi-threading on a single CPU system."
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "type": "rephrased",
+      "question": "Can giving a program more room in RAM ever make it hit missing-page errors more often instead of less?",
+      "recall": 1.0,
+      "precision": 0.2,
+      "recall_reason": "The score is 1.00 because the retrieval context perfectly aligns with the expected output, specifically the 5th node in the retrieval context, which directly supports the entire statement about Belady's anomaly and the FIFO page replacement algorithm.",
+      "precision_reason": "The score is 0.20 because the relevant node, ranked fifth, directly addresses the input by mentioning that 'Balady found that, In FIFO page replacement algorithm, the number of page faults will get increased with the increment in number of frames,' which is directly related to Belady's anomaly. However, the first four nodes, which are ranked higher, discuss topics such as 'the benefits of executing a program that is only partially in memory,' 'demand paging and virtual memory advantages and disadvantages,' 'paging and non-contiguous memory allocation,' and 'memory management techniques and logical versus physical address space,' none of which are directly related to the input question about FIFO page replacement algorithm or Belady's anomaly. This misalignment in ranking results in a lower score.",
+      "retrieved_chunk_ids": [
+        "OS_Full_Notes.pdf-chunk-90",
+        "OS_Full_Notes.pdf-chunk-95",
+        "OS_Full_Notes.pdf-chunk-80",
+        "OS_Full_Notes.pdf-chunk-69",
+        "OS_Full_Notes.pdf-chunk-98"
+      ],
+      "recall_verdicts": [
+        {
+          "verdict": "yes",
+          "reason": "The 5th node in the retrieval context mentions 'In FIFO page replacement algorithm, the number of page faults will get increased with the increment in number of frames.'",
+          "expected_output": "Yes, with the FIFO page replacement algorithm. This is called Belady's anomaly: for LRU and optimal page replacement, the number of page faults goes down when the number of frames is increased, but Belady found that with FIFO the number of page faults can increase as the number of frames increases."
+        },
+        {
+          "verdict": "yes",
+          "reason": "The 5th node in the retrieval context states 'Balady found that, In FIFO page replacement algorithm, the number of page faults will get increased with the increment in number of frames.'",
+          "expected_output": "Yes, with the FIFO page replacement algorithm. This is called Belady's anomaly: for LRU and optimal page replacement, the number of page faults goes down when the number of frames is increased, but Belady found that with FIFO the number of page faults can increase as the number of frames increases."
+        }
+      ],
+      "precision_verdicts": [
+        {
+          "verdict": "no",
+          "reason": "The context discusses the benefits of executing a program that is only partially in memory, which is not directly related to the FIFO page replacement algorithm or Belady's anomaly."
+        },
+        {
+          "verdict": "no",
+          "reason": "This context focuses on demand paging and virtual memory advantages and disadvantages, without mentioning FIFO or Belady's anomaly."
+        },
+        {
+          "verdict": "no",
+          "reason": "The context explains paging and non-contiguous memory allocation, which does not relate to the FIFO page replacement algorithm or Belady's anomaly."
+        },
+        {
+          "verdict": "no",
+          "reason": "The context discusses memory management techniques and logical versus physical address space, which are not relevant to the FIFO page replacement algorithm or Belady's anomaly."
+        },
+        {
+          "verdict": "yes",
+          "reason": "This context directly mentions that 'Balady found that, In FIFO page replacement algorithm, the number of page faults will get increased with the increment in number of frames,' which is directly related to Belady's anomaly."
+        }
+      ]
+    }
+  ]
+}
