@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "question": "What is the difference between multitasking and multithreading?",
+    "correct_answer": "Multitasking is the execution of more than one task at the same time, where the OS context switches between more than one process. Multithreading divides a single process into several sub-tasks called threads, each with its own path of execution, and it is the threads that are context switched. In multitasking there is isolation and memory protection, because the OS must allocate separate memory and resources to each program. In multithreading there is no isolation or memory protection, because the threads of a process share the memory and resources allocated to that process. Multitasking is described with 1 CPU, while multithreading works with 1 or more CPUs, and more than 1 is better.",
+    "source": "OS_Full_Notes.pdf",
+    "pages": [5]
+  },
+  {
+    "id": 2,
+    "question": "What are the benefits of multithreading?",
+    "correct_answer": "Multithreading has four benefits. Responsiveness: the application becomes more responsive. Resource sharing: resources are shared efficiently between threads. Economy: it is more economical to create and context switch threads, and because allocating memory and resources for a new process is costly, it is better to divide tasks into threads of the same process. Better use of multiprocessor architectures: threads let multiple processors be used at a greater scale and efficiency.",
+    "source": "OS_Full_Notes.pdf",
+    "pages": [21]
+  },
+  {
+    "id": 3,
+    "question": "What is a critical section, and how do locks protect it?",
+    "correct_answer": "A critical section is the segment of code where processes or threads access shared resources, such as common variables and files, and perform write operations on them. It needs protection because processes and threads execute concurrently and can be interrupted mid-execution, which can cause a race condition. Locks (mutexes) provide mutual exclusion: they allow only one thread or process to access the critical section at a time, which avoids the race condition.",
+    "source": "OS_Full_Notes.pdf",
+    "pages": [22]
+  },
+  {
+    "id": 4,
+    "question": "How does segmentation differ from paging in the way it divides a process?",
+    "correct_answer": "Segmentation divides a process into variable-sized segments based on the user's view of memory. Each segment contains the same type of functions, for example the main function in one segment and the library functions in another. Paging is closer to the operating system than to the user: it divides every process into pages without caring about the user's view. It may therefore split the same function across different pages, which may or may not be loaded into memory at the same time, and this decreases the efficiency of the system.",
+    "source": "OS_Full_Notes.pdf",
+    "pages": [35]
+  },
+  {
+    "id": 5,
+    "question": "What is virtual memory, and why is it useful?",
+    "correct_answer": "Virtual memory is a technique that allows the execution of processes that are not completely in memory. It gives the user the illusion of a very big main memory by treating a part of secondary memory (the swap space) as main memory. It is useful because programs can be larger than physical memory. Also, since each program can take less physical memory, more programs can run at the same time, which increases CPU utilization and throughput.",
+    "source": "OS_Full_Notes.pdf",
+    "pages": [36]
+  }
+]

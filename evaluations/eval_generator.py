@@ -307,7 +307,10 @@ if __name__ == "__main__":
     # Step 2: let DeepEval judge all answers and print its report
     # ---------------------------------------------------------------------------
     # include_reason -> the judge writes one sentence explaining each score
-    faithfulness_metric = FaithfulnessMetric(model=settings.LLM_MODEL, threshold=THRESHOLD, include_reason=True)
+    # penalize_ambiguous_claims -> claims that are NOT in the notes lose points too.
+    # Without it, DeepEval only takes points off for claims that contradict the notes.
+    faithfulness_metric = FaithfulnessMetric(model=settings.LLM_MODEL, threshold=THRESHOLD, include_reason=True,
+                                             penalize_ambiguous_claims=True)
     relevancy_metric = AnswerRelevancyMetric(model=settings.LLM_MODEL, threshold=THRESHOLD, include_reason=True)
 
     run_name = f"generator_{started:%Y-%m-%d_%H-%M}"
@@ -322,9 +325,9 @@ if __name__ == "__main__":
             file_output_dir=str(RESULTS_FOLDER),
             inspect_after_run=False,               # don't ask to open DeepEval's trace viewer
         ),
-        # use_cache=True: if a question, answer and metric are exactly the same as in an
-        # earlier run, reuse that judge result instead of paying for it again
-        cache_config=CacheConfig(write_cache=True, use_cache=True),
+        # use_cache=False: judge every answer again on every run. DeepEval's cache does not
+        # notice when penalize_ambiguous_claims changes, so it would reuse old, softer scores.
+        cache_config=CacheConfig(write_cache=True, use_cache=False),
     )
 
     # Our own numbers from DeepEval's results (sorted by golden id, because DeepEval
