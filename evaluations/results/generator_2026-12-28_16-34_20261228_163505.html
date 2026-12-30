@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+.r1 {color: #6a00ff; text-decoration-color: #6a00ff; font-weight: bold}
+.r2 {color: #19e3a0; text-decoration-color: #19e3a0}
+.r3 {color: #19e3a0; text-decoration-color: #19e3a0; font-weight: bold}
+.r5 {color: #11a8cd; text-decoration-color: #11a8cd; font-weight: bold}
+.r6 {font-style: italic}
+.r7 {color: #0dbc79; text-decoration-color: #0dbc79; font-weight: bold}
+.r8 {color: #cd3131; text-decoration-color: #cd3131}
+.r9 {color: #cd3131; text-decoration-color: #cd3131; font-weight: bold}
+.r10 {color: #6a00ff; text-decoration-color: #6a00ff}
+.r11 {font-weight: bold; font-style: italic}
+body {
+    color: #ffffff;
+    background-color: #000000;
+}
+</style>
+<style>pre { line-height: 1.1 !important; }</style></head>
+<body>
+    <pre style="font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace"><code style="font-family:inherit">╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ <span class="r1">🚀 DeepEval Evaluation Results</span>                                                                                       │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+<span class="r2">╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r3">✅ golden_1</span>                                                                                                         <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">├── </span><span class="r5">  Input:          </span>  A parent process crashes while its child process is still running. What happens to the      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  child?                                                                                      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">  Actual Output:  </span>  The child process becomes an orphan process, which means its parent process has been        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  terminated while it is still running. Orphan processes are adopted by the init process,     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  which is the first process of the operating system.                                         <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">└── </span><span class="r6">Metrics                                                                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span><span class="r1"> Status </span>┃<span class="r1"> Metric           </span>┃<span class="r1"> Score </span>┃<span class="r1"> Threshold </span>┃<span class="r1"> Reason                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Faithfulness     │ 1.00  │ 0.50      │ The score is 1.00 because there are no contradictions          <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ between the actual output and the retrieval context.           <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ Everything aligns perfectly, showcasing a high level of        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ accuracy and consistency. Keep up the great work!              <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Answer Relevancy │ 1.00  │ 0.50      │ The score is 1.00 because the answer perfectly addresses the   <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ question about the fate of a child process when its parent     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ crashes, without any irrelevant information. Great job on      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ staying focused and relevant!                                  <span class="r2">│</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯</span>
+<span class="r2">╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r3">✅ golden_2</span>                                                                                                         <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">├── </span><span class="r5">  Input:          </span>  What is swapping, and which scheduler is responsible for it?                                <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">  Actual Output:  </span>  Swapping is a mechanism in which a process can be temporarily moved out of main memory      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  to secondary storage (disk) to make that memory available to other processes. At a later    <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  time, the system swaps the process back from secondary storage to main memory, allowing     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  its execution to continue from where it left off. The medium term scheduler (MTS) is        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  responsible for performing swap-out and swap-in operations.                                 <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">└── </span><span class="r6">Metrics                                                                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span><span class="r1"> Status </span>┃<span class="r1"> Metric           </span>┃<span class="r1"> Score </span>┃<span class="r1"> Threshold </span>┃<span class="r1"> Reason                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Faithfulness     │ 1.00  │ 0.50      │ The score is 1.00 because there are no contradictions          <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ present, indicating that the actual output is perfectly        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ aligned with the retrieval context. Great job maintaining      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ accuracy and consistency!                                      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Answer Relevancy │ 0.80  │ 0.50      │ The score is 0.80 because the answer mostly addresses the      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ question about swapping and the responsible scheduler.         <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ However, it includes a statement about the continuation of     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ execution, which is not directly related to the topic of       <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ swapping or the scheduler, slightly lowering the score.        <span class="r2">│</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯</span>
+<span class="r2">╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r3">✅ golden_3</span>                                                                                                         <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">├── </span><span class="r5">  Input:          </span>  Why is context switching called pure overhead, and what decides how fast it is?             <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">  Actual Output:  </span>  Context switching is called pure overhead because the system does no useful work while      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  switching between processes. The speed of context switching varies from machine to          <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  machine and depends on factors such as memory speed and the number of registers that        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  must be copied.                                                                             <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">└── </span><span class="r6">Metrics                                                                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span><span class="r1"> Status </span>┃<span class="r1"> Metric           </span>┃<span class="r1"> Score </span>┃<span class="r1"> Threshold </span>┃<span class="r1"> Reason                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Faithfulness     │ 1.00  │ 0.50      │ The score is 1.00 because there are no contradictions          <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ between the actual output and the retrieval context.           <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ Everything aligns perfectly, showcasing a high level of        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ accuracy and consistency. Keep up the great work!              <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Answer Relevancy │ 1.00  │ 0.50      │ The score is 1.00 because the response perfectly addressed     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ the question about context switching, explaining why it&#x27;s      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ considered pure overhead and what factors influence its        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ speed. Great job on staying focused and relevant!              <span class="r2">│</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯</span>
+<span class="r2">╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r3">✅ golden_4</span>                                                                                                         <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">├── </span><span class="r5">  Input:          </span>  How does preemptive scheduling differ from non-preemptive scheduling in terms of            <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  starvation and CPU utilization?                                                             <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">  Actual Output:  </span>  Preemptive scheduling differs from non-preemptive scheduling in terms of starvation and     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  CPU utilization as follows:                                                                 <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>                                                                                              <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  - Starvation: Preemptive scheduling results in less starvation compared to                  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  non-preemptive scheduling. In non-preemptive scheduling, a process with a long burst        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  time may cause starvation for processes with shorter burst times.                           <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>                                                                                              <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  - CPU Utilization: Preemptive scheduling leads to higher CPU utilization, whereas           <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  non-preemptive scheduling results in low CPU utilization.                                   <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">└── </span><span class="r6">Metrics                                                                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span><span class="r1"> Status </span>┃<span class="r1"> Metric           </span>┃<span class="r1"> Score </span>┃<span class="r1"> Threshold </span>┃<span class="r1"> Reason                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Faithfulness     │ 1.00  │ 0.50      │ The score is 1.00 because there are no contradictions          <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ between the actual output and the retrieval context.           <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ Everything aligns perfectly, showcasing a high level of        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ accuracy and consistency. Keep up the great work!              <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Answer Relevancy │ 1.00  │ 0.50      │ The score is 1.00 because the response perfectly addressed     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ the differences between preemptive and non-preemptive          <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ scheduling in terms of starvation and CPU utilization,         <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ without any irrelevant information. Great job!                 <span class="r2">│</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯</span>
+<span class="r2">╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r3">✅ golden_5</span>                                                                                                         <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">├── </span><span class="r5">  Input:          </span>  How do I calculate the turnaround time and the waiting time of a process?                   <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">  Actual Output:  </span>  To calculate the turnaround time (TAT) of a process, you subtract the arrival time (AT)     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  from the completion time (CT). The formula is:                                              <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>                                                                                              <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  Turnaround Time (TAT) = Completion Time (CT) - Arrival Time (AT)                            <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>                                                                                              <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  To calculate the waiting time (WT) of a process, you subtract the burst time (BT) from      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  the turnaround time (TAT). The formula is:                                                  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>                                                                                              <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  Waiting Time (WT) = Turnaround Time (TAT) - Burst Time (BT)                                 <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">└── </span><span class="r6">Metrics                                                                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span><span class="r1"> Status </span>┃<span class="r1"> Metric           </span>┃<span class="r1"> Score </span>┃<span class="r1"> Threshold </span>┃<span class="r1"> Reason                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Faithfulness     │ 1.00  │ 0.50      │ The score is 1.00 because there are no contradictions          <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ present, indicating that the actual output is perfectly        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ aligned with the retrieval context. Great job maintaining      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ accuracy and consistency!                                      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Answer Relevancy │ 1.00  │ 0.50      │ The score is 1.00 because the response perfectly addresses     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ the question about calculating turnaround time and waiting     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ time of a process without any irrelevant information. Great    <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ job!                                                           <span class="r2">│</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯</span>
+<span class="r2">╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r3">✅ golden_6</span>                                                                                                         <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">├── </span><span class="r5">  Input:          </span>  I set a very small time quantum for Round Robin scheduling. What is the downside?           <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">  Actual Output:  </span>  Setting a very small time quantum for Round Robin scheduling increases the number of        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  context switches, which leads to more overhead.                                             <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">└── </span><span class="r6">Metrics                                                                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span><span class="r1"> Status </span>┃<span class="r1"> Metric           </span>┃<span class="r1"> Score </span>┃<span class="r1"> Threshold </span>┃<span class="r1"> Reason                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Faithfulness     │ 1.00  │ 0.50      │ The score is 1.00 because there are no contradictions          <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ between the actual output and the retrieval context.           <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ Everything aligns perfectly, showcasing a high level of        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ accuracy and consistency. Keep up the great work!              <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Answer Relevancy │ 1.00  │ 0.50      │ The score is 1.00 because the response perfectly addresses     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ the question about the downside of setting a very small time   <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ quantum for Round Robin scheduling, without any irrelevant     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ information. Great job!                                        <span class="r2">│</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯</span>
+<span class="r2">╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r3">✅ golden_7</span>                                                                                                         <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">├── </span><span class="r5">  Input:          </span>  Priority scheduling can leave low-priority jobs waiting forever. How is this problem        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  solved?                                                                                     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">  Actual Output:  </span>  The problem of low-priority jobs potentially waiting forever in priority scheduling is      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  solved by a technique called &quot;ageing.&quot; Ageing gradually increases the priority of           <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  processes that have been waiting for a long time. For example, the priority of a waiting    <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  process might be increased by 1 every 15 minutes.                                           <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">└── </span><span class="r6">Metrics                                                                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span><span class="r1"> Status </span>┃<span class="r1"> Metric           </span>┃<span class="r1"> Score </span>┃<span class="r1"> Threshold </span>┃<span class="r1"> Reason                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Faithfulness     │ 1.00  │ 0.50      │ The score is 1.00 because there are no contradictions          <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ between the actual output and the retrieval context.           <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ Everything aligns perfectly, showcasing a high level of        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ accuracy and consistency. Keep up the great work!              <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Answer Relevancy │ 1.00  │ 0.50      │ The score is 1.00 because the response perfectly addressed     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ the input question without any irrelevant statements. Great    <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ job on staying focused and providing a clear, concise          <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ answer!                                                        <span class="r2">│</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯</span>
+<span class="r2">╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r3">✅ golden_8</span>                                                                                                         <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">├── </span><span class="r5">  Input:          </span>  What is a race condition, and what techniques can prevent it?                               <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">  Actual Output:  </span>  A race condition occurs when two or more threads can access shared data and attempt to      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  change it simultaneously. The outcome depends on the thread scheduling algorithm, as it     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  determines the order in which threads access the shared data, leading to unpredictable      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  results.                                                                                    <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>                                                                                              <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  To prevent race conditions, several techniques can be used:                                 <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  1. Atomic operations: Making the critical code section an atomic operation ensures it is    <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  executed in one CPU cycle.                                                                  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  2. Mutual Exclusion using locks: This technique prevents multiple threads from accessing    <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  the critical section simultaneously.                                                        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  3. Semaphores: These are used to control access to the shared resource by multiple          <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  threads.                                                                                    <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  4. Peterson&#x27;s solution: This can be used to avoid race conditions but is effective only     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  for two processes or threads.                                                               <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">└── </span><span class="r6">Metrics                                                                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span><span class="r1"> Status </span>┃<span class="r1"> Metric           </span>┃<span class="r1"> Score </span>┃<span class="r1"> Threshold </span>┃<span class="r1"> Reason                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Faithfulness     │ 1.00  │ 0.50      │ The score is 1.00 because there are no contradictions          <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ between the actual output and the retrieval context.           <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ Everything aligns perfectly, showcasing a high level of        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ accuracy and consistency. Keep up the great work!              <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Answer Relevancy │ 1.00  │ 0.50      │ The score is 1.00 because the response perfectly addresses     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ the question about race conditions and prevention techniques   <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ without any irrelevant information. Great job!                 <span class="r2">│</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯</span>
+<span class="r2">╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r3">✅ golden_9</span>                                                                                                         <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">├── </span><span class="r5">  Input:          </span>  What is the difference between a binary semaphore and a counting semaphore?                 <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">  Actual Output:  </span>  A binary semaphore, also known as a mutex lock, can only have a value of 0 or 1. In         <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  contrast, a counting semaphore can range over an unrestricted domain and is used to         <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  control access to a resource that has a finite number of instances.                         <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">└── </span><span class="r6">Metrics                                                                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span><span class="r1"> Status </span>┃<span class="r1"> Metric           </span>┃<span class="r1"> Score </span>┃<span class="r1"> Threshold </span>┃<span class="r1"> Reason                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Faithfulness     │ 1.00  │ 0.50      │ The score is 1.00 because there are no contradictions          <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ between the actual output and the retrieval context.           <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ Everything aligns perfectly, showcasing a high level of        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ accuracy and consistency. Keep up the great work!              <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Answer Relevancy │ 1.00  │ 0.50      │ The score is 1.00 because the response perfectly addressed     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ the question about the difference between a binary semaphore   <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ and a counting semaphore without any irrelevant information.   <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ Great job!                                                     <span class="r2">│</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯</span>
+<span class="r2">╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r3">✅ golden_10</span>                                                                                                        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">├── </span><span class="r5">  Input:          </span>  Walk me through how a semaphore avoids busy waiting when a process has to wait.             <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">  Actual Output:  </span>  To avoid busy waiting when a process has to wait, the semaphore operations are modified     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  as follows:                                                                                 <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>                                                                                              <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  1. **Wait Operation**: When a process executes the wait() operation and finds that the      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  semaphore value is not positive, instead of engaging in busy waiting, the process blocks    <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  itself. This is done by placing the process into a waiting queue associated with the        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  semaphore, and the state of the process is switched to the Waiting state. Control is        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  then transferred to the CPU scheduler, which selects another process to execute.            <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>                                                                                              <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  2. **Signal Operation**: When another process executes a signal() operation, it restarts    <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  the blocked process by using a wakeup() operation. This changes the process from the        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  Waiting state to the Ready state, and the process is then placed in the ready queue.        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">└── </span><span class="r6">Metrics                                                                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span><span class="r1"> Status </span>┃<span class="r1"> Metric           </span>┃<span class="r1"> Score </span>┃<span class="r1"> Threshold </span>┃<span class="r1"> Reason                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Faithfulness     │ 1.00  │ 0.50      │ The score is 1.00 because there are no contradictions          <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ between the actual output and the retrieval context.           <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ Everything aligns perfectly, showcasing a high level of        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ accuracy and consistency. Keep up the great work!              <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Answer Relevancy │ 1.00  │ 0.50      │ The score is 1.00 because the response perfectly addresses     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ the question about how a semaphore avoids busy waiting, with   <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ no irrelevant statements present. Great job on providing a     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ focused and accurate explanation!                              <span class="r2">│</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯</span>
+<span class="r2">╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r3">✅ golden_11</span>                                                                                                        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">├── </span><span class="r5">  Input:          </span>  How is multitasking different from multiprogramming?                                        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">  Actual Output:  </span>  Multitasking is a logical extension of multiprogramming. While both involve a single CPU    <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  and use context switching, multitasking allows more than one task to run simultaneously     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  and employs time sharing to increase responsiveness. This further reduces CPU idle time     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  compared to multiprogramming, which focuses on keeping multiple jobs in memory to ensure    <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  the CPU always has one to execute when another job is busy with I/O.                        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">└── </span><span class="r6">Metrics                                                                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span><span class="r1"> Status </span>┃<span class="r1"> Metric           </span>┃<span class="r1"> Score </span>┃<span class="r1"> Threshold </span>┃<span class="r1"> Reason                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Faithfulness     │ 1.00  │ 0.50      │ The score is 1.00 because there are no contradictions          <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ between the actual output and the retrieval context.           <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ Everything aligns perfectly, showcasing a high level of        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ accuracy and consistency. Keep up the great work!              <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Answer Relevancy │ 1.00  │ 0.50      │ The score is 1.00 because the response perfectly addressed     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ the question about the differences between multitasking and    <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ multiprogramming without any irrelevant information. Great     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ job on staying focused and relevant!                           <span class="r2">│</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯</span>
+<span class="r2">╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r3">✅ golden_12</span>                                                                                                        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">├── </span><span class="r5">  Input:          </span>  Why would someone choose a multi-processing operating system?                               <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">  Actual Output:  </span>  Someone might choose a multi-processing operating system for several reasons:               <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>                                                                                              <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  1. Increased reliability: If one CPU fails, the other can continue to work, ensuring the    <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  system remains operational.                                                                 <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  2. Better throughput: Multiple CPUs can handle more tasks simultaneously, improving         <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  overall system performance.                                                                 <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  3. Lesser process starvation: If one CPU is busy with a process, another process can be     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  executed on a different CPU, reducing waiting times for processes.                          <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">└── </span><span class="r6">Metrics                                                                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span><span class="r1"> Status </span>┃<span class="r1"> Metric           </span>┃<span class="r1"> Score </span>┃<span class="r1"> Threshold </span>┃<span class="r1"> Reason                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Faithfulness     │ 1.00  │ 0.50      │ The score is 1.00 because there are no contradictions          <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ present, indicating that the actual output is perfectly        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ aligned with the retrieval context. Great job maintaining      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ accuracy and consistency!                                      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Answer Relevancy │ 1.00  │ 0.50      │ The score is 1.00 because the response perfectly addressed     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ the question about choosing a multi-processing operating       <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ system without any irrelevant statements. Great job on         <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ staying focused and relevant!                                  <span class="r2">│</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯</span>
+<span class="r2">╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r3">✅ golden_13</span>                                                                                                        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">├── </span><span class="r5">  Input:          </span>  What is a hybrid kernel, and how do user mode and kernel mode communicate?                  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">  Actual Output:  </span>  A hybrid kernel combines the advantages of both monolithic and microkernel                  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  architectures. It features file management in user space while the rest of the              <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  operations occur in kernel space. This approach offers the speed and design benefits of     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  a monolithic kernel along with the modularity and stability of a microkernel. Examples      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  of operating systems using a hybrid kernel include MacOS and Windows NT/7/10.               <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>                                                                                              <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  Communication between user mode and kernel mode occurs through inter-process                <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  communication (IPC). This involves two processes executing independently with their own     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  memory spaces, which may need to communicate to function properly. IPC is achieved          <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  through shared memory and message passing.                                                  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">└── </span><span class="r6">Metrics                                                                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span><span class="r1"> Status </span>┃<span class="r1"> Metric           </span>┃<span class="r1"> Score </span>┃<span class="r1"> Threshold </span>┃<span class="r1"> Reason                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Faithfulness     │ 1.00  │ 0.50      │ The score is 1.00 because there are no contradictions          <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ present, indicating that the actual output is perfectly        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ aligned with the retrieval context. Great job maintaining      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ accuracy and consistency!                                      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Answer Relevancy │ 0.90  │ 0.50      │ The score is 0.90 because the answer effectively explains      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ the concept of a hybrid kernel and the communication between   <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ user mode and kernel mode. However, it includes a mention of   <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ file management in user space, which is not directly           <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ relevant to the question, preventing a perfect score.          <span class="r2">│</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯</span>
+<span class="r2">╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r3">✅ golden_14</span>                                                                                                        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">├── </span><span class="r5">  Input:          </span>  What steps does the OS follow to turn a program into a running process?                     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">  Actual Output:  </span>  The OS follows these steps to turn a program into a running process:                        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>                                                                                              <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  a. Load the program and static data into memory.                                            <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  b. Allocate runtime stack.                                                                  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  c. Heap memory allocation.                                                                  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  d. Perform IO tasks.                                                                        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  e. The OS hands off control to the main() function.                                         <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">└── </span><span class="r6">Metrics                                                                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span><span class="r1"> Status </span>┃<span class="r1"> Metric           </span>┃<span class="r1"> Score </span>┃<span class="r1"> Threshold </span>┃<span class="r1"> Reason                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Faithfulness     │ 1.00  │ 0.50      │ The score is 1.00 because there are no contradictions          <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ present, indicating that the actual output is perfectly        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ aligned with the retrieval context. Great job maintaining      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ accuracy and consistency!                                      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Answer Relevancy │ 1.00  │ 0.50      │ The score is 1.00 because the response perfectly addresses     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ the question about the steps the OS follows to turn a          <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ program into a running process, with no irrelevant             <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ information included. Great job!                               <span class="r2">│</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯</span>
+<span class="r2">╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r3">✅ golden_15</span>                                                                                                        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">├── </span><span class="r5">  Input:          </span>  Compare logical addresses and physical addresses.                                           <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">  Actual Output:  </span>  Logical addresses and physical addresses differ in several key ways:                        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>                                                                                              <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  1. **Definition**:                                                                          <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>     - A logical address is generated by the CPU and is used by a process to access           <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  instructions or data. It is also known as a virtual address because it does not exist       <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  physically.                                                                                 <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>     - A physical address is an actual location in the main memory, loaded into the           <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  memory-address register of the physical memory.                                             <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>                                                                                              <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  2. **Access**:                                                                              <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>     - Users can access logical addresses directly, but they can only access physical         <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  addresses indirectly through logical addresses.                                             <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>                                                                                              <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  3. **Existence**:                                                                           <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>     - Logical addresses do not exist physically, whereas physical addresses are actual       <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  locations in the memory unit.                                                               <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>                                                                                              <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  4. **Address Space**:                                                                       <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>     - The set of all logical addresses generated by a program is referred to as the          <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  Logical Address Space, with a range from 0 to max.                                          <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>     - The set of all physical addresses corresponding to the logical addresses is known      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  as the Physical Address Space, with a range from (R + 0) to (R + max), where R is a base    <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  value.                                                                                      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>                                                                                              <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  5. **Mapping**:                                                                             <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>     - The runtime mapping from virtual (logical) to physical addresses is performed by a     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  hardware device called the memory-management unit (MMU).                                    <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">└── </span><span class="r6">Metrics                                                                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span><span class="r1"> Status </span>┃<span class="r1"> Metric           </span>┃<span class="r1"> Score </span>┃<span class="r1"> Threshold </span>┃<span class="r1"> Reason                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Faithfulness     │ 1.00  │ 0.50      │ The score is 1.00 because there are no contradictions          <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ between the actual output and the retrieval context.           <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ Everything aligns perfectly, showcasing a high level of        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ accuracy and consistency. Keep up the great work!              <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Answer Relevancy │ 1.00  │ 0.50      │ The score is 1.00 because the response perfectly addresses     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ the comparison between logical and physical addresses          <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ without any irrelevant information. Great job!                 <span class="r2">│</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯</span>
+<span class="r2">╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r3">✅ golden_16</span>                                                                                                        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">├── </span><span class="r5">  Input:          </span>  What is the difference between internal and external fragmentation, and which               <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  partitioning scheme gets rid of internal fragmentation?                                     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">  Actual Output:  </span>  Internal fragmentation occurs when the size of a process is smaller than the partition      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  size, leading to wasted memory within the partition. External fragmentation happens when    <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  there is unused space across various partitions that cannot be utilized because it is       <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  not contiguous, even though there is enough total space available.                          <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>                                                                                              <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  Dynamic partitioning eliminates internal fragmentation because the partition size is        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  determined at the time of process loading, allowing it to fit the process size exactly.     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">└── </span><span class="r6">Metrics                                                                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span><span class="r1"> Status </span>┃<span class="r1"> Metric           </span>┃<span class="r1"> Score </span>┃<span class="r1"> Threshold </span>┃<span class="r1"> Reason                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Faithfulness     │ 1.00  │ 0.50      │ The score is 1.00 because there are no contradictions          <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ present, indicating that the actual output is perfectly        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ aligned with the retrieval context. Great job maintaining      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ accuracy and consistency!                                      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Answer Relevancy │ 0.88  │ 0.50      │ The score is 0.88 because the answer effectively addresses     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ the differences between internal and external fragmentation    <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ and identifies the partitioning scheme that eliminates         <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ internal fragmentation. However, the inclusion of a            <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ statement about space availability slightly detracts from      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ the focus, preventing a perfect score.                         <span class="r2">│</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯</span>
+<span class="r2">╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r3">✅ golden_17</span>                                                                                                        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">├── </span><span class="r5">  Input:          </span>  What is compaction in memory management, and what is its drawback?                          <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">  Actual Output:  </span>  Compaction in memory management is a technique used to minimize the probability of          <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  external fragmentation by making all the free partitions contiguous and bringing all the    <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  loaded partitions together. This allows for the storage of larger processes in memory by    <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  merging free partitions to be allocated according to the needs of new processes. The        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  drawback of compaction is that it decreases the efficiency of the system because all the    <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  free spaces need to be transferred from several places to a single place.                   <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">└── </span><span class="r6">Metrics                                                                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span><span class="r1"> Status </span>┃<span class="r1"> Metric           </span>┃<span class="r1"> Score </span>┃<span class="r1"> Threshold </span>┃<span class="r1"> Reason                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Faithfulness     │ 1.00  │ 0.50      │ The score is 1.00 because there are no contradictions          <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ between the actual output and the retrieval context.           <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ Everything aligns perfectly, showcasing a high level of        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ accuracy and consistency. Keep up the great work!              <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Answer Relevancy │ 1.00  │ 0.50      │ The score is 1.00 because the response perfectly addressed     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ the question about compaction in memory management and its     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ drawbacks without any irrelevant information. Great job!       <span class="r2">│</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯</span>
+<span class="r2">╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r3">✅ golden_18</span>                                                                                                        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">├── </span><span class="r5">  Input:          </span>  How is a logical address translated into a physical address when paging is used?            <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">  Actual Output:  </span>  A logical address is translated into a physical address using a page table. The logical     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  address generated by the CPU is divided into two parts: a page number (p) and a page        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  offset (d). The page number is used as an index into the page table to obtain the base      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  address of the corresponding frame in physical memory. This base address is then            <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  combined with the page offset to form the complete physical address.                        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">└── </span><span class="r6">Metrics                                                                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span><span class="r1"> Status </span>┃<span class="r1"> Metric           </span>┃<span class="r1"> Score </span>┃<span class="r1"> Threshold </span>┃<span class="r1"> Reason                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Faithfulness     │ 1.00  │ 0.50      │ The score is 1.00 because there are no contradictions          <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ present, indicating that the actual output is perfectly        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ aligned with the retrieval context. Great job maintaining      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ accuracy and consistency!                                      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Answer Relevancy │ 1.00  │ 0.50      │ The score is 1.00 because the response perfectly addresses     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ the question about logical to physical address translation     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ in paging without any irrelevant information. Great job!       <span class="r2">│</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯</span>
+<span class="r2">╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r3">✅ golden_19</span>                                                                                                        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">├── </span><span class="r5">  Input:          </span>  What is pure demand paging, and what are the advantages and disadvantages of virtual        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  memory?                                                                                     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">  Actual Output:  </span>  Pure demand paging is a memory management scheme where a process can start executing        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  with no pages in memory. When the operating system sets the instruction pointer to the      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  first instruction of the process, which is not in memory, the process immediately faults    <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  for the page, and the page is brought into memory. Pages are never brought into memory      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  until they are required.                                                                    <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>                                                                                              <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  The advantages of virtual memory include:                                                   <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  - The degree of multi-programming will be increased.                                        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  - Users can run large applications with less real physical memory.                          <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>                                                                                              <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  The disadvantages of virtual memory include:                                                <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  - The system can become slower as swapping takes time.                                      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  - Thrashing may occur.                                                                      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">└── </span><span class="r6">Metrics                                                                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span><span class="r1"> Status </span>┃<span class="r1"> Metric           </span>┃<span class="r1"> Score </span>┃<span class="r1"> Threshold </span>┃<span class="r1"> Reason                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Faithfulness     │ 1.00  │ 0.50      │ The score is 1.00 because there are no contradictions          <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ present, indicating that the actual output is perfectly        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ aligned with the retrieval context. Great job maintaining      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ accuracy and consistency!                                      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Answer Relevancy │ 1.00  │ 0.50      │ The score is 1.00 because the response perfectly addressed     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ the question about pure demand paging and the advantages and   <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ disadvantages of virtual memory without any irrelevant         <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ statements. Great job!                                         <span class="r2">│</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯</span>
+<span class="r2">╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r3">✅ golden_20</span>                                                                                                        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">├── </span><span class="r5">  Input:          </span>  How can the LRU page replacement algorithm be implemented?                                  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">  Actual Output:  </span>  The Least-recently used (LRU) page replacement algorithm can be implemented in two ways:    <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>                                                                                              <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  1. **Counters**:                                                                            <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>     - Associate a time field with each page table entry.                                     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>     - Replace the page with the smallest time value.                                         <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>                                                                                              <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  2. **Stack**:                                                                               <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>     - Keep a stack of page numbers.                                                          <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>     - Whenever a page is referenced, it is removed from the stack and put on the top.        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>     - This ensures that the most recently used page is always on the top, and the least      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  recently used page is always on the bottom.                                                 <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>     - Since entries might be removed from the middle of the stack, a doubly linked list      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  can be used to facilitate this process.                                                     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">└── </span><span class="r6">Metrics                                                                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span><span class="r1"> Status </span>┃<span class="r1"> Metric           </span>┃<span class="r1"> Score </span>┃<span class="r1"> Threshold </span>┃<span class="r1"> Reason                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Faithfulness     │ 1.00  │ 0.50      │ The score is 1.00 because there are no contradictions          <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ present, indicating a perfect alignment between the actual     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ output and the retrieval context. Keep up the great work!      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Answer Relevancy │ 1.00  │ 0.50      │ The score is 1.00 because the response perfectly addresses     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ the question about implementing the LRU page replacement       <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ algorithm without any irrelevant information. Great job!       <span class="r2">│</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯</span>
+<span class="r2">╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r3">✅ golden_21</span>                                                                                                        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">├── </span><span class="r5">  Input:          </span>  The system has detected a deadlock. What are the options for recovering from it?            <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">  Actual Output:  </span>  The options for recovering from a deadlock are:                                             <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>                                                                                              <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  1. Process termination:                                                                     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>     - Abort all deadlocked processes.                                                        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>     - Abort one process at a time until the deadlock cycle is eliminated.                    <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>                                                                                              <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  2. Resource preemption:                                                                     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>     - Successively preempt some resources from processes and give these resources to         <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  other processes until the deadlock cycle is broken.                                         <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">└── </span><span class="r6">Metrics                                                                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span><span class="r1"> Status </span>┃<span class="r1"> Metric           </span>┃<span class="r1"> Score </span>┃<span class="r1"> Threshold </span>┃<span class="r1"> Reason                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Faithfulness     │ 1.00  │ 0.50      │ The score is 1.00 because there are no contradictions          <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ present, indicating that the actual output is perfectly        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ aligned with the retrieval context. Great job maintaining      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ accuracy and consistency!                                      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Answer Relevancy │ 1.00  │ 0.50      │ The score is 1.00 because the response perfectly addressed     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ the question about deadlock recovery options without any       <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ irrelevant information. Great job!                             <span class="r2">│</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯</span>
+<span class="r2">╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r3">✅ golden_22</span>                                                                                                        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">├── </span><span class="r5">  Input:          </span>  How does the OS detect a deadlock when every resource type has only a single instance?      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">  Actual Output:  </span>  The operating system detects a deadlock when every resource type has only a single          <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  instance by using the wait-for graph method. A deadlock exists in the system if and only    <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  if there is a cycle in the wait-for graph. To detect the deadlock, the system needs to      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  maintain the wait-for graph and periodically invoke an algorithm that searches for the      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">│   </span><span class="r5">                  </span>  cycle in the wait-for graph.                                                                <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">└── </span><span class="r6">Metrics                                                                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span><span class="r1"> Status </span>┃<span class="r1"> Metric           </span>┃<span class="r1"> Score </span>┃<span class="r1"> Threshold </span>┃<span class="r1"> Reason                                                       </span>  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Faithfulness     │ 1.00  │ 0.50      │ The score is 1.00 because there are no contradictions          <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ present, indicating that the actual output is perfectly        <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ aligned with the retrieval context. Great job maintaining      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ accuracy and consistency!                                      <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Answer Relevancy │ 1.00  │ 0.50      │ The score is 1.00 because the response perfectly addresses     <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ the question about deadlock detection with no irrelevant       <span class="r2">│</span>
+<span class="r2">│</span>  <span class="r4">    </span>        │                  │       │           │ information. Great job!                                        <span class="r2">│</span>
+<span class="r2">│</span>                                                                                                                      <span class="r2">│</span>
+<span class="r2">╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯</span>
+<span class="r8">╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮</span>
+<span class="r8">│</span>                                                                                                                      <span class="r8">│</span>
+<span class="r8">│</span>  <span class="r9">❌ golden_23</span>                                                                                                        <span class="r8">│</span>
+<span class="r8">│</span>  <span class="r4">├── </span><span class="r5">  Input:          </span>  How does the Linux Completely Fair Scheduler (CFS) decide which process runs next?          <span class="r8">│</span>
+<span class="r8">│</span>  <span class="r4">│   </span><span class="r5">  Actual Output:  </span>  I don&#x27;t know based on the uploaded documents.                                               <span class="r8">│</span>
+<span class="r8">│</span>  <span class="r4">└── </span><span class="r6">Metrics                                                                                                       </span>  <span class="r8">│</span>
+<span class="r8">│</span>  <span class="r4">    </span><span class="r1"> Status </span>┃<span class="r1"> Metric           </span>┃<span class="r1"> Score </span>┃<span class="r1"> Threshold </span>┃<span class="r1"> Reason                                                       </span>  <span class="r8">│</span>
+<span class="r8">│</span>  <span class="r4">    </span>━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  <span class="r8">│</span>
+<span class="r8">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Faithfulness     │ 1.00  │ 0.50      │ The score is 1.00 because there are no contradictions          <span class="r8">│</span>
+<span class="r8">│</span>  <span class="r4">    </span>        │                  │       │           │ between the actual output and the retrieval context.           <span class="r8">│</span>
+<span class="r8">│</span>  <span class="r4">    </span>        │                  │       │           │ Everything aligns perfectly, showcasing a high level of        <span class="r8">│</span>
+<span class="r8">│</span>  <span class="r4">    </span>        │                  │       │           │ accuracy and consistency. Keep up the great work!              <span class="r8">│</span>
+<span class="r8">│</span>  <span class="r4">    </span>  <span class="r9">FAIL</span>  │ Answer Relevancy │ 0.00  │ 0.50      │ The score is 0.00 because the output contains statements       <span class="r8">│</span>
+<span class="r8">│</span>  <span class="r4">    </span>        │                  │       │           │ that are unrelated to the Linux Completely Fair Scheduler      <span class="r8">│</span>
+<span class="r8">│</span>  <span class="r4">    </span>        │                  │       │           │ (CFS) and its decision-making process, failing to address      <span class="r8">│</span>
+<span class="r8">│</span>  <span class="r4">    </span>        │                  │       │           │ the input question.                                            <span class="r8">│</span>
+<span class="r8">│</span>                                                                                                                      <span class="r8">│</span>
+<span class="r8">╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯</span>
+<span class="r8">╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮</span>
+<span class="r8">│</span>                                                                                                                      <span class="r8">│</span>
+<span class="r8">│</span>  <span class="r9">❌ golden_24</span>                                                                                                        <span class="r8">│</span>
+<span class="r8">│</span>  <span class="r4">├── </span><span class="r5">  Input:          </span>  What page size does Windows 11 use by default?                                              <span class="r8">│</span>
+<span class="r8">│</span>  <span class="r4">│   </span><span class="r5">  Actual Output:  </span>  I don&#x27;t know based on the uploaded documents.                                               <span class="r8">│</span>
+<span class="r8">│</span>  <span class="r4">└── </span><span class="r6">Metrics                                                                                                       </span>  <span class="r8">│</span>
+<span class="r8">│</span>  <span class="r4">    </span><span class="r1"> Status </span>┃<span class="r1"> Metric           </span>┃<span class="r1"> Score </span>┃<span class="r1"> Threshold </span>┃<span class="r1"> Reason                                                       </span>  <span class="r8">│</span>
+<span class="r8">│</span>  <span class="r4">    </span>━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  <span class="r8">│</span>
+<span class="r8">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Faithfulness     │ 1.00  │ 0.50      │ The score is 1.00 because there are no contradictions          <span class="r8">│</span>
+<span class="r8">│</span>  <span class="r4">    </span>        │                  │       │           │ between the actual output and the retrieval context.           <span class="r8">│</span>
+<span class="r8">│</span>  <span class="r4">    </span>        │                  │       │           │ Everything aligns perfectly, showcasing a high level of        <span class="r8">│</span>
+<span class="r8">│</span>  <span class="r4">    </span>        │                  │       │           │ accuracy and consistency. Keep up the great work!              <span class="r8">│</span>
+<span class="r8">│</span>  <span class="r4">    </span>  <span class="r9">FAIL</span>  │ Answer Relevancy │ 0.00  │ 0.50      │ The score is 0.00 because the output failed to address the     <span class="r8">│</span>
+<span class="r8">│</span>  <span class="r4">    </span>        │                  │       │           │ question about Windows 11&#x27;s default page size, instead         <span class="r8">│</span>
+<span class="r8">│</span>  <span class="r4">    </span>        │                  │       │           │ providing unrelated information and references.                <span class="r8">│</span>
+<span class="r8">│</span>                                                                                                                      <span class="r8">│</span>
+<span class="r8">╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯</span>
+<span class="r8">╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮</span>
+<span class="r8">│</span>                                                                                                                      <span class="r8">│</span>
+<span class="r8">│</span>  <span class="r9">❌ golden_25</span>                                                                                                        <span class="r8">│</span>
+<span class="r8">│</span>  <span class="r4">├── </span><span class="r5">  Input:          </span>  Who invented semaphores, and in which year?                                                 <span class="r8">│</span>
+<span class="r8">│</span>  <span class="r4">│   </span><span class="r5">  Actual Output:  </span>  I don&#x27;t know based on the uploaded documents.                                               <span class="r8">│</span>
+<span class="r8">│</span>  <span class="r4">└── </span><span class="r6">Metrics                                                                                                       </span>  <span class="r8">│</span>
+<span class="r8">│</span>  <span class="r4">    </span><span class="r1"> Status </span>┃<span class="r1"> Metric           </span>┃<span class="r1"> Score </span>┃<span class="r1"> Threshold </span>┃<span class="r1"> Reason                                                       </span>  <span class="r8">│</span>
+<span class="r8">│</span>  <span class="r4">    </span>━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  <span class="r8">│</span>
+<span class="r8">│</span>  <span class="r4">    </span>  <span class="r7">PASS</span>  │ Faithfulness     │ 1.00  │ 0.50      │ The score is 1.00 because there are no contradictions          <span class="r8">│</span>
+<span class="r8">│</span>  <span class="r4">    </span>        │                  │       │           │ between the actual output and the retrieval context.           <span class="r8">│</span>
+<span class="r8">│</span>  <span class="r4">    </span>        │                  │       │           │ Everything aligns perfectly, showcasing a high level of        <span class="r8">│</span>
+<span class="r8">│</span>  <span class="r4">    </span>        │                  │       │           │ accuracy and consistency. Keep up the great work!              <span class="r8">│</span>
+<span class="r8">│</span>  <span class="r4">    </span>  <span class="r9">FAIL</span>  │ Answer Relevancy │ 0.00  │ 0.50      │ The score is 0.00 because the output fails to address the      <span class="r8">│</span>
+<span class="r8">│</span>  <span class="r4">    </span>        │                  │       │           │ question about who invented semaphores and the year they       <span class="r8">│</span>
+<span class="r8">│</span>  <span class="r4">    </span>        │                  │       │           │ were invented, providing no relevant information.              <span class="r8">│</span>
+<span class="r8">│</span>                                                                                                                      <span class="r8">│</span>
+<span class="r8">╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯</span>
+<span class="r10">╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮</span>
+<span class="r10">│</span> <span class="r11">Aggregate Metrics</span><span class="r6">                                                                                                   </span> <span class="r10">│</span>
+<span class="r10">│</span> <span class="r6">                                                                                                                    </span> <span class="r10">│</span>
+<span class="r10">│</span> <span class="r1"> Metric                      </span>┃<span class="r1"> Average Score          </span>┃<span class="r1"> Pass Rate                                        </span>┃<span class="r1"> Total    </span> <span class="r10">│</span>
+<span class="r10">│</span> ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━ <span class="r10">│</span>
+<span class="r10">│</span>  Faithfulness                │ 1.00                   │ 100.00% | passed=25 | failed=0                   │ 25        <span class="r10">│</span>
+<span class="r10">│</span>  Answer Relevancy            │ 0.86                   │ 88.00% | passed=22 | failed=3                    │ 25        <span class="r10">│</span>
+<span class="r10">╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯</span>
+</code></pre>
+</body>
+</html>

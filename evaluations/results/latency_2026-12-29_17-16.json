@@ -1,0 +1,388 @@
+{
+  "run_at": "2026-12-29T17:16:01",
+  "settings": {
+    "TOP_K": 5,
+    "EMBEDDING_MODEL": "text-embedding-3-small",
+    "GENERATOR_MODEL": "gpt-4o",
+    "REPEATS": 5,
+    "WARMUP_RUNS": 2
+  },
+  "checks": [
+    {
+      "name": "TTFT p95",
+      "budget": 1200,
+      "actual": 2020.093325013295,
+      "passed": false
+    },
+    {
+      "name": "End-to-end p95",
+      "budget": 3000,
+      "actual": 2927.9951800126582,
+      "passed": true
+    }
+  ],
+  "failed_runs": 0,
+  "summary": {
+    "end_to_end": {
+      "mean": 2553.9241399926445,
+      "p50": 2585.644399980083,
+      "p90": 2745.1822699746117,
+      "p95": 2927.9951800126582,
+      "p99": 3116.9166779727675,
+      "min": 2017.7033999934793,
+      "max": 3137.3650999739766
+    },
+    "ttft": {
+      "mean": 1618.42562998645,
+      "p50": 1576.1970999883488,
+      "p90": 1844.445980130695,
+      "p95": 2020.093325013295,
+      "p99": 2141.6270070057362,
+      "min": 1417.6348000764847,
+      "max": 2157.2265999857336
+    },
+    "retrieval": {
+      "mean": 807.8529033266628,
+      "p50": 781.2927999766544,
+      "p90": 911.6147601744161,
+      "p95": 953.7807649932802,
+      "p99": 979.8892139364034,
+      "min": 723.1575001496822,
+      "max": 989.3499999307096
+    },
+    "generator": {
+      "mean": 1746.0712366659816,
+      "p50": 1736.9430500548333,
+      "p90": 1986.7902500322089,
+      "p95": 2112.2079148772173,
+      "p99": 2226.700559956953,
+      "min": 1278.5441000014544,
+      "max": 2242.8407999686897
+    }
+  },
+  "by_difficulty": {
+    "easy": {
+      "end_to_end": 2477.5214899796993,
+      "ttft": 1647.0828699646518,
+      "retrieval": 844.2239999771118,
+      "generator": 1633.2974900025874,
+      "answer_length": 586.2
+    },
+    "medium": {
+      "end_to_end": 2505.9353900142014,
+      "ttft": 1619.6812799898908,
+      "retrieval": 811.6049100179225,
+      "generator": 1694.3304799962789,
+      "answer_length": 600.9
+    },
+    "hard": {
+      "end_to_end": 2678.3155399840325,
+      "ttft": 1588.5127400048077,
+      "retrieval": 767.7297999849543,
+      "generator": 1910.5857399990782,
+      "answer_length": 920.4
+    }
+  },
+  "runs": [
+    {
+      "id": 1,
+      "difficulty": "easy",
+      "round": 1,
+      "end_to_end": 3137.3650999739766,
+      "ttft": 2157.2265999857336,
+      "retrieval": 950.1803000457585,
+      "generator": 2187.184799928218,
+      "answer_length": 634
+    },
+    {
+      "id": 2,
+      "difficulty": "easy",
+      "round": 1,
+      "end_to_end": 2341.85290010646,
+      "ttft": 1472.0171000808477,
+      "retrieval": 784.3116000294685,
+      "generator": 1557.5413000769913,
+      "answer_length": 550
+    },
+    {
+      "id": 3,
+      "difficulty": "medium",
+      "round": 1,
+      "end_to_end": 2758.2797000650316,
+      "ttft": 1918.2313999626786,
+      "retrieval": 891.1690998356789,
+      "generator": 1867.1106002293527,
+      "answer_length": 400
+    },
+    {
+      "id": 4,
+      "difficulty": "medium",
+      "round": 1,
+      "end_to_end": 2565.1922998949885,
+      "ttft": 1638.950499938801,
+      "retrieval": 853.2918998971581,
+      "generator": 1711.9003999978304,
+      "answer_length": 745
+    },
+    {
+      "id": 5,
+      "difficulty": "hard",
+      "round": 1,
+      "end_to_end": 2743.726999964565,
+      "ttft": 1745.1891000382602,
+      "retrieval": 723.1575001496822,
+      "generator": 2020.5694998148829,
+      "answer_length": 980
+    },
+    {
+      "id": 6,
+      "difficulty": "hard",
+      "round": 1,
+      "end_to_end": 3066.8532999698073,
+      "ttft": 2103.434900054708,
+      "retrieval": 824.0125000011176,
+      "generator": 2242.8407999686897,
+      "answer_length": 849
+    },
+    {
+      "id": 1,
+      "difficulty": "easy",
+      "round": 2,
+      "end_to_end": 2640.483899973333,
+      "ttft": 1757.9307998530567,
+      "retrieval": 898.28239986673,
+      "generator": 1742.201500106603,
+      "answer_length": 619
+    },
+    {
+      "id": 2,
+      "difficulty": "easy",
+      "round": 2,
+      "end_to_end": 2244.7460999246687,
+      "ttft": 1675.6094999145716,
+      "retrieval": 805.2752998191863,
+      "generator": 1439.4708001054823,
+      "answer_length": 550
+    },
+    {
+      "id": 3,
+      "difficulty": "medium",
+      "round": 2,
+      "end_to_end": 2169.687499990687,
+      "ttft": 1426.5819999855012,
+      "retrieval": 747.7845000103116,
+      "generator": 1421.9029999803752,
+      "answer_length": 406
+    },
+    {
+      "id": 4,
+      "difficulty": "medium",
+      "round": 2,
+      "end_to_end": 2421.419099904597,
+      "ttft": 1531.1729998793453,
+      "retrieval": 780.8650000952184,
+      "generator": 1640.5540998093784,
+      "answer_length": 778
+    },
+    {
+      "id": 5,
+      "difficulty": "hard",
+      "round": 2,
+      "end_to_end": 2742.7157000638545,
+      "ttft": 1461.6928999312222,
+      "retrieval": 759.6787000074983,
+      "generator": 1983.0370000563562,
+      "answer_length": 985
+    },
+    {
+      "id": 6,
+      "difficulty": "hard",
+      "round": 2,
+      "end_to_end": 2660.2918000426143,
+      "ttft": 1542.5590998493135,
+      "retrieval": 726.5053999144584,
+      "generator": 1933.786400128156,
+      "answer_length": 849
+    },
+    {
+      "id": 1,
+      "difficulty": "easy",
+      "round": 3,
+      "end_to_end": 2335.20370000042,
+      "ttft": 1424.5200001168996,
+      "retrieval": 744.8786001186818,
+      "generator": 1590.3250998817384,
+      "answer_length": 629
+    },
+    {
+      "id": 2,
+      "difficulty": "easy",
+      "round": 3,
+      "end_to_end": 2218.331200070679,
+      "ttft": 1581.1461999546736,
+      "retrieval": 860.6960999313742,
+      "generator": 1357.635100139305,
+      "answer_length": 550
+    },
+    {
+      "id": 3,
+      "difficulty": "medium",
+      "round": 3,
+      "end_to_end": 2017.7033999934793,
+      "ttft": 1417.6348000764847,
+      "retrieval": 739.1592999920249,
+      "generator": 1278.5441000014544,
+      "answer_length": 406
+    },
+    {
+      "id": 4,
+      "difficulty": "medium",
+      "round": 3,
+      "end_to_end": 2658.2568001467735,
+      "ttft": 1571.248000022024,
+      "retrieval": 734.4697001390159,
+      "generator": 1923.7871000077575,
+      "answer_length": 745
+    },
+    {
+      "id": 5,
+      "difficulty": "hard",
+      "round": 3,
+      "end_to_end": 2689.1136998310685,
+      "ttft": 1598.0457998812199,
+      "retrieval": 858.6818999610841,
+      "generator": 1830.4317998699844,
+      "answer_length": 998
+    },
+    {
+      "id": 6,
+      "difficulty": "hard",
+      "round": 3,
+      "end_to_end": 2546.7383000068367,
+      "ttft": 1485.6146001257002,
+      "retrieval": 749.1828999482095,
+      "generator": 1797.5554000586271,
+      "answer_length": 849
+    },
+    {
+      "id": 1,
+      "difficulty": "easy",
+      "round": 4,
+      "end_to_end": 2337.762099923566,
+      "ttft": 1504.6442998573184,
+      "retrieval": 779.4594999868423,
+      "generator": 1558.3025999367237,
+      "answer_length": 619
+    },
+    {
+      "id": 2,
+      "difficulty": "easy",
+      "round": 4,
+      "end_to_end": 2404.5054998714477,
+      "ttft": 1581.2150998972356,
+      "retrieval": 839.7953999228776,
+      "generator": 1564.7100999485701,
+      "answer_length": 550
+    },
+    {
+      "id": 3,
+      "difficulty": "medium",
+      "round": 4,
+      "end_to_end": 2665.058400016278,
+      "ttft": 1720.4193999059498,
+      "retrieval": 760.9119999688119,
+      "generator": 1904.1464000474662,
+      "answer_length": 503
+    },
+    {
+      "id": 4,
+      "difficulty": "medium",
+      "round": 4,
+      "end_to_end": 2737.4059001449496,
+      "ttft": 1671.727400040254,
+      "retrieval": 907.3297001887113,
+      "generator": 1830.0761999562383,
+      "answer_length": 778
+    },
+    {
+      "id": 5,
+      "difficulty": "hard",
+      "round": 4,
+      "end_to_end": 2710.2270999457687,
+      "ttft": 1537.8894000314176,
+      "retrieval": 765.8704000059515,
+      "generator": 1944.3566999398172,
+      "answer_length": 998
+    },
+    {
+      "id": 6,
+      "difficulty": "hard",
+      "round": 4,
+      "end_to_end": 2606.0965000651777,
+      "ttft": 1445.275500183925,
+      "retrieval": 723.2411000877619,
+      "generator": 1882.8553999774158,
+      "answer_length": 849
+    },
+    {
+      "id": 1,
+      "difficulty": "easy",
+      "round": 5,
+      "end_to_end": 2459.769200067967,
+      "ttft": 1596.329600084573,
+      "retrieval": 790.0108001194894,
+      "generator": 1669.7583999484777,
+      "answer_length": 611
+    },
+    {
+      "id": 2,
+      "difficulty": "easy",
+      "round": 5,
+      "end_to_end": 2655.1951998844743,
+      "ttft": 1720.1894999016076,
+      "retrieval": 989.3499999307096,
+      "generator": 1665.8451999537647,
+      "answer_length": 550
+    },
+    {
+      "id": 3,
+      "difficulty": "medium",
+      "round": 5,
+      "end_to_end": 2688.411199953407,
+      "ttft": 1836.2476001493633,
+      "retrieval": 956.7265999503434,
+      "generator": 1731.6846000030637,
+      "answer_length": 503
+    },
+    {
+      "id": 4,
+      "difficulty": "medium",
+      "round": 5,
+      "end_to_end": 2377.939600031823,
+      "ttft": 1464.598699938506,
+      "retrieval": 744.3413001019508,
+      "generator": 1633.5982999298722,
+      "answer_length": 745
+    },
+    {
+      "id": 5,
+      "difficulty": "hard",
+      "round": 5,
+      "end_to_end": 2534.8573999945074,
+      "ttft": 1502.424699952826,
+      "retrieval": 781.7205998580903,
+      "generator": 1753.1368001364172,
+      "answer_length": 998
+    },
+    {
+      "id": 6,
+      "difficulty": "hard",
+      "round": 5,
+      "end_to_end": 2482.534599956125,
+      "ttft": 1463.0013999994844,
+      "retrieval": 765.2469999156892,
+      "generator": 1717.2876000404358,
+      "answer_length": 849
+    }
+  ]
+}

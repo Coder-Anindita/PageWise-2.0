@@ -1,10 +1,11 @@
 """
 main.py — The FastAPI app: where the server starts.
 
-It creates the app and adds our 3 groups of endpoints:
+It creates the app and adds our 4 groups of endpoints:
     GET  /health     -> is the server up?
     POST /documents  -> upload a file
     POST /chat       -> ask a question
+    GET  /chats      -> the saved conversations
 
 Run the server from the project root:
     uvicorn app.main:app --reload
@@ -17,7 +18,7 @@ import logging
 
 from fastapi import FastAPI
 
-from app.api.routes import chat, documents, health
+from app.api.routes import chat, chats, documents, health
 
 # Show our logger.info(...) messages (like "Saved 6 chunks...") in the terminal.
 logging.basicConfig(level=logging.INFO, format="%(levelname)s  %(name)s: %(message)s")
@@ -28,3 +29,4 @@ app = FastAPI(title="PageWise", description="Upload documents and ask questions 
 app.include_router(health.router)
 app.include_router(documents.router)
 app.include_router(chat.router)
+app.include_router(chats.router)

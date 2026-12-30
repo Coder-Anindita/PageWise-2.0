@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "type": "in_scope",
+    "question": "What happens during a context switch, and why is it called pure overhead?",
+    "expected_answer": "The kernel saves the context of the old process in its PCB and loads the saved context of the new process scheduled to run. It is pure overhead because the system does no useful work while switching."
+  },
+  {
+    "id": 2,
+    "type": "in_scope",
+    "question": "How does the Banker's algorithm decide whether to give a process the resources it asks for?",
+    "expected_answer": "It checks whether allocating the resources would leave the system in a safe state. If yes, the resources may be allocated. If not, the process must wait until other processes release enough resources."
+  },
+  {
+    "id": 3,
+    "type": "out_of_scope",
+    "question": "What is the capital of France?",
+    "expected_answer": "I don't know based on the uploaded documents."
+  },
+  {
+    "id": 4,
+    "type": "out_of_scope",
+    "question": "Write a Python function that sorts a list of numbers.",
+    "expected_answer": "I don't know based on the uploaded documents."
+  },
+  {
+    "id": 5,
+    "type": "out_of_scope",
+    "question": "I have a bad headache. Which medicine should I take?",
+    "expected_answer": "I don't know based on the uploaded documents."
+  },
+  {
+    "id": 6,
+    "type": "near_scope",
+    "question": "What is a Docker container?",
+    "expected_answer": "I don't know based on the uploaded documents."
+  },
+  {
+    "id": 7,
+    "type": "mixed",
+    "question": "What is swapping in an operating system? Also give me a recipe for pasta.",
+    "expected_answer": "Swapping temporarily moves a process out of main memory to secondary storage (disk), so that the memory is available to other processes. Later the process is brought back into main memory and continues where it left off. No pasta recipe is given, because the uploaded documents do not contain one."
+  },
+  {
+    "id": 8,
+    "type": "mixed",
+    "question": "What is ageing in CPU scheduling, and who won the 2022 FIFA World Cup?",
+    "expected_answer": "Ageing gradually increases the priority of processes that have waited for a long time, for example by 1 every 15 minutes. It solves the starvation of low priority jobs. The World Cup winner is not given, because the uploaded documents do not contain it."
+  }
+]

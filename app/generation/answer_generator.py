@@ -20,6 +20,7 @@ Usage:
 """
 
 from langchain_core.documents import Document
+from langchain_core.messages import AnyMessage
 from langchain_core.output_parsers import StrOutputParser
 
 from app.generation.llm import llm
@@ -55,9 +56,12 @@ def format_context(chunks: list[Document]) -> str:
     return "\n\n".join(chunk.page_content for chunk in chunks)
 
 
-def generate_answer(question: str, chunks: list[Document]) -> str:
+def generate_answer(question: str, chunks: list[Document], history: list[AnyMessage] = []) -> str:
     """
     Ask the LLM to answer the question using only these chunks.
+
+    history -> the earlier messages of this chat, so the LLM understands follow-ups.
+               Empty for the first question.
 
     Example:
         input:  "How many sick days do I get?", [5 chunks from leave_policy.pdf]
@@ -65,6 +69,7 @@ def generate_answer(question: str, chunks: list[Document]) -> str:
     """
     return answer_chain.invoke({
         "context": format_context(chunks),
+        "history": history,
         "question": question,
     })
 
@@ -80,7 +85,7 @@ if __name__ == "__main__":
     # Each test: (question, text we expect to see in the answer)
     tests = [
         ("How many sick days do I get?", "leave_policy.pdf"),  # in the docs -> cites the file
-        ("What is the CEO's salary?", "I don't know"),         # not in the docs -> says so
+        ("What is the capital of France?", "I don't know"),         # not in the docs -> says so
     ]
 
     for question, expected in tests:

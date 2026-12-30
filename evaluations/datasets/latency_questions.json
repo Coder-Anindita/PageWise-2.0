@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "difficulty": "easy",
+    "question": "What is a zombie process and how is it removed?"
+  },
+  {
+    "id": 2,
+    "difficulty": "easy",
+    "question": "What is swapping, and which scheduler is responsible for it?"
+  },
+  {
+    "id": 3,
+    "difficulty": "medium",
+    "question": "What is the difference between a binary semaphore and a counting semaphore?"
+  },
+  {
+    "id": 4,
+    "difficulty": "medium",
+    "question": "Why is paging slow, and how does the TLB make it faster?"
+  },
+  {
+    "id": 5,
+    "difficulty": "hard",
+    "question": "How can the semaphore solution to the dining philosophers problem lead to deadlock, and what rules make it deadlock-free?"
+  },
+  {
+    "id": 6,
+    "difficulty": "hard",
+    "question": "In demand paging, how does the OS know whether a page is in memory, and what steps does it take to handle a page fault?"
+  }
+]

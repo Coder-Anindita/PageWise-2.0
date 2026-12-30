@@ -18,8 +18,8 @@ How Streamlit works (the one thing to know):
 """
 
 import re
-import time
 from pathlib import Path
+from uuid import uuid4
 
 import requests
 import streamlit as st
@@ -88,9 +88,42 @@ st.html(
 if "documents" not in st.session_state:
     st.session_state.documents = []   # e.g. [{"source": "leave_policy.pdf", "pages": 5, "chunks": 6}]
 
-# The chat history: a list like [{"role": "user", "content": "..."}, {"role": "assistant", ...}]
-if "messages" not in st.session_state:
-    st.session_state.messages = []
+
+# ---------------------------------------------------------------------------
+# Conversations: saved in Postgres, loaded through the API
+# ---------------------------------------------------------------------------
+def load(path):
+    """Send a GET request to the API and return the JSON. None if something went wrong."""
+    try:
+        response = requests.get(f"{API_URL}{path}", timeout=30)
+    except requests.RequestException:
+        return None
+    return response.json() if response.status_code == 200 else None
+
+
+# This block runs when the page is opened or refreshed. A refresh clears st.session_state,
+# but the URL stays the same. So we keep the id of the open conversation in the URL
+# (http://localhost:8501/?chat=3f2b8c1e-...) and use it to load the messages again.
+if "thread_id" not in st.session_state:
+    with st.spinner("Loading your conversations..."):
+        chats = load("/chats")
+        messages = load(f"/chats/{st.query_params['chat']}/messages") if "chat" in st.query_params else []
+
+    if chats is None or messages is None:
+        st.error("Can't load your conversations. Start the API (`uvicorn app.main:app --reload`), "
+                 "then refresh this page.")
+        st.stop()
+
+    st.session_state.chats = chats         # the sidebar list: [{"id": "...", "title": "..."}, ...]
+    st.session_state.messages = messages   # the open chat: [{"role": "user", "content": "..."}, ...]
+    # Continue the conversation from the URL, or start a new one with a new random id
+    st.session_state.thread_id = st.query_params["chat"] if messages else str(uuid4())
+
+# Keep the URL up to date. A new conversation gets its id in the URL after the first question.
+if st.session_state.messages:
+    st.query_params["chat"] = st.session_state.thread_id
+else:
+    st.query_params.clear()
 
 
 def api_is_online():
@@ -151,11 +184,22 @@ is_start_screen = not st.session_state.documents and not st.session_state.messag
 
 
 # ---------------------------------------------------------------------------
-# Sidebar: the Library
+# Sidebar: conversations and the Library
 # ---------------------------------------------------------------------------
 def new_chat():
     """Start a fresh conversation (the uploaded documents stay in the library)."""
     st.session_state.messages = []
+    st.session_state.thread_id = str(uuid4())   # a new id -> the API starts with an empty memory
+
+
+def open_chat(chat_id):
+    """Switch to a saved conversation."""
+    messages = load(f"/chats/{chat_id}/messages")
+    if messages is None:
+        st.error("Can't open this conversation. Is the API running?")
+        return
+    st.session_state.messages = messages
+    st.session_state.thread_id = chat_id
 
 
 # The sidebar is one tall container (key="sidebar_body") with exactly two parts inside:
@@ -168,6 +212,23 @@ with st.sidebar, st.container(key="sidebar_body"):
 
         if not is_start_screen:
             upload_box("upload_sidebar")
+
+        # One button per conversation, newest first. The open one is bold.
+        st.caption("Your conversations")
+        if not st.session_state.chats:
+            st.caption("Nothing yet.")
+        with st.container(gap=None):
+            for chat in st.session_state.chats:
+                is_open = chat["id"] == st.session_state.thread_id
+                st.button(
+                    f"**{chat['title']}**" if is_open else chat["title"],
+                    key=f"chat_{chat['id']}",
+                    type="tertiary",
+                    wrap=False,          # a long title ends with "..."
+                    on_click=open_chat,
+                    args=(chat["id"],),
+                )
+        st.space("small")
 
         # Each uploaded document is one simple row: icon + name, with a small grey line under it
         st.caption("Your documents")
@@ -222,29 +283,45 @@ def show_sources(answer):
         st.markdown("Sources  " + " ".join(sources))
 
 
-def ask_api(question):
-    """Send the question to POST /chat and return the answer text."""
+def stream_answer(question, loader):
+    """
+    Send the question to POST /chat/stream and yield the answer piece by piece.
+    st.write_stream() shows each piece as soon as it arrives.
+
+    loader -> the "Turning pages..." line. We remove it when the first piece arrives.
+
+    Example: "You ", "get ", "10 ", "days ", ...
+    """
+    answer_started = False
     try:
-        response = requests.post(f"{API_URL}/chat", json={"question": question}, timeout=120)
-    except requests.ConnectionError:
-        return "⚠️ Can't reach the API. Start it first: `uvicorn app.main:app --reload`"
+        # stream=True -> don't wait for the whole answer, let us read it while it arrives.
+        # "with" closes the connection when we are done.
+        with requests.post(
+            f"{API_URL}/chat/stream",
+            json={"question": question, "thread_id": st.session_state.thread_id},
+            stream=True,
+            timeout=120,
+        ) as response:
+            if response.status_code != 200:
+                loader.empty()
+                yield f"⚠️ Something went wrong (error {response.status_code}). Please try again."
+                return
 
-    if response.status_code != 200:
-        return f"⚠️ Something went wrong (error {response.status_code}). Please try again."
-    return response.json()["answer"]
+            # chunk_size=None      -> give us each piece as it comes, whatever its size
+            # decode_unicode=True  -> give us text, not bytes
+            for piece in response.iter_content(chunk_size=None, decode_unicode=True):
+                loader.empty()
+                answer_started = True
+                yield piece
 
-
-def type_out(text):
-    """
-    Give the answer back one word at a time, with a tiny pause between words.
-    st.write_stream() shows each piece as it arrives, so it looks like typing.
-
-    (The API sends the whole answer at once; this only makes it LOOK typed.)
-    Example: "You get 10 days" -> "You ", "get ", "10 ", "days "
-    """
-    for word in text.split(" "):
-        yield word + " "
-        time.sleep(0.03)
+    except requests.RequestException:   # the API is off, or the connection broke
+        loader.empty()
+        if answer_started:
+            yield "\n\n⚠️ The connection was lost, so this answer is not complete. Please try again."
+        elif api_is_online():
+            yield "⚠️ Something went wrong while answering. Please try again."
+        else:
+            yield "⚠️ Can't reach the API. Start it first: `uvicorn app.main:app --reload`"
 
 
 def show_user_message(text, key):
@@ -322,18 +399,21 @@ if question:
     st.session_state.messages.append({"role": "user", "content": question})
     show_user_message(question, key=f"user_msg_{len(st.session_state.messages) - 1}")
 
-    # The small loader: a shimmering line while we wait for the API.
-    # st.empty() is a placeholder, so we can remove the line when the answer arrives.
+    # The small loader: a shimmering line until the first words arrive.
+    # st.empty() is a placeholder, so stream_answer() can remove the line.
     loader = st.empty()
     loader.markdown(":material/auto_stories: :shimmer[Turning pages...]")
-    answer = ask_api(question)
-    loader.empty()
 
-    # Type the answer out word by word, with a blinking-style cursor at the end
-    st.write_stream(type_out(answer), cursor=":primary[▍]")
+    # Show the answer while it is being written, with a cursor at the end.
+    # When it is finished, write_stream() returns the full text.
+    answer = st.write_stream(stream_answer(question, loader), cursor=":primary[▍]")
     show_sources(answer)
 
     st.session_state.messages.append({"role": "assistant", "content": answer})
+
+    # Get the list again: this conversation is new, or it moves to the top.
+    # "or" keeps the old list if the API doesn't answer.
+    st.session_state.chats = load("/chats") or st.session_state.chats
 
     # Re-run once, so the sidebar updates too (the upload box moves there after the first question)
     st.rerun()

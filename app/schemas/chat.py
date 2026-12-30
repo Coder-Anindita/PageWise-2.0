@@ -7,7 +7,7 @@ What is a schema?
         1. check incoming JSON (a missing "question" -> automatic 422 error)
         2. show the shapes on the /docs page
 
-    Request  (what the user sends):   {"question": "How many sick days do I get?"}
+    Request  (what the user sends):   {"question": "How many sick days do I get?", "thread_id": "chat-1"}
     Response (what we send back):     {"answer": "You get 10 days... [leave_policy.pdf, page 3]"}
 
 Usage:
@@ -21,9 +21,25 @@ class ChatRequest(BaseModel):
     # min_length=1 -> an empty question "" is rejected with a 422 error
     question: str = Field(min_length=1)
 
+    # Which chat this question belongs to. The same id -> PageWise remembers the earlier messages.
+    thread_id: str = Field(min_length=1)
+
 
 class ChatResponse(BaseModel):
     answer: str
+
+
+class ChatSummary(BaseModel):
+    """One conversation in the sidebar."""
+    id: str
+    title: str
+
+
+class ChatMessage(BaseModel):
+    """One message of a conversation."""
+    id: str
+    role: str       # "user" or "assistant"
+    content: str
 
 
 # ---------------------------------------------------------------------------
@@ -33,12 +49,12 @@ class ChatResponse(BaseModel):
 if __name__ == "__main__":
     from pydantic import ValidationError
 
-    request = ChatRequest(question="How many sick days do I get?")
+    request = ChatRequest(question="How many sick days do I get?", thread_id="chat-1")
     print(request)
 
     # An empty question should be rejected
     try:
-        ChatRequest(question="")
+        ChatRequest(question="", thread_id="chat-1")
         raise AssertionError("An empty question was accepted")
     except ValidationError:
         print("Empty question rejected (good)")

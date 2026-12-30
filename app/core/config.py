@@ -9,8 +9,13 @@ Usage:
     print(settings.LLM_MODEL)
 """
 
+from dotenv import load_dotenv
 from pydantic import Field, ValidationError
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+# Copy .env into real environment variables.
+# LangSmith looks for its LANGSMITH_... settings there, not in our `settings` object.
+load_dotenv()
 
 
 class Settings(BaseSettings):
@@ -26,6 +31,9 @@ class Settings(BaseSettings):
     QDRANT_URL: str = Field(min_length=1)
     QDRANT_API_KEY: str = Field(min_length=1)
     QDRANT_COLLECTION: str = "pagewise_docs"
+
+    # --- Postgres (Neon) ---
+    DATABASE_URL: str = Field(min_length=1)
 
     # --- Chunking ---
     CHUNK_SIZE: int = 800      # characters per chunk
@@ -69,6 +77,7 @@ if __name__ == "__main__":
     print("QDRANT_URL          :", settings.QDRANT_URL)
     print("QDRANT_API_KEY      :", hide(settings.QDRANT_API_KEY))
     print("QDRANT_COLLECTION   :", settings.QDRANT_COLLECTION)
+    print("DATABASE_URL        : (set, hidden because it contains the password)")
     print("CHUNK_SIZE          :", settings.CHUNK_SIZE)
     print("CHUNK_OVERLAP       :", settings.CHUNK_OVERLAP)
     print("TOP_K               :", settings.TOP_K)

@@ -9,6 +9,10 @@ langchain-openai
 qdrant-client
 langchain-qdrant
 
+# Database (chat memory)
+langgraph-checkpoint-postgres
+psycopg[binary,pool]
+
 # Reading files
 pypdf
 

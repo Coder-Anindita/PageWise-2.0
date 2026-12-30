@@ -49,6 +49,7 @@ roughly $0.80-1.00; much less on a re-run, because unchanged answers reuse cache
 import json
 from datetime import datetime
 from pathlib import Path
+from uuid import uuid4
 
 from deepeval import evaluate
 from deepeval.evaluate.configs import CacheConfig, DisplayConfig
@@ -115,7 +116,9 @@ def build_test_case(item: dict) -> LLMTestCase:
     graph.invoke() returns the final state:
         {"question": "...", "chunks": [5 retrieved Documents], "answer": "... [OS_Full_Notes.pdf, page 16]"}
     """
-    state = graph.invoke({"question": item["question"]})
+    # A new chat id for every question, so the questions can't affect each other
+    config = {"configurable": {"thread_id": f"eval-{uuid4()}"}}
+    state = graph.invoke({"question": item["question"]}, config)
     chunks = state["chunks"]
     answer = state["answer"]
 

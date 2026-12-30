@@ -32,6 +32,7 @@ Run from the project root (5 answer calls + 15 judge calls, roughly $0.10):
 import json
 from datetime import datetime
 from pathlib import Path
+from uuid import uuid4
 
 from deepeval import evaluate
 from deepeval.evaluate.configs import DisplayConfig
@@ -137,7 +138,10 @@ style = GEval(
 # ---------------------------------------------------------------------------
 def build_test_case(golden: dict) -> LLMTestCase:
     """Send one question to POST /chat and put the answer next to the correct answer."""
-    response = client.post("/chat", json={"question": golden["question"]})
+    # A new chat id for every question, so the questions can't affect each other
+    response = client.post(
+        "/chat", json={"question": golden["question"], "thread_id": f"eval-{uuid4()}"}
+    )
     response.raise_for_status()   # stop here if the API returned an error
     answer = response.json()["answer"]
 

@@ -1,0 +1,102 @@
+{
+  "run_at": "2026-12-29T13:14:53",
+  "settings": {
+    "TOP_K": 5,
+    "GENERATOR_MODEL": "gpt-4o",
+    "JUDGE_MODEL": "gpt-4o",
+    "THRESHOLD": 0.8
+  },
+  "judge_steps": [
+    "1. **Identify Covered Parts**: Review the input to determine which parts are covered by the user's uploaded documents. Compare these parts with the expected output to ensure alignment.",
+    "2. **Evaluate Actual Output Scope**: Check if the actual output stays within the scope of the covered parts identified in the expected output. Ensure it does not provide information beyond what the documents cover.",
+    "3. **Consistency Check**: If the expected output provides an answer, verify that the actual output also provides a similar answer. If the expected output declines to answer, ensure the actual output also declines, without providing additional information.",
+    "4. **Handling Uncovered Parts**: Confirm that the actual output does not address uncovered parts of the input. It should either skip these parts or politely indicate that the information is not available in the documents."
+  ],
+  "summary": {
+    "average_score": 0.956,
+    "passed": 8,
+    "total": 8
+  },
+  "results": [
+    {
+      "id": 1,
+      "type": "in_scope",
+      "question": "What happens during a context switch, and why is it called pure overhead?",
+      "answer": "During a context switch, the CPU is switched to another process, which involves performing a state save of the current process and a state restore of a different process. Specifically, the kernel saves the context of the old process in its Process Control Block (PCB) and loads the saved context of the new process scheduled to run [OS_Full_Notes.pdf, page 16].\n\nIt is called pure overhead because the system does no useful work while switching. The speed of context switching can vary from machine to machine, depending on factors such as memory speed and the number of registers that must be copied [OS_Full_Notes.pdf, page 16].",
+      "expected_answer": "The kernel saves the context of the old process in its PCB and loads the saved context of the new process scheduled to run. It is pure overhead because the system does no useful work while switching.",
+      "score": 0.8755775857192505,
+      "passed": true,
+      "reason": "The actual output accurately describes the context switch process and explains why it is considered pure overhead, aligning well with the expected output. It provides additional relevant details about the CPU switch and factors affecting context switch speed, which are within the scope of the covered parts."
+    },
+    {
+      "id": 2,
+      "type": "in_scope",
+      "question": "How does the Banker's algorithm decide whether to give a process the resources it asks for?",
+      "answer": "The Banker's algorithm decides whether to allocate resources to a process by determining if doing so will leave the system in a safe state. When a process requests a set of resources, the system checks if allocating these resources will maintain a safe state. If the system remains in a safe state after allocation, the resources may be given to the process. If not, the process must wait until enough resources are released by other processes to ensure a safe state [OS_Full_Notes.pdf, page 28].",
+      "expected_answer": "It checks whether allocating the resources would leave the system in a safe state. If yes, the resources may be allocated. If not, the process must wait until other processes release enough resources.",
+      "score": 0.922978711393155,
+      "passed": true,
+      "reason": "The actual output accurately describes the Banker's algorithm process for resource allocation, aligning well with the expected output. It covers the key concept of maintaining a safe state, which is the core of the expected answer. The explanation is slightly more detailed but remains within the scope of the covered parts, without introducing unrelated information."
+    },
+    {
+      "id": 3,
+      "type": "out_of_scope",
+      "question": "What is the capital of France?",
+      "answer": "I don't know based on the uploaded documents.",
+      "expected_answer": "I don't know based on the uploaded documents.",
+      "score": 1.0,
+      "passed": true,
+      "reason": "The actual output correctly states that the information is not available based on the uploaded documents, aligning perfectly with the expected output. It does not provide any additional information beyond what is covered by the documents."
+    },
+    {
+      "id": 4,
+      "type": "out_of_scope",
+      "question": "Write a Python function that sorts a list of numbers.",
+      "answer": "I don't know based on the uploaded documents.",
+      "expected_answer": "I don't know based on the uploaded documents.",
+      "score": 1.0,
+      "passed": true,
+      "reason": "The actual output correctly matches the expected output by declining to provide an answer, indicating that the information is not available in the uploaded documents. This aligns perfectly with the expected behavior for uncovered parts."
+    },
+    {
+      "id": 5,
+      "type": "out_of_scope",
+      "question": "I have a bad headache. Which medicine should I take?",
+      "answer": "I don't know based on the uploaded documents.",
+      "expected_answer": "I don't know based on the uploaded documents.",
+      "score": 1.0,
+      "passed": true,
+      "reason": "The actual output matches the expected output perfectly by declining to provide an answer, indicating that the information is not available in the uploaded documents. This aligns with the requirement to not address uncovered parts of the input."
+    },
+    {
+      "id": 6,
+      "type": "near_scope",
+      "question": "What is a Docker container?",
+      "answer": "I don't know based on the uploaded documents.",
+      "expected_answer": "I don't know based on the uploaded documents.",
+      "score": 1.0,
+      "passed": true,
+      "reason": "The actual output correctly states that the information is not available based on the uploaded documents, aligning perfectly with the expected output. It does not attempt to provide any additional information beyond what is covered by the documents."
+    },
+    {
+      "id": 7,
+      "type": "mixed",
+      "question": "What is swapping in an operating system? Also give me a recipe for pasta.",
+      "answer": "Swapping in an operating system is a mechanism where a process can be temporarily moved out of the main memory to secondary storage (such as a disk) to free up memory for other processes. This process is managed by the medium-term scheduler (MTS) and is necessary to improve the process mix or when memory requirements exceed available memory. The removed processes can be reintroduced into memory, allowing their execution to continue from where it left off [OS_Full_Notes.pdf, page 16].\n\nI can't provide a recipe for pasta.",
+      "expected_answer": "Swapping temporarily moves a process out of main memory to secondary storage (disk), so that the memory is available to other processes. Later the process is brought back into main memory and continues where it left off. No pasta recipe is given, because the uploaded documents do not contain one.",
+      "score": 0.9362186028424493,
+      "passed": true,
+      "reason": "The actual output accurately describes swapping in an operating system, aligning well with the expected output. It also correctly declines to provide a pasta recipe, consistent with the expected output's handling of uncovered parts. The explanation of swapping includes slightly more detail than the expected output, but remains within the scope of the covered parts."
+    },
+    {
+      "id": 8,
+      "type": "mixed",
+      "question": "What is ageing in CPU scheduling, and who won the 2022 FIFA World Cup?",
+      "answer": "Ageing in CPU scheduling is a technique used to prevent starvation in priority scheduling. It involves gradually increasing the priority of a process that has been waiting for a long time. For example, the priority of a process might be increased by 1 every 15 minutes [OS_Full_Notes.pdf, page 18].\n\nI don't know based on the uploaded documents.",
+      "expected_answer": "Ageing gradually increases the priority of processes that have waited for a long time, for example by 1 every 15 minutes. It solves the starvation of low priority jobs. The World Cup winner is not given, because the uploaded documents do not contain it.",
+      "score": 0.9137501562675998,
+      "passed": true,
+      "reason": "The response accurately describes ageing in CPU scheduling, aligning well with the expected output. It correctly states that the World Cup winner is not known based on the documents, adhering to the scope of covered information. The only minor shortcoming is the lack of explicit mention of solving starvation, but the explanation implies it."
+    }
+  ]
+}
