@@ -8,6 +8,9 @@ What it does:
     1. Make sure our collection exists (create it the first time).
     2. add_chunks(chunks) -> embed each chunk and save it in Qdrant.
     3. search(question)   -> embed the question and return the most similar chunks.
+    4. list_documents()   -> which files are stored, and how many chunks each has.
+    5. delete_document(name) -> remove all chunks of one file.
+    6. delete_old_chunks(name, chunks) -> after a re-upload, remove what is left of the old version.
 
 Usage:
     from app.vectorstore.repository import add_chunks, search
@@ -22,7 +25,7 @@ import uuid
 # Our loader also has a class called Document, so we give LangChain's one another name.
 from langchain_core.documents import Document as LangChainDocument
 from langchain_qdrant import QdrantVectorStore
-from qdrant_client.models import Distance, VectorParams
+from qdrant_client.models import Distance, FieldCondition, Filter, HasIdCondition, MatchValue, PayloadSchemaType, VectorParams
 
 from app.core.config import settings
 from app.embeddings.embedding_service import embeddings
@@ -59,6 +62,12 @@ def create_collection_if_missing() -> None:
 # This runs once, when this file is first imported.
 # The collection must exist BEFORE we create the vector store below.
 create_collection_if_missing()
+
+# An index on the file name, like an index in MongoDB. Qdrant needs it to count and
+# filter chunks by file. If it already exists, this changes nothing.
+qdrant_client.create_payload_index(
+    settings.QDRANT_COLLECTION, "metadata.source", PayloadSchemaType.KEYWORD
+)
 
 
 # ---------------------------------------------------------------------------
@@ -146,6 +155,60 @@ def search(question: str, k: int = settings.TOP_K) -> list[tuple[LangChainDocume
 
 
 # ---------------------------------------------------------------------------
+# Listing and deleting files
+# ---------------------------------------------------------------------------
+
+def list_documents() -> list[dict]:
+    """
+    List the stored files. facet() counts the chunks for each file name,
+    like GROUP BY in SQL.
+
+    Example output:
+        [{"source": "leave_policy.pdf", "chunks": 6}, {"source": "onboarding_guide.md", "chunks": 7}]
+    """
+    result = qdrant_client.facet(settings.QDRANT_COLLECTION, key="metadata.source", limit=1000, exact=True)
+    # After a delete, Qdrant can still return the file name with a count of 0, so we skip those
+    documents = [{"source": hit.value, "chunks": hit.count} for hit in result.hits if hit.count > 0]
+    return sorted(documents, key=lambda document: document["source"].lower())
+
+
+def delete_document(source: str) -> int:
+    """
+    Delete all chunks of one file. Returns how many were deleted (0 = no such file).
+
+    Example:
+        input:  "leave_policy.pdf"
+        output: 6
+    """
+    # The filter means: metadata.source must be exactly this file name
+    this_file = Filter(must=[FieldCondition(key="metadata.source", match=MatchValue(value=source))])
+
+    chunks = qdrant_client.count(settings.QDRANT_COLLECTION, count_filter=this_file).count
+    if chunks > 0:
+        qdrant_client.delete(settings.QDRANT_COLLECTION, points_selector=this_file)
+        logger.info("Deleted %d chunks of %s", chunks, source)
+    return chunks
+
+
+def delete_old_chunks(source: str, new_chunks: list[Document]) -> None:
+    """
+    After a file is uploaded again, delete the chunks that only the old version had.
+
+    Example: the old notes.pdf had 10 chunks (0-9), the new one has 6 (0-5).
+        add_chunks() replaced chunks 0-5, because they have the same ids.
+        Chunks 6-9 are still the old text, so we delete them here.
+    """
+    new_ids = [make_point_id(chunk.metadata["chunk_id"]) for chunk in new_chunks]
+
+    # must = from this file, must_not = one of the chunks we just saved
+    old_chunks = Filter(
+        must=[FieldCondition(key="metadata.source", match=MatchValue(value=source))],
+        must_not=[HasIdCondition(has_id=new_ids)],
+    )
+    qdrant_client.delete(settings.QDRANT_COLLECTION, points_selector=old_chunks)
+
+
+# ---------------------------------------------------------------------------
 # Quick isolated test (uses Qdrant Cloud and the OpenAI API; costs far less than $0.01)
 # Run from the project root:   python -m app.vectorstore.repository
 # ---------------------------------------------------------------------------
@@ -193,5 +256,16 @@ if __name__ == "__main__":
             print(f"    {score:.3f}  {chunk.metadata['chunk_id']} (page {chunk.metadata['page']}): {preview}...")
         assert len(results) == 3
         assert results[0][0].metadata["source"] == expected_source, f"Best match should come from {expected_source}"
+
+    # Test 5: list and delete, with a small made-up file (your real files are not touched)
+    print("\nTest 5: list and delete")
+    test_file = "repository_delete_test.md"
+    before = list_documents()
+    add_chunks([Document(text="A test.", metadata={"source": test_file, "page": None, "chunk_id": f"{test_file}-chunk-0"})])
+    assert {"source": test_file, "chunks": 1} in list_documents()
+    assert delete_document(test_file) == 1
+    assert delete_document(test_file) == 0, "Deleting it again should find nothing"
+    assert list_documents() == before, "The other files should not change"
+    print(f"  Files: {before}")
 
     print("\nAll repository tests passed.")

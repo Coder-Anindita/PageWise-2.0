@@ -3,7 +3,7 @@ main.py — The FastAPI app: where the server starts.
 
 It creates the app and adds our 4 groups of endpoints:
     GET  /health     -> is the server up?
-    POST /documents  -> upload a file
+    POST /documents  -> upload a file (also GET to list, DELETE to remove)
     POST /chat       -> ask a question
     GET  /chats      -> the saved conversations
 

@@ -29,13 +29,16 @@ Rewrite the user's last message as one full question that makes sense without th
     Wrong: "Explain the second one in the list."   (the search cannot see the list)
 - If the message already makes sense without the chat, copy it word for word.
   Keep "I" and "my" as they are: "How many sick days do I get?" stays exactly the same.
+- If the message is only a greeting, a thank you or a reaction, copy it word for word.
+  Never turn it into a question.
+  Examples: "hi" -> "hi"    "thanks" -> "thanks"    "ok got it" -> "ok got it"
 - Do NOT answer the question. Do NOT add new topics.
-- Reply with the question only."""
+- Reply with the rewritten or copied message only."""
 
 rewrite_prompt = ChatPromptTemplate.from_messages([
     ("system", REWRITE_MESSAGE),
     MessagesPlaceholder("history"),
-    ("human", "Last message: {question}\n\nFull question for the search:"),
+    ("human", "Last message: {question}\n\nRewritten or copied message:"),
 ])
 
 # The same kind of chain as in answer_generator.py: prompt -> llm -> plain text
@@ -65,11 +68,16 @@ if __name__ == "__main__":
     tests = [
         ("Explain the second one.", "resource sharing"),              # a follow-up -> made complete
         ("How many sick days do I get?", "how many sick days do i get"),  # new topic -> unchanged
+        ("hi", "hi"),                                                 # not a question -> unchanged
+        ("thanks", "thanks"),
+        ("ok", "ok"),
     ]
 
     for question, expected in tests:
         rewritten = rewrite_question(question, history)
         print(f"{question}  ->  {rewritten}")
         assert expected in rewritten.lower(), f"Rewritten question should contain: {expected}"
+        if question in ("hi", "thanks", "ok"):
+            assert rewritten.lower() == question, "A greeting should not change"
 
     print("\nQuestion rewriter test passed.")

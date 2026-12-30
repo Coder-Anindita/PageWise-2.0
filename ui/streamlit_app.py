@@ -19,6 +19,7 @@ How Streamlit works (the one thing to know):
 
 import re
 from pathlib import Path
+from urllib.parse import quote
 from uuid import uuid4
 
 import requests
@@ -72,6 +73,19 @@ st.html(
         opacity: 0.4;               /* faded while the box is empty or an answer is loading */
     }
 
+    /* The Delete button in the "Delete document?" pop-up: red with white text.
+       (Our theme's main colour is off-white, so the white text could not be read.) */
+    .st-key-confirm_delete_button button {
+        background: #C62828;
+        border-color: #C62828;
+        color: #FFFFFF;
+    }
+    .st-key-confirm_delete_button button:hover {
+        background: #A31F1F;        /* a bit darker when the mouse is on it */
+        border-color: #A31F1F;
+        color: #FFFFFF;
+    }
+
     /* Sidebar: the main sidebar box (key="sidebar_body") holds two parts: the top part and
        the footer. We make the box as tall as the window, and "space-between" puts the
        top part at the top and the footer at the very bottom, with empty space between. */
@@ -83,14 +97,8 @@ st.html(
     """
 )
 
-# Create the "memory" the first time the page loads.
-# On later re-runs the key already exists, so the list is kept.
-if "documents" not in st.session_state:
-    st.session_state.documents = []   # e.g. [{"source": "leave_policy.pdf", "pages": 5, "chunks": 6}]
-
-
 # ---------------------------------------------------------------------------
-# Conversations: saved in Postgres, loaded through the API
+# Conversations and documents: loaded through the API
 # ---------------------------------------------------------------------------
 def load(path):
     """Send a GET request to the API and return the JSON. None if something went wrong."""
@@ -107,14 +115,16 @@ def load(path):
 if "thread_id" not in st.session_state:
     with st.spinner("Loading your conversations..."):
         chats = load("/chats")
+        documents = load("/documents")
         messages = load(f"/chats/{st.query_params['chat']}/messages") if "chat" in st.query_params else []
 
-    if chats is None or messages is None:
-        st.error("Can't load your conversations. Start the API (`uvicorn app.main:app --reload`), "
+    if chats is None or documents is None or messages is None:
+        st.error("Can't load your conversations and documents. Start the API (`uvicorn app.main:app --reload`), "
                  "then refresh this page.")
         st.stop()
 
     st.session_state.chats = chats         # the sidebar list: [{"id": "...", "title": "..."}, ...]
+    st.session_state.documents = documents # the library: [{"source": "leave_policy.pdf", "chunks": 6}, ...]
     st.session_state.messages = messages   # the open chat: [{"role": "user", "content": "..."}, ...]
     # Continue the conversation from the URL, or start a new one with a new random id
     st.session_state.thread_id = st.query_params["chat"] if messages else str(uuid4())
@@ -124,6 +134,13 @@ if st.session_state.messages:
     st.query_params["chat"] = st.session_state.thread_id
 else:
     st.query_params.clear()
+
+
+def refresh_documents():
+    """Get the document list again. Keeps the old list if the API doesn't answer."""
+    documents = load("/documents")
+    if documents is not None:
+        st.session_state.documents = documents
 
 
 def api_is_online():
@@ -165,7 +182,7 @@ def upload_box(key):
 
     if response.status_code == 200:
         summary = response.json()   # {"source": ..., "pages": ..., "chunks": ...}
-        st.session_state.documents.append(summary)
+        refresh_documents()
         st.toast(f"Added {summary['source']}", icon=":material/check_circle:")
         # Re-run the page right away, so the upload box moves from the center to the sidebar
         st.rerun()
@@ -202,6 +219,31 @@ def open_chat(chat_id):
     st.session_state.thread_id = chat_id
 
 
+# @st.dialog -> calling this function opens a pop-up window with these elements inside
+@st.dialog("Delete document?")
+def confirm_delete(file_name):
+    """Ask first, then send DELETE /documents/{file_name}."""
+    st.markdown(f"**{file_name}** will be removed, and PageWise can't use it for new answers. "
+                "You can't undo this.")
+
+    if st.button("Delete", type="primary", key="confirm_delete_button"):
+        try:
+            # quote() makes the name safe for a URL: "my notes.pdf" -> "my%20notes.pdf"
+            response = requests.delete(f"{API_URL}/documents/{quote(file_name)}", timeout=60)
+        except requests.RequestException:
+            st.error("Can't reach the API. The document was not deleted.")
+            return
+
+        # 404 = it was already gone (deleted in another tab), so we only refresh the list
+        if response.status_code not in (200, 404):
+            st.error(f"Delete failed (error {response.status_code}). Please try again.")
+            return
+        refresh_documents()
+        st.rerun()   # closes the pop-up and draws the new list
+
+
+document_to_delete = None
+
 # The sidebar is one tall container (key="sidebar_body") with exactly two parts inside:
 # the top part and the footer. Our CSS pushes them apart, so the footer sits at the bottom.
 with st.sidebar, st.container(key="sidebar_body"):
@@ -230,13 +272,17 @@ with st.sidebar, st.container(key="sidebar_body"):
                 )
         st.space("small")
 
-        # Each uploaded document is one simple row: icon + name, with a small grey line under it
+        # Each document is one row: icon + name and a delete button, with a small grey line under it
         st.caption("Your documents")
         if not st.session_state.documents:
             st.caption("Nothing yet.")
         for doc in st.session_state.documents:
-            st.markdown(f":material/description: {doc['source']}")
-            st.caption(f"{doc['pages']} pages · {doc['chunks']} chunks")
+            with st.container(horizontal=True, vertical_alignment="center", wrap=False):
+                st.markdown(f":material/description: {doc['source']}", width="stretch")
+                if st.button("", icon=":material/delete:", type="tertiary",
+                             key=f"delete_{doc['source']}", help=f"Delete {doc['source']}"):
+                    document_to_delete = doc["source"]
+            st.caption(f"{doc['chunks']} chunks")
 
     # Part 2: the footer (API status, who made it, and with what)
     with st.container():
@@ -246,7 +292,10 @@ with st.sidebar, st.container(key="sidebar_body"):
             st.badge("API offline", icon=":material/error:", color="red",
                      help="Start it with: uvicorn app.main:app --reload")
         st.caption("Built by Anindita Chakraborty")
-        
+
+# Opened here and not inside the sidebar block, so it appears in the middle of the page
+if document_to_delete:
+    confirm_delete(document_to_delete)
 
 
 # ---------------------------------------------------------------------------

@@ -22,7 +22,7 @@ from pathlib import Path
 from app.ingestion.chunker import chunk_documents
 from app.ingestion.cleaner import clean_documents
 from app.ingestion.loader import load_document
-from app.vectorstore.repository import add_chunks
+from app.vectorstore.repository import add_chunks, delete_old_chunks
 
 logger = logging.getLogger(__name__)
 
@@ -54,6 +54,12 @@ def ingest_file(file_path: str | Path) -> dict:
 
     # Step 4: embed each chunk and save it in Qdrant
     saved = add_chunks(chunks)
+
+    # Step 5: if this file was uploaded before, remove what is left of the old version.
+    # We do this AFTER saving: if step 4 fails, the old version is still complete.
+    # No chunks (like a scanned PDF without text) -> keep the old version.
+    if chunks:
+        delete_old_chunks(file_name, chunks)
 
     logger.info("%s: %d pages -> %d chunks saved", file_name, len(pages), saved)
 
@@ -97,5 +103,28 @@ if __name__ == "__main__":
             raise AssertionError(f"{bad_path} should have been rejected")
         except expected_error as error:
             print(f"  Correctly rejected: {error}")
+
+    # Test 4: uploading a shorter version leaves no old chunks behind
+    print("\nTest 4: upload a shorter version")
+    from tempfile import TemporaryDirectory
+
+    from app.vectorstore.repository import delete_document, list_documents
+
+    before = list_documents()
+    with TemporaryDirectory() as folder:
+        test_file = Path(folder) / "pipeline_reupload_test.md"
+
+        test_file.write_text("# Old version\n\n" + "The office closes at five. " * 150, encoding="utf-8")
+        long_count = ingest_file(test_file)["chunks"]
+
+        test_file.write_text("# New version\n\nThe office closes at six.", encoding="utf-8")
+        short_count = ingest_file(test_file)["chunks"]
+
+    stored = {document["source"]: document["chunks"] for document in list_documents()}
+    delete_document("pipeline_reupload_test.md")   # clean up before checking
+    print(f"  Old version: {long_count} chunks, new version: {short_count}, stored: {stored['pipeline_reupload_test.md']}")
+    assert long_count > short_count, "The old version should have more chunks"
+    assert stored["pipeline_reupload_test.md"] == short_count, "Old chunks were left behind"
+    assert list_documents() == before, "The other files should not change"
 
     print("\nAll pipeline tests passed.")

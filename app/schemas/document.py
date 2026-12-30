@@ -19,6 +19,12 @@ class UploadResponse(BaseModel):
     chunks: int    # how many chunks were saved in Qdrant
 
 
+class DocumentSummary(BaseModel):
+    """One stored file (GET /documents), or the file that was deleted (DELETE)."""
+    source: str
+    chunks: int
+
+
 # ---------------------------------------------------------------------------
 # Quick isolated test (no API calls, free)
 # Run from the project root:   python -m app.schemas.document

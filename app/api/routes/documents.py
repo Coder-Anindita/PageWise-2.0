@@ -1,10 +1,13 @@
 """
-documents.py — POST /documents: upload a file and make it searchable.
+documents.py — Upload, list and delete documents.
+
+    GET    /documents                   ->  [{"source": "leave_policy.pdf", "chunks": 6}, ...]
+    DELETE /documents/leave_policy.pdf  ->  {"source": "leave_policy.pdf", "chunks": 6}
 
     POST /documents   (a file: leave_policy.pdf)
                   ->  {"source": "leave_policy.pdf", "pages": 5, "chunks": 6}
 
-What it does:
+What the upload does:
     1. Save the uploaded file in data/raw/
     2. Run the ingestion pipeline on it (load -> clean -> chunk -> embed + save in Qdrant)
     3. Return the summary
@@ -20,7 +23,8 @@ from pathlib import Path
 from fastapi import APIRouter, HTTPException, UploadFile
 
 from app.ingestion.pipeline import ingest_file
-from app.schemas.document import UploadResponse
+from app.schemas.document import DocumentSummary, UploadResponse
+from app.vectorstore.repository import delete_document, list_documents
 
 router = APIRouter(tags=["documents"])
 
@@ -60,3 +64,26 @@ def upload_document(file: UploadFile) -> UploadResponse:
 
     # Step 3: send the summary back
     return UploadResponse(**summary)
+
+
+@router.get("/documents", response_model=list[DocumentSummary])
+def get_documents():
+    """All stored documents, in alphabetical order."""
+    return list_documents()
+
+
+@router.delete("/documents/{file_name}", response_model=DocumentSummary)
+def remove_document(file_name: str):
+    """
+    Delete a document: its chunks in Qdrant and the uploaded file in data/raw/.
+    There is no login yet, so anyone who can open the app can delete documents.
+    """
+    file_name = Path(file_name).name   # same protection as in the upload
+
+    deleted_chunks = delete_document(file_name)
+    if deleted_chunks == 0:
+        raise HTTPException(status_code=404, detail=f"{file_name} was not found.")
+
+    # missing_ok=True -> no error if the file is not there (like our sample files)
+    (UPLOAD_FOLDER / file_name).unlink(missing_ok=True)
+    return DocumentSummary(source=file_name, chunks=deleted_chunks)
