@@ -22,6 +22,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from pypdf import PdfReader
+from pypdf.errors import PyPdfError
 
 # --- logging ---
 # logging is Python's built-in way to report what the program is doing.
@@ -112,7 +113,7 @@ def load_document(file_path: str | Path) -> list[Document]:
 
     Raises:
         FileNotFoundError: the file does not exist.
-        ValueError: the file type is not supported.
+        ValueError: the file type is not supported, or the PDF can't be opened.
     """
     file_path = Path(file_path)
 
@@ -122,7 +123,10 @@ def load_document(file_path: str | Path) -> list[Document]:
     extension = file_path.suffix.lower()  # "Report.PDF" -> ".pdf"
 
     if extension == ".pdf":
-        return load_pdf(file_path)
+        try:
+            return load_pdf(file_path)
+        except PyPdfError:
+            raise ValueError(f"{file_path.name} can't be opened. It may be damaged or protected with a password.")
     if extension == ".md":
         return load_markdown(file_path)
 

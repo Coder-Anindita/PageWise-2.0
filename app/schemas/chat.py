@@ -14,12 +14,14 @@ Usage:
     from app.schemas.chat import ChatRequest, ChatResponse
 """
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
+
+from app.core.config import settings
 
 
 class ChatRequest(BaseModel):
-    # min_length=1 -> an empty question "" is rejected with a 422 error
-    question: str = Field(min_length=1)
+    # An empty question "" or a very long one is rejected with a 422 error
+    question: str = Field(min_length=1, max_length=settings.MAX_QUESTION_LENGTH)
 
     # Which chat this question belongs to. The same id -> PageWise remembers the earlier messages.
     thread_id: str = Field(min_length=1)
@@ -33,6 +35,13 @@ class ChatSummary(BaseModel):
     """One conversation in the sidebar."""
     id: str
     title: str
+
+
+class ChatRename(BaseModel):
+    """The new title of a conversation (PATCH /chats/{chat_id})."""
+    model_config = ConfigDict(str_strip_whitespace=True)   # "  My title " -> "My title"
+
+    title: str = Field(min_length=1, max_length=60)
 
 
 class ChatMessage(BaseModel):
@@ -58,5 +67,19 @@ if __name__ == "__main__":
         raise AssertionError("An empty question was accepted")
     except ValidationError:
         print("Empty question rejected (good)")
+
+    # So should a question that is too long
+    try:
+        ChatRequest(question="a" * (settings.MAX_QUESTION_LENGTH + 1), thread_id="chat-1")
+        raise AssertionError("A question that is too long was accepted")
+    except ValidationError:
+        print("Too long question rejected (good)")
+
+    # And a title with only spaces
+    try:
+        ChatRename(title="   ")
+        raise AssertionError("An empty title was accepted")
+    except ValidationError:
+        print("Empty title rejected (good)")
 
     print("Chat schema test passed.")

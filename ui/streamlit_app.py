@@ -28,6 +28,11 @@ import streamlit as st
 # Where our FastAPI server is running
 API_URL = "http://127.0.0.1:8000"
 
+# The same limits as in app/core/config.py. The API checks them too;
+# here they only let the page say it earlier.
+MAX_UPLOAD_MB = 20
+MAX_QUESTION_LENGTH = 2000
+
 # The logo files live next to this script, in ui/assets/
 ASSETS = Path(__file__).parent / "assets"
 
@@ -73,14 +78,14 @@ st.html(
         opacity: 0.4;               /* faded while the box is empty or an answer is loading */
     }
 
-    /* The Delete button in the "Delete document?" pop-up: red with white text.
+    /* The Delete buttons in the pop-ups (their keys start with "confirm_delete"): red with white text.
        (Our theme's main colour is off-white, so the white text could not be read.) */
-    .st-key-confirm_delete_button button {
+    [class*="st-key-confirm_delete"] button {
         background: #C62828;
         border-color: #C62828;
         color: #FFFFFF;
     }
-    .st-key-confirm_delete_button button:hover {
+    [class*="st-key-confirm_delete"] button:hover {
         background: #A31F1F;        /* a bit darker when the mouse is on it */
         border-color: #A31F1F;
         color: #FFFFFF;
@@ -136,6 +141,13 @@ else:
     st.query_params.clear()
 
 
+def refresh_chats():
+    """Get the conversation list again. Keeps the old list if the API doesn't answer."""
+    chats = load("/chats")
+    if chats is not None:
+        st.session_state.chats = chats
+
+
 def refresh_documents():
     """Get the document list again. Keeps the old list if the API doesn't answer."""
     documents = load("/documents")
@@ -161,7 +173,9 @@ def upload_box(key):
     key -> a unique name for the widgets. The center box and the sidebar box get
            different keys, so the sidebar one starts empty after the move.
     """
-    uploaded_file = st.file_uploader("Add a PDF or Markdown file", type=["pdf", "md"], key=key)
+    uploaded_file = st.file_uploader(
+        "Add a PDF or Markdown file", type=["pdf", "md"], key=key, max_upload_size=MAX_UPLOAD_MB
+    )
 
     # We upload only when the button is clicked. Without the button, the file
     # would be sent again on EVERY re-run (because the uploader keeps its file).
@@ -186,8 +200,8 @@ def upload_box(key):
         st.toast(f"Added {summary['source']}", icon=":material/check_circle:")
         # Re-run the page right away, so the upload box moves from the center to the sidebar
         st.rerun()
-    elif response.status_code == 400:
-        # Our own error (e.g. a bad file type): FastAPI sends it as JSON {"detail": "..."}
+    elif response.status_code in (400, 413):
+        # Our own error (a bad file type, no readable text, too big): FastAPI sends it as JSON {"detail": "..."}
         st.error(response.json()["detail"])
     else:
         # Any other error (like a 500 crash) comes back as plain text, NOT JSON,
@@ -242,7 +256,53 @@ def confirm_delete(file_name):
         st.rerun()   # closes the pop-up and draws the new list
 
 
+@st.dialog("Rename conversation")
+def rename_chat(chat):
+    """Ask for a new title, then send PATCH /chats/{id}."""
+    # st.form -> pressing Enter in the text box also saves
+    with st.form("rename_form", border=False):
+        title = st.text_input("Title", value=chat["title"], max_chars=60).strip()
+        saved = st.form_submit_button("Save")
+
+    if saved and not title:
+        st.error("The title can't be empty.")
+    elif saved:
+        try:
+            response = requests.patch(f"{API_URL}/chats/{chat['id']}", json={"title": title}, timeout=30)
+        except requests.RequestException:
+            st.error("Can't reach the API. The title was not changed.")
+            return
+        if response.status_code not in (200, 404):   # 404 = already deleted in another tab
+            st.error(f"Rename failed (error {response.status_code}). Please try again.")
+            return
+        refresh_chats()
+        st.rerun()
+
+
+@st.dialog("Delete conversation?")
+def confirm_delete_chat(chat):
+    """Ask first, then send DELETE /chats/{id}."""
+    st.markdown(f"**{chat['title']}** and all its messages will be deleted. You can't undo this.")
+
+    if st.button("Delete", type="primary", key="confirm_delete_chat_button"):
+        try:
+            response = requests.delete(f"{API_URL}/chats/{chat['id']}", timeout=30)
+        except requests.RequestException:
+            st.error("Can't reach the API. The conversation was not deleted.")
+            return
+        if response.status_code not in (204, 404):
+            st.error(f"Delete failed (error {response.status_code}). Please try again.")
+            return
+        if chat["id"] == st.session_state.thread_id:
+            new_chat()   # the open conversation is gone, so show an empty one
+        refresh_chats()
+        st.rerun()
+
+
+# Which pop-up to open, chosen in the sidebar below
 document_to_delete = None
+chat_to_rename = None
+chat_to_delete = None
 
 # The sidebar is one tall container (key="sidebar_body") with exactly two parts inside:
 # the top part and the footer. Our CSS pushes them apart, so the footer sits at the bottom.
@@ -255,21 +315,32 @@ with st.sidebar, st.container(key="sidebar_body"):
         if not is_start_screen:
             upload_box("upload_sidebar")
 
-        # One button per conversation, newest first. The open one is bold.
+        # One row per conversation, newest first: the title (bold = open) and a small menu.
         st.caption("Your conversations")
         if not st.session_state.chats:
             st.caption("Nothing yet.")
         with st.container(gap=None):
             for chat in st.session_state.chats:
                 is_open = chat["id"] == st.session_state.thread_id
-                st.button(
-                    f"**{chat['title']}**" if is_open else chat["title"],
-                    key=f"chat_{chat['id']}",
-                    type="tertiary",
-                    wrap=False,          # a long title ends with "..."
-                    on_click=open_chat,
-                    args=(chat["id"],),
-                )
+                with st.container(horizontal=True, vertical_alignment="center", wrap=False):
+                    # This inner container takes all the free width, so the menu sits on the right
+                    with st.container(width="stretch"):
+                        st.button(
+                            f"**{chat['title']}**" if is_open else chat["title"],
+                            key=f"chat_{chat['id']}",
+                            type="tertiary",
+                            wrap=False,          # a long title ends with "..."
+                            on_click=open_chat,
+                            args=(chat["id"],),
+                        )
+                    action = st.menu_button(
+                        "", ["Rename", "Delete"], icon=":material/more_vert:", type="tertiary",
+                        key=f"menu_{chat['id']}", help="Rename or delete",
+                    )
+                if action == "Rename":
+                    chat_to_rename = chat
+                elif action == "Delete":
+                    chat_to_delete = chat
         st.space("small")
 
         # Each document is one row: icon + name and a delete button, with a small grey line under it
@@ -296,6 +367,10 @@ with st.sidebar, st.container(key="sidebar_body"):
 # Opened here and not inside the sidebar block, so it appears in the middle of the page
 if document_to_delete:
     confirm_delete(document_to_delete)
+elif chat_to_rename:
+    rename_chat(chat_to_rename)
+elif chat_to_delete:
+    confirm_delete_chat(chat_to_delete)
 
 
 # ---------------------------------------------------------------------------
@@ -394,7 +469,9 @@ def show_user_message(text, key):
 # submit_mode="disable" greys it out while an answer is being made,
 # so the user can't send a second question in the middle.
 # key="chat_input" gives it the CSS class "st-key-chat_input" (used to style the send button).
-question = st.chat_input("Ask about your documents...", key="chat_input", submit_mode="disable")
+question = st.chat_input(
+    "Ask about your documents...", key="chat_input", submit_mode="disable", max_chars=MAX_QUESTION_LENGTH
+)
 
 # Page footer: st.bottom is the area pinned to the bottom of the page (where the chat
 # input lives). Anything added to it AFTER the chat input appears just below it.
@@ -461,8 +538,7 @@ if question:
     st.session_state.messages.append({"role": "assistant", "content": answer})
 
     # Get the list again: this conversation is new, or it moves to the top.
-    # "or" keeps the old list if the API doesn't answer.
-    st.session_state.chats = load("/chats") or st.session_state.chats
+    refresh_chats()
 
     # Re-run once, so the sidebar updates too (the upload box moves there after the first question)
     st.rerun()

@@ -42,6 +42,10 @@ class Settings(BaseSettings):
     # --- Retrieval ---
     TOP_K: int = 5             # how many chunks to fetch per question
 
+    # --- Limits (ui/streamlit_app.py has the same two numbers) ---
+    MAX_UPLOAD_MB: int = 20            # biggest file we accept
+    MAX_QUESTION_LENGTH: int = 2000    # characters; a longer question costs more
+
     # Tell pydantic where to find the .env file.
     # extra="ignore": .env can also hold settings for OTHER tools (like DEEPEVAL_TELEMETRY_OPT_OUT).
     # Without this, pydantic would crash on any variable it doesn't know.

@@ -34,6 +34,7 @@ def ingest_file(file_path: str | Path) -> dict:
     Errors from the loader are NOT caught here, on purpose:
         a missing file        -> FileNotFoundError
         an unsupported type   -> ValueError
+        no readable text      -> ValueError
     They stop the pipeline before anything is saved, and whoever called us
     (later: the API) decides what message to show the user.
 
@@ -52,14 +53,19 @@ def ingest_file(file_path: str | Path) -> dict:
     # Step 3: cut the pages into small chunks with a header line and chunk_id
     chunks = chunk_documents(clean_pages)
 
+    # Nothing to search for. This happens with scanned PDFs, where each page is a picture.
+    if not chunks:
+        raise ValueError(
+            f"No readable text found in {file_name}. If it is a scanned PDF (pictures of pages), "
+            "PageWise can't read it yet. Try a version where you can select the text."
+        )
+
     # Step 4: embed each chunk and save it in Qdrant
     saved = add_chunks(chunks)
 
     # Step 5: if this file was uploaded before, remove what is left of the old version.
     # We do this AFTER saving: if step 4 fails, the old version is still complete.
-    # No chunks (like a scanned PDF without text) -> keep the old version.
-    if chunks:
-        delete_old_chunks(file_name, chunks)
+    delete_old_chunks(file_name, chunks)
 
     logger.info("%s: %d pages -> %d chunks saved", file_name, len(pages), saved)
 
