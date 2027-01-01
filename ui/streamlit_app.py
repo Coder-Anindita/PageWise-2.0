@@ -114,6 +114,14 @@ def load(path):
     return response.json() if response.status_code == 200 else None
 
 
+def api_is_online():
+    """Ask GET /health. True if the FastAPI server answers, False if it doesn't."""
+    try:
+        return requests.get(f"{API_URL}/health", timeout=2).status_code == 200
+    except requests.RequestException:   # any network problem (not running, timeout...)
+        return False
+
+
 # This block runs when the page is opened or refreshed. A refresh clears st.session_state,
 # but the URL stays the same. So we keep the id of the open conversation in the URL
 # (http://localhost:8501/?chat=3f2b8c1e-...) and use it to load the messages again.
@@ -124,8 +132,12 @@ if "thread_id" not in st.session_state:
         messages = load(f"/chats/{st.query_params['chat']}/messages") if "chat" in st.query_params else []
 
     if chats is None or documents is None or messages is None:
-        st.error("Can't load your conversations and documents. Start the API (`uvicorn app.main:app --reload`), "
-                 "then refresh this page.")
+        if api_is_online():   # the API runs, so the problem is Qdrant or the database
+            st.error("Can't load your conversations and documents right now. "
+                     "Wait a minute, then refresh this page.")
+        else:
+            st.error("Can't load your conversations and documents. Start the API "
+                     "(`uvicorn app.main:app --reload`), then refresh this page.")
         st.stop()
 
     st.session_state.chats = chats         # the sidebar list: [{"id": "...", "title": "..."}, ...]
@@ -153,14 +165,6 @@ def refresh_documents():
     documents = load("/documents")
     if documents is not None:
         st.session_state.documents = documents
-
-
-def api_is_online():
-    """Ask GET /health. True if the FastAPI server answers, False if it doesn't."""
-    try:
-        return requests.get(f"{API_URL}/health", timeout=2).status_code == 200
-    except requests.RequestException:   # any network problem (not running, timeout...)
-        return False
 
 
 # ---------------------------------------------------------------------------
@@ -200,8 +204,9 @@ def upload_box(key):
         st.toast(f"Added {summary['source']}", icon=":material/check_circle:")
         # Re-run the page right away, so the upload box moves from the center to the sidebar
         st.rerun()
-    elif response.status_code in (400, 413):
-        # Our own error (a bad file type, no readable text, too big): FastAPI sends it as JSON {"detail": "..."}
+    elif response.status_code in (400, 413, 503):
+        # Our own error (a bad file type, no readable text, too big, or OpenAI/Qdrant is down):
+        # the API sends it as JSON {"detail": "..."}
         st.error(response.json()["detail"])
     else:
         # Any other error (like a 500 crash) comes back as plain text, NOT JSON,
@@ -248,6 +253,9 @@ def confirm_delete(file_name):
             st.error("Can't reach the API. The document was not deleted.")
             return
 
+        if response.status_code == 503:   # Qdrant is down
+            st.error(response.json()["detail"])
+            return
         # 404 = it was already gone (deleted in another tab), so we only refresh the list
         if response.status_code not in (200, 404):
             st.error(f"Delete failed (error {response.status_code}). Please try again.")

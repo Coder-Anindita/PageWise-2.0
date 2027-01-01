@@ -38,10 +38,11 @@ from app.ingestion.loader import Document
 # What happens inside split_text(text), step by step:
 #
 # 1. SPLIT with the first separator that appears in the text.
-#    "\n\n" first, so the text is broken into paragraphs.
+#    "\n\n" first, so the text is broken into paragraphs. (If there are no empty lines,
+#    it uses the next one: a new numbered point, like "8. Benefits of...".)
 #
 # 2. Any piece that is still bigger than chunk_size is split AGAIN with the
-#    NEXT separator ("\n", then ". ", then " ", then "" = single characters).
+#    NEXT separator (a numbered point, then "\n", then ". ", then " ", then "" = single characters).
 #    That's why it's called "recursive": big pieces get split into smaller ones
 #    until every piece fits.
 #       Example (chunk_size=800):
@@ -67,7 +68,16 @@ from app.ingestion.loader import Document
 pdf_splitter = RecursiveCharacterTextSplitter(
     chunk_size=settings.CHUNK_SIZE,        # max characters per chunk (800)
     chunk_overlap=settings.CHUNK_OVERLAP,  # max characters repeated between chunks (150)
-    separators=["\n\n", "\n", ". ", " ", ""],  # where to cut, best first
+    # Where to cut, best first. These are patterns (regex):
+    #   r"\n(?=\d+\. )"  a line break with a numbered point after it, like "8. Benefits of..."
+    #                     \d+ = one or more digits, \. = a real dot,
+    #                     (?=...) = "this must come next", but it is not part of the cut
+    #   r"\. "           the end of a sentence (in regex, a plain "." means "any character")
+    # Cutting BEFORE a numbered point keeps its list together:
+    #   without it: chunk 1 ends with "8. Benefits... - Economy", and the 4th benefit is in chunk 2
+    #   with it:    "8. Benefits..." and all 4 benefits are in the same chunk
+    separators=["\n\n", r"\n(?=\d+\. )", "\n", r"\. ", " ", ""],
+    is_separator_regex=True,
     # keep_separator="end" keeps ". " at the END of the sentence it belongs to.
     # The default puts it at the START of the next piece, which gives ugly chunks:
     #   default: ["Annual leave is 24 days", ". Sick leave is 10 days"]
@@ -192,6 +202,12 @@ if __name__ == "__main__":
         "Annual leave is 24 days. Sick leave is 10 days.",
         "Sick leave is 10 days. A doctor's note is required.",
     ]
+
+    # A numbered point that doesn't fit in the first chunk moves to the next one as a whole
+    filler = "1. Introduction\n" + "- Some text about threads.\n" * 25
+    benefits = "2. Benefits\n- Responsiveness\n- Resource sharing\n- Economy\n" + "- Better use of many processors. " * 4
+    assert any(benefits.strip() in chunk for chunk in chunk_text(filler + benefits, "pdf")), "The list was split"
+
     assert chunk_text("Short text.", "pdf") == ["Short text."], "Short text stays one chunk"
     assert chunk_text("", "pdf") == [], "Empty text gives no chunks"
 

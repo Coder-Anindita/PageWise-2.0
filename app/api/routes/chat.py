@@ -16,14 +16,18 @@ Usage (in main.py):
     app.include_router(chat.router)
 """
 
+import logging
 from collections.abc import Iterator
 
 from fastapi import APIRouter
 from fastapi.responses import StreamingResponse
 
+from app.core.exceptions import SERVICE_ERRORS, get_service_message
 from app.database.chats import save_chat
 from app.graph.workflow import ask, ask_stream
 from app.schemas.chat import ChatRequest, ChatResponse
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(tags=["chat"])
 
@@ -47,8 +51,16 @@ def stream_and_save(question: str, thread_id: str) -> Iterator[str]:
     """
     Stream the answer, then add the conversation to the sidebar list.
     If the answer fails, we never reach save_chat(), so no empty conversation is listed.
+
+    If OpenAI or Qdrant is down, we send a clear message as the last piece of text.
+    The "\n\n" puts it on its own line, in case part of the answer was already sent.
     """
-    yield from ask_stream(question, thread_id)   # pass on every piece
+    try:
+        yield from ask_stream(question, thread_id)   # pass on every piece
+    except SERVICE_ERRORS as error:
+        logger.error("OpenAI or Qdrant failed: %r", error)
+        yield f"\n\n⚠️ {get_service_message(error)}"
+        return
     save_chat(thread_id, question)
 
 
@@ -62,6 +74,7 @@ def chat_stream(request: ChatRequest) -> StreamingResponse:
         output: plain text that grows: "You" -> "You get" -> "You get 10 days" -> ...
 
     The "200 OK" is sent before the answer starts. So if something breaks after that, we can't
-    change it to a 500 any more: the connection just closes early, and the UI shows a message.
+    change it to an error code any more. If OpenAI or Qdrant is down, stream_and_save() sends a
+    message as text. For any other error the connection closes early, and the UI shows a message.
     """
     return StreamingResponse(stream_and_save(request.question, request.thread_id), media_type="text/plain")

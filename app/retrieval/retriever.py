@@ -22,10 +22,16 @@ Usage:
     chunks = retrieve("How many sick days do I get?")
 """
 
+import logging
+import time
+
 from langchain_core.documents import Document
+from qdrant_client.http.exceptions import ResponseHandlingException
 
 from app.core.config import settings
 from app.vectorstore.repository import vector_store
+
+logger = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------------------
 # The retriever: created once here, used everywhere
@@ -50,8 +56,19 @@ def retrieve(question: str) -> list[Document]:
         output: [Document(page_content="[leave_policy.pdf | ... | page 3]\\nSick leave is ...",
                           metadata={"source": "leave_policy.pdf", "page": 3, ...}),
                  ...]   (5 chunks)
+
+    The connection to Qdrant Cloud sometimes drops for a moment. Then we wait 1 second
+    and try once more. If the second try fails too, the error goes to whoever called us.
+
+    ResponseHandlingException is Qdrant's error for "I could not reach the server".
+    Other errors (like a wrong API key) are not retried: trying again would not help.
     """
-    return retriever.invoke(question)
+    try:
+        return retriever.invoke(question)
+    except ResponseHandlingException:
+        logger.warning("Lost the connection to Qdrant. Trying once more...")
+        time.sleep(1)
+        return retriever.invoke(question)
 
 
 # ---------------------------------------------------------------------------
